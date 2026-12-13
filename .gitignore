@@ -1,0 +1,19 @@
+.venv/
+node_modules/
+.next/
+data/
+models/
+**/__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.env
+secrets/
+*.pem
+.superpowers/
+.playwright-mcp/
+sbom/
+
+# Claude Code session files
+.claude/
+.playwright-mcp/

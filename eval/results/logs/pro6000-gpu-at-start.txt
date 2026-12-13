@@ -1,0 +1,5 @@
+2026-12-13T18:31:23+06:00
+pid, process_name, used_gpu_memory [MiB]
+3570680, VLLM::EngineCore, 21504 MiB
+memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+21635 MiB, 97887 MiB, 0 %

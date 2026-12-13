@@ -1,0 +1,313 @@
+{
+ "run_id": "register-test-local-baseline-final-4090-20261213T134231",
+ "dataset": "register",
+ "split": "test",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "final-4090",
+ "limit": null,
+ "concurrency": 12,
+ "command": "python -m eval.run --provider local --label final-4090 --dataset register --split test --concurrency 12",
+ "started_at": "2026-12-13T13:42:31.603375+00:00",
+ "config": {
+  "models": {
+   "map": "Qwen/Qwen3.5-9B",
+   "query": "Qwen/Qwen3.5-9B",
+   "verify": "Qwen/Qwen3.5-9B",
+   "extract": "Qwen/Qwen3.5-9B",
+   "segment": "Qwen/Qwen3.5-9B"
+  },
+  "build_id": "409b088033dc",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 8,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-13T13:12:01.004267+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": true,
+ "kind": "register",
+ "items": [
+  {
+   "invoice_number": "INV-2025-0013",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "B-2025-0014",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "RE-2026-0032",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "B-2025-0072",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "INV-2026-0103",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "B-2025-0105",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "FA-2025-0108",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "FA-2025-0121",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "FA-2025-0125",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "FA-2025-0140",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "RE-2025-0143",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "INV-2026-0180",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "FA-2025-0198",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "B-2025-0214",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "RE-2025-0249",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": null
+  },
+  {
+   "invoice_number": "INV-2025-0267",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0001",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0002",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0003",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0004",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0005",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0006",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0007",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0008",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": null
+  }
+ ],
+ "n_clean": 0,
+ "false_alarms": 0,
+ "invoice_ids": [
+  "0012",
+  "0013",
+  "0014",
+  "0015",
+  "0016",
+  "0017",
+  "0030",
+  "0031",
+  "0032",
+  "0033",
+  "0034",
+  "0035",
+  "0048",
+  "0049",
+  "0050",
+  "0051",
+  "0052",
+  "0053",
+  "0066",
+  "0067",
+  "0068",
+  "0069",
+  "0070",
+  "0071",
+  "0084",
+  "0085",
+  "0086",
+  "0087",
+  "0088",
+  "0089",
+  "0102",
+  "0103",
+  "0104",
+  "0105",
+  "0106",
+  "0107",
+  "0120",
+  "0121",
+  "0122",
+  "0123",
+  "0124",
+  "0125",
+  "0138",
+  "0139",
+  "0140",
+  "0141",
+  "0142",
+  "0143",
+  "0156",
+  "0157",
+  "0158",
+  "0159",
+  "0160",
+  "0161",
+  "0174",
+  "0175",
+  "0176",
+  "0177",
+  "0178",
+  "0179",
+  "0192",
+  "0193",
+  "0194",
+  "0195",
+  "0196",
+  "0197",
+  "0210",
+  "0211",
+  "0212",
+  "0213",
+  "0214",
+  "0215",
+  "0228",
+  "0229",
+  "0230",
+  "0231",
+  "0232",
+  "0233",
+  "0246",
+  "0247",
+  "0248",
+  "0249",
+  "0250",
+  "0251",
+  "0264",
+  "0265",
+  "0266",
+  "0267",
+  "0268",
+  "0269",
+  "0282",
+  "0283",
+  "0284",
+  "0285",
+  "0286",
+  "0287"
+ ],
+ "n_injected": 24,
+ "finished_at": "2026-12-13T13:55:31.413327+00:00",
+ "cleanup_failed_file_ids": []
+}

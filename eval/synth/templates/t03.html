@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:15mm} body{font:9pt "Synth Cousine"} .g{display:grid;grid-template-columns:1fr 1fr;gap:6mm;border-bottom:1px solid #000;padding-bottom:4mm;margin-bottom:5mm}
+h1{font-size:12pt;margin:0 0 2mm;text-transform:uppercase} .it{width:100%} .it th{text-align:left;border-bottom:1px solid #000;font-weight:normal;padding:2px 0} .it th.r{text-align:right}
+.it td{padding:2px 0} .tot{width:100%;margin-top:4mm;border-top:1px solid #000} .tot td{padding:2px 0} .grand td{border-top:1px solid #000;font-weight:bold}
+</style></head><body><div class="g"><div><h1>{{c.title}}</h1>{{m.addr(c.sup)}}</div>
+<div>{{c.L.no}} .... <span class="nw">{{c.number}}</span><br>{{c.L.date}} .... {{c.date}}<br>{{c.L.due}} .... {{c.due}}{% if c.cus %}<br><br>{{c.L.bill}}:<br>{{m.addr(c.cus)}}{% endif %}</div></div>
+<table class="it">{{m.head(c)}}{{m.rows(c)}}</table>{{m.tot(c)}}<p>{{c.L.pay}} {{c.note}}</p></body></html>

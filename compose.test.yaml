@@ -1,0 +1,14 @@
+# Test stack overlay: `make up-test` runs it as its own compose project ($(TEST_PROJECT),
+# default docintel-test) with db and blob only, so integration tests (which drop every table)
+# never touch the dev stack `docintel`. Ports come from the same variables the tests read.
+# `data` is internal, so a second, non-internal network carries the published ports.
+services:
+  db:
+    ports: ["127.0.0.1:${DOCINTEL_TEST_DB_PORT:-55432}:5432"]
+    networks: [data, test]
+  blob:
+    ports: ["127.0.0.1:${DOCINTEL_TEST_S3_PORT:-58333}:8333"]
+    networks: [data, test]
+
+networks:
+  test: {}

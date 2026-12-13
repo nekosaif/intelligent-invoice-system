@@ -1,0 +1,33 @@
+[project]
+name = "parser-svc"
+version = "0.1.0"
+description = "Sandboxed parser for untrusted uploads"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi==0.168.0",
+  "uvicorn==0.56.0",
+  "gunicorn==27.0.1",
+  "uvicorn-worker==0.4.0",
+  "pillow==13.0.0",
+  "pypdfium2==5.15.2",
+  "python-magic==0.4.27",
+  "python-calamine==0.10.0",
+  "charset-normalizer==3.5.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "httpx2==2.18.1",
+    "pypdf==7.3.1",
+    "openpyxl==3.1.5",
+    "reportlab==5.1.3",
+    "xlwt==1.3.0",
+]
+
+[tool.uv]
+package = false  # run from src/ via PYTHONPATH, no wheel needed
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

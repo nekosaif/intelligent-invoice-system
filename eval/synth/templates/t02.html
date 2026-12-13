@@ -1,0 +1,8 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:20mm} body{font:11pt "Synth Liberation Serif"} .hd{text-align:center;border-top:3px double #000;border-bottom:3px double #000;padding:6mm 0;margin-bottom:8mm}
+.hd h1{font-size:26pt;letter-spacing:3px;margin:0 0 2mm} .two{display:flex;gap:10mm;margin-bottom:8mm} .two>div{flex:1}
+.it{width:100%} .it th{border-bottom:2px solid #000;text-align:left;padding:3px} .it th.r{text-align:right} .it td{padding:4px 3px} .it tbody tr:nth-child(even){background:#f1ede4}
+.tot{margin:5mm 0 0 auto;width:70mm;font-style:italic} .tot td{padding:3px;border-bottom:1px dotted #777} .grand td{font-weight:bold;font-style:normal;border-bottom:3px double #000}
+</style></head><body><div class="hd"><h1>{{c.sup.name}}</h1>{{c.sup.lines|join(" · ")}}<br>{{c.title}} — {{c.L.no}} <span class="nw">{{c.number}}</span></div>
+<div class="two"><div>{% if c.cus %}<i>{{c.L.bill}}</i><br>{{m.addr(c.cus)}}{% endif %}</div><div style="text-align:right">{{c.L.date}} {{c.date}}<br>{{c.L.due}} {{c.due}}</div></div>
+<table class="it">{{m.head(c)}}{{m.rows(c)}}</table>{{m.tot(c)}}<p style="text-align:center;margin-top:12mm">{{c.L.pay}}<br>{{c.note}}</p></body></html>

@@ -1,0 +1,29 @@
+[project]
+name = "ocr-svc"
+version = "0.1.0"
+description = "OCR reader service: clean PNG in, text spans out"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi==0.168.0",
+  "uvicorn==0.56.0",
+  "pillow==13.0.0",
+  "httpx==0.29.0",
+  "numpy==2.3.5",
+  "opencv-python-headless==5.1.0.95",
+  "onnxruntime==1.32.0",
+  # v3.9.0 made PP-OCRv6 (det small + rec small, ONNX) the default models; weights ship inside the wheel.
+  "rapidocr==3.10.1",
+  "pydantic==2.13.0",
+  "pydantic-settings==2.16.4",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "httpx2==2.18.1"]
+
+[tool.uv]
+package = false  # run from src/ via PYTHONPATH, no wheel needed
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["gpu: needs vllm-ocr serving PaddleOCR-VL-1.8 (compose profile vl-reader)"]

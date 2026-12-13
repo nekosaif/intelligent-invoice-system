@@ -1,0 +1,216 @@
+<testsuites id="" name="" tests="96" failures="0" skipped="0" errors="0" time="26.737303">
+<testsuite name="e2e/mock/a11y.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="13" failures="0" skipped="0" time="35.698" errors="0">
+<testcase name="sign-in has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="1.643">
+</testcase>
+<testcase name="file list has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.309">
+</testcase>
+<testcase name="file detail has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.899">
+</testcase>
+<testcase name="spreadsheet file has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.627">
+</testcase>
+<testcase name="review screen has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="3.086">
+</testcase>
+<testcase name="review, no invoice number has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="3.038">
+</testcase>
+<testcase name="review, spreadsheet row has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.753">
+</testcase>
+<testcase name="search has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.038">
+</testcase>
+<testcase name="reconcile has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.006">
+</testcase>
+<testcase name="review queue has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.095">
+</testcase>
+<testcase name="review, refused document has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="3.013">
+</testcase>
+<testcase name="operations has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.208">
+</testcase>
+<testcase name="states behind interaction: focused evidence, history drawer, search results, comparison" classname="e2e/mock/a11y.spec.ts" time="5.983">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/auth.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="5" failures="0" skipped="0" time="7.59" errors="0">
+<testcase name="signing in goes to the page in ?next" classname="e2e/mock/auth.spec.ts" time="1.643">
+</testcase>
+<testcase name="a wrong password says so and stays on the form" classname="e2e/mock/auth.spec.ts" time="1.213">
+</testcase>
+<testcase name="an off-site ?next is ignored" classname="e2e/mock/auth.spec.ts" time="0.994">
+</testcase>
+<testcase name="signing out returns to the sign-in page" classname="e2e/mock/auth.spec.ts" time="1.587">
+</testcase>
+<testcase name="a protected page without a session redirects to sign-in and back" classname="e2e/mock/auth.spec.ts" time="2.153">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/files.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="9" failures="0" skipped="0" time="14.788" errors="0">
+<testcase name="file list › shows status, page counts and live progress" classname="e2e/mock/files.spec.ts" time="1.715">
+</testcase>
+<testcase name="file list › Reprocess appears only on failed and partly failed files, and sends once" classname="e2e/mock/files.spec.ts" time="1.632">
+</testcase>
+<testcase name="file list › status filter shows only that status" classname="e2e/mock/files.spec.ts" time="1.785">
+</testcase>
+<testcase name="file list › j and k move between files, newest first" classname="e2e/mock/files.spec.ts" time="1.449">
+</testcase>
+<testcase name="file detail › a partly failed file: stages, documents and enabled reprocess" classname="e2e/mock/files.spec.ts" time="1.827">
+</testcase>
+<testcase name="file detail › a rejected file cannot be reprocessed and says why" classname="e2e/mock/files.spec.ts" time="2.288">
+</testcase>
+<testcase name="file detail › a completed file: nothing failed to reprocess, rerun allowed, invoice opens" classname="e2e/mock/files.spec.ts" time="1.185">
+</testcase>
+<testcase name="file detail › a file still processing disables every action" classname="e2e/mock/files.spec.ts" time="1.857">
+</testcase>
+<testcase name="file detail › a spreadsheet lists its invoices instead of page ranges" classname="e2e/mock/files.spec.ts" time="1.05">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/operations.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="2" failures="0" skipped="0" time="3.142" errors="0">
+<testcase name="stats tables render, money strings exactly as sent" classname="e2e/mock/operations.spec.ts" time="1.545">
+</testcase>
+<testcase name="a null cost reads as not recorded" classname="e2e/mock/operations.spec.ts" time="1.597">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/reconcile.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="4" failures="0" skipped="0" time="5.171" errors="0">
+<testcase name="pick two files: outcome counts, value differences side by side, filter by outcome" classname="e2e/mock/reconcile.spec.ts" time="1.754">
+</testcase>
+<testcase name="the same file on both sides is refused" classname="e2e/mock/reconcile.spec.ts" time="1.386">
+</testcase>
+<testcase name="a viewer sees the read-only sentence and no compare form" classname="e2e/mock/reconcile.spec.ts" time="0.983">
+</testcase>
+<testcase name="a viewer&apos;s file list has no upload or reprocess" classname="e2e/mock/reconcile.spec.ts" time="1.048">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/review.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="11" failures="0" skipped="0" time="16.355" errors="0">
+<testcase name="fields, confidence and issues are shown" classname="e2e/mock/review.spec.ts" time="1.452">
+</testcase>
+<testcase name="focusing a field highlights its evidence on the page image" classname="e2e/mock/review.spec.ts" time="1.341">
+</testcase>
+<testcase name="edit, Enter saves with If-Match, and the next save carries the bumped version" classname="e2e/mock/review.spec.ts" time="1.622">
+</testcase>
+<testcase name="a stale version gets the conflict message, the lost value and the reloaded record" classname="e2e/mock/review.spec.ts" time="1.36">
+</testcase>
+<testcase name="approve with an open error goes to the error instead; reject asks why and sends If-Match" classname="e2e/mock/review.spec.ts" time="2.089">
+</testcase>
+<testcase name="approve a clean invoice" classname="e2e/mock/review.spec.ts" time="1.038">
+</testcase>
+<testcase name="approving with unsaved edits waits for them" classname="e2e/mock/review.spec.ts" time="1.441">
+</testcase>
+<testcase name="Ctrl+Enter saves an edit on an already approved invoice" classname="e2e/mock/review.spec.ts" time="1.571">
+</testcase>
+<testcase name="keyboard: Escape leaves the field, pages and the page outside the document, history, A/R never fire while typing" classname="e2e/mock/review.spec.ts" time="1.846">
+</testcase>
+<testcase name="a spreadsheet invoice shows its source cells instead of a page" classname="e2e/mock/review.spec.ts" time="1.187">
+</testcase>
+<testcase name="a viewer sees values but no edit, approve or reject" classname="e2e/mock/review.spec.ts" time="1.408">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/search.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="7" failures="0" skipped="0" time="8.553" errors="0">
+<testcase name="keyword finds words and exact invoice numbers" classname="e2e/mock/search.spec.ts" time="1.381">
+</testcase>
+<testcase name="meaning finds related words; hybrid marks hits that have both" classname="e2e/mock/search.spec.ts" time="1.363">
+</testcase>
+<testcase name="smart turns a sentence into chips that can be edited and removed" classname="e2e/mock/search.spec.ts" time="1.456">
+</testcase>
+<testcase name="smart search over the rate limit says so and falls back" classname="e2e/mock/search.spec.ts" time="1.435">
+</testcase>
+<testcase name="filters alone list hits that fit them" classname="e2e/mock/search.spec.ts" time="1.006">
+</testcase>
+<testcase name="pagination moves through the candidates 20 at a time" classname="e2e/mock/search.spec.ts" time="1.208">
+</testcase>
+<testcase name="/ focuses the search box" classname="e2e/mock/search.spec.ts" time="0.704">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/security.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="2" failures="0" skipped="0" time="3.575" errors="0">
+<testcase name="a file named like markup is shown as text and runs nothing" classname="e2e/mock/security.spec.ts" time="1.182">
+</testcase>
+<testcase name="a supplier name like markup is stored, searched and shown as text" classname="e2e/mock/security.spec.ts" time="2.393">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/unsaved.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="11" failures="0" skipped="0" time="25.653" errors="0">
+<testcase name="nav link with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.404">
+</testcase>
+<testcase name="sign out with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.445">
+</testcase>
+<testcase name="browser back with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.183">
+</testcase>
+<testcase name="closing the tab with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.489">
+</testcase>
+<testcase name="nav link with no draft, does not ask" classname="e2e/mock/unsaved.spec.ts" time="2.41">
+</testcase>
+<testcase name="sign out with no draft, does not ask" classname="e2e/mock/unsaved.spec.ts" time="2.188">
+</testcase>
+<testcase name="browser back with no draft, does not ask" classname="e2e/mock/unsaved.spec.ts" time="2.02">
+</testcase>
+<testcase name="closing the tab with no draft, does not ask" classname="e2e/mock/unsaved.spec.ts" time="2.116">
+</testcase>
+<testcase name="a saved draft no longer asks" classname="e2e/mock/unsaved.spec.ts" time="2.647">
+</testcase>
+<testcase name="the skip link is not leaving: Back to the same page asks nothing, the next Back still asks" classname="e2e/mock/unsaved.spec.ts" time="2.573">
+</testcase>
+<testcase name="sign out with a draft, accepted: signs out, and the page load does not ask a second time" classname="e2e/mock/unsaved.spec.ts" time="2.178">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/upload.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="7" failures="0" skipped="0" time="36.261" errors="0">
+<testcase name="dropping several files shows each one&apos;s progress, then each reaches Completed" classname="e2e/mock/upload.spec.ts" time="14.778">
+</testcase>
+<testcase name="a file type the parser cannot read is refused before sending" classname="e2e/mock/upload.spec.ts" time="1.365">
+</testcase>
+<testcase name="a part the server rejects after sniffing shows the reason" classname="e2e/mock/upload.spec.ts" time="1.074">
+</testcase>
+<testcase name="413 from the server says the file is too large" classname="e2e/mock/upload.spec.ts" time="1.314">
+</testcase>
+<testcase name="429 from the server says to wait" classname="e2e/mock/upload.spec.ts" time="1.295">
+</testcase>
+<testcase name="a 429 with the API&apos;s JSON body reads the same" classname="e2e/mock/upload.spec.ts" time="1.187">
+</testcase>
+<testcase name="finished notices stop at the latest 5; the rest collapse into one line with Dismiss all" classname="e2e/mock/upload.spec.ts" time="15.248">
+</testcase>
+</testsuite>
+<testsuite name="e2e/mock/workflow.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="25" failures="0" skipped="0" time="58.071" errors="0">
+<testcase name="review queue: open problems first then oldest, filters, and reject-and-next carries the status line" classname="e2e/mock/workflow.spec.ts" time="2.263">
+</testcase>
+<testcase name="keyboard loop: focus lands on the problem, Enter saves, Ctrl+Enter saves, approves (with the warnings acknowledged) and moves on" classname="e2e/mock/workflow.spec.ts" time="2.043">
+</testcase>
+<testcase name="keyboard shortcuts can be turned off, and stay off" classname="e2e/mock/workflow.spec.ts" time="2.039">
+</testcase>
+<testcase name="correct as read: a checked value keeps its value, loses its doubt, and History says so" classname="e2e/mock/workflow.spec.ts" time="1.42">
+</testcase>
+<testcase name="Alt+Y in a doubtful field confirms it too" classname="e2e/mock/workflow.spec.ts" time="1.219">
+</testcase>
+<testcase name="phone layout at 390px: no sideways scroll, and the menu opens the nav" classname="e2e/mock/workflow.spec.ts" time="3.075">
+</testcase>
+<testcase name="zoom: the page grows, the evidence box stays on its text, and the choice is remembered" classname="e2e/mock/workflow.spec.ts" time="1.9">
+</testcase>
+<testcase name="show all fields draws every box; clicking one focuses its field" classname="e2e/mock/workflow.spec.ts" time="1.298">
+</testcase>
+<testcase name="filmstrip: fix page ranges by looking at the pages" classname="e2e/mock/workflow.spec.ts" time="1.439">
+</testcase>
+<testcase name="Check the split opens the filmstrip at the document; changing a reviewed document needs a tick" classname="e2e/mock/workflow.spec.ts" time="2.175">
+</testcase>
+<testcase name="CSV of the listed rows: the queue and search results" classname="e2e/mock/workflow.spec.ts" time="1.412">
+</testcase>
+<testcase name="a refused document has an empty invoice to fill in, and its pages can be viewed from the file" classname="e2e/mock/workflow.spec.ts" time="1.595">
+</testcase>
+<testcase name="Rerun all says what it costs and what happens to reviewed work before it runs" classname="e2e/mock/workflow.spec.ts" time="1.863">
+</testcase>
+<testcase name="a duplicate opens side by side and can be rejected as a duplicate" classname="e2e/mock/workflow.spec.ts" time="0.971">
+</testcase>
+<testcase name="files: a name filter looks through every file; a finished file is announced" classname="e2e/mock/workflow.spec.ts" time="15.092">
+</testcase>
+<testcase name="quick search from any screen, and the supplier links to its other invoices" classname="e2e/mock/workflow.spec.ts" time="1.803">
+</testcase>
+<testcase name="a 1,000-page file: the filmstrip loads only the pages near the view and steps to an uncertain split" classname="e2e/mock/workflow.spec.ts" time="3.357">
+</testcase>
+<testcase name="at 1024 px the tables fit: no sideways scroll on files, file detail, search results or a comparison" classname="e2e/mock/workflow.spec.ts" time="1.865">
+</testcase>
+<testcase name="C1: search survives hits without issue_counts, file_id or created_at (servers before the fix)" classname="e2e/mock/workflow.spec.ts" time="0.87">
+</testcase>
+<testcase name="FS1 A3: a filters-only search survives hits with null issue_counts and no matched key" classname="e2e/mock/workflow.spec.ts" time="0.958">
+</testcase>
+<testcase name="C1: every search hit carries the full invoice summary (as the fixed server does)" classname="e2e/mock/workflow.spec.ts" time="0.963">
+</testcase>
+<testcase name="C2: three decisions in a row drain the queue, the position stays right, and the nav count agrees with Operations" classname="e2e/mock/workflow.spec.ts" time="2.08">
+</testcase>
+<testcase name="C2: an approved invoice that an edit sends back to review comes back into the queue" classname="e2e/mock/workflow.spec.ts" time="1.089">
+</testcase>
+<testcase name="I1: every screen has its own title, also on a hard load" classname="e2e/mock/workflow.spec.ts" time="4.234">
+</testcase>
+<testcase name="I4: a filmstrip thumbnail opens its page large, with zoom, and closing it keeps the filmstrip open" classname="e2e/mock/workflow.spec.ts" time="1.048">
+</testcase>
+</testsuite>
+</testsuites>

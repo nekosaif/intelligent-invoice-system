@@ -1,0 +1,11 @@
+node_modules
+.next
+public/mockServiceWorker.js
+*.tsbuildinfo
+compose-snippet.yaml
+make-snippet.mk
+compose-cpu-snippet.yaml
+test-results
+playwright-report
+e2e
+playwright.config.ts

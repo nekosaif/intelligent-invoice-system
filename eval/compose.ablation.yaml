@@ -1,0 +1,4 @@
+# Worker-only env override for ablations (contracts §5): EVAL_ABL_ENV=<env file> docker compose -f compose.yaml -f eval/compose.ablation.yaml up -d --no-deps worker
+services:
+  worker:
+    env_file: [{path: .env, required: false}, {path: "${EVAL_ABL_ENV}", required: true}]

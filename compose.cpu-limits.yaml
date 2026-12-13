@@ -1,0 +1,15 @@
+# CPU limits, kept out of compose.yaml because `cpus:` needs the cgroup cpu controller
+# (CFS bandwidth). Docker on the development host lacks it and rejects any `cpus:` with
+# "NanoCPUs can not be set". On hosts where `docker info` shows no "No cpu cfs quota
+# support" warning, add this overlay:
+#   docker compose -f compose.yaml -f compose.cpu-limits.yaml up -d
+services:
+  caddy: {cpus: 1}
+  api: {cpus: 2}
+  web: {cpus: 1}
+  db: {cpus: 2}
+  blob: {cpus: 1}
+  parser: {cpus: 4}
+  ocr: {cpus: 4}
+  embed: {cpus: 4}
+  worker: {cpus: 2}

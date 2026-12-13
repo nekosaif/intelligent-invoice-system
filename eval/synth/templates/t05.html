@@ -1,0 +1,8 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:16mm} body{font:10pt "Synth Carlito"} h1{margin:0;font-size:20pt;color:#a33} .band{display:flex;border:2px solid #a33;margin:6mm 0}
+.band>div{flex:1;padding:3mm;border-right:1px solid #a33} .band>div:last-child{border:0} .it{width:100%} .it th{text-align:left;padding:4px;background:#a33;color:#fff} .it th.r{text-align:right} .it td{padding:4px;border-bottom:1px solid #e0b0b0}
+.tot{width:100%;font-size:11pt} .tot td{padding:3px 6px} .grand td{font-weight:bold;color:#a33}
+</style></head><body><h1>{{c.sup.name}}</h1>{{c.sup.lines|join(", ")}}
+<div class="band"><div><small>{{c.L.no}}</small><br><b class="nw">{{c.number}}</b></div><div><small>{{c.L.date}}</small><br><b>{{c.date}}</b></div><div>{{m.tot(c)}}</div></div>
+{% if c.cus %}<p>{{c.L.bill}}: {{c.cus.name}}, {{c.cus.lines|join(", ")}}</p>{% endif %}<h2>{{c.title}}</h2>
+<table class="it">{{m.head(c)}}{{m.rows(c)}}</table><p>{{c.L.due}}: {{c.due}}. {{c.L.pay}} {{c.note}}</p></body></html>

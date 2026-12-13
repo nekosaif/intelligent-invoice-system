@@ -1,0 +1,139 @@
+# GPU overlay: docker compose -f compose.yaml -f compose.gpu.yaml up -d
+# Local LLM (vllm-llm) on the GPU at 0.85 with the worker's llm queue at LLM_CONCURRENCY 8 (R65, measured).
+# embed stays on CPU in every mode (R39). RapidOCR is the reader in every mode (R32).
+#
+# Opt-in Spotting reader (PaddleOCR-VL-1.8 via plain vLLM, ruling R32), for the reader ablation:
+#   OCR_ENGINE=paddleocr_vl LLM_GPU_UTIL=0.62 LLM_CONCURRENCY=2 \
+#     docker compose -f compose.yaml -f compose.gpu.yaml --profile vl-reader up -d
+# Both servers then share the GPU: vllm-llm must drop to --gpu-memory-utilization 0.62 and the worker
+# to LLM_CONCURRENCY=2 (R39; stack-verification §4 measured 0.62 + 0.15 + other tenants ≈ 22.6 of 24 GB).
+# The ocr service needs no override: same CPU image, per-page RapidOCR fallback whenever vllm-ocr is
+# down, slow or loops (finish_reason "length").
+services:
+  vllm-ocr:  # PaddleOCR-VL-1.8, `Spotting:` prompt; flags per stack-verification §4 (reader) and task 8b §0
+    profiles: ["vl-reader"]
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+    command:
+      - PaddlePaddle/PaddleOCR-VL-1.8
+      - --revision
+      - 104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5
+      - --served-model-name
+      - PaddleOCR-VL-1.8-0.9B  # == VLLM_OCR_MODEL of the ocr service
+      # No --trust-remote-code: on vLLM 0.35 it breaks the config; the built-in PaddleOCRVLForConditionalGeneration works.
+      - --max-model-len
+      - "8192"
+      - --max-num-batched-tokens
+      - "8192"  # the card's 16384 leaves negative KV cache at 0.15
+      - --max-num-seqs
+      - "16"
+      - --no-enable-prefix-caching
+      - --mm-processor-cache-gb
+      - "0"
+      - --gpu-memory-utilization
+      - "0.15"
+      # Spotting's pixel cap (2048*28*28) must be set server-side: vLLM rejects per-request mm kwargs (HTTP 400),
+      # and --trust-request-mm-kwargs is not used. The ocr client also caps the image it sends.
+      - --mm-processor-kwargs
+      - '{"max_pixels":1605632}'
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    # Weights from the host HF cache, read-only, no downloads (HF_HUB_OFFLINE=1: a missing snapshot fails the start).
+    volumes:
+      - ${HF_HUB_CACHE_HOST:-${HOME}/.cache/huggingface/hub}:/hf/hub:ro
+    environment:
+      HF_HOME: /hf
+      HF_HUB_OFFLINE: "1"
+      HOME: /tmp  # vLLM, triton and inductor caches land on the tmpfs
+      USER: vllm  # getpass.getuser() needs a name for a uid missing from /etc/passwd
+    user: "10001:10001"
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:size=2g,exec"]  # Triton JIT-loads compiled kernels from /tmp
+    shm_size: 1g  # vLLM engine-core IPC; instead of ipc: host
+    mem_limit: 8g  # 0.9B BF16 weights (~2 GB) pass through host memory at load
+    pids_limit: 1024  # same as vllm-llm (that probe container ran ~270 threads); not measured for the reader
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [ai]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - {driver: nvidia, count: 1, capabilities: [gpu]}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/v1/models', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+
+  vllm-llm:  # local LLM (LLM_PROVIDER=local); flags per stack-verification §4 and ruling R19
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+    command:
+      - Qwen/Qwen3.5-9B
+      - --revision
+      - c202236235762e1c871ad0ccb60c8ee5ba337b9a
+      - --served-model-name
+      - Qwen/Qwen3.5-9B
+      - --quantization
+      - fp8
+      - --max-model-len
+      - "32768"  # == MAX_MODEL_LEN in docintel/ai/local.py
+      - --max-num-seqs
+      - "16"
+      - --gpu-memory-utilization
+      - "${LLM_GPU_UTIL:-0.85}"  # R39: LLM alone on the GPU (embed is CPU, reader opt-in); vl-reader: 0.62
+      - --reasoning-parser
+      - qwen3
+      - --limit-mm-per-prompt
+      - '{"image":4,"video":0}'  # == MAX_IMAGES in docintel/ai/local.py
+      # Compact JSON only: vLLM 0.35's xgrammar backend reads disable_any_whitespace from this
+      # server config alone (a per-request field exists but is ignored); needs an explicit backend.
+      - --structured-outputs-config
+      - '{"backend":"xgrammar","disable_any_whitespace":true}'
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    # Before first boot, `make models` must fill HF_HUB_CACHE_HOST with the pinned revisions
+    # (HF_HUB_OFFLINE=1 means a missing snapshot fails the start).
+    # Weights from the host HF cache, read-only, no downloads. The whole hub directory: the
+    # model's large blobs (safetensors, tokenizer.json) are symlinks into the hub-wide blobs/.
+    volumes:
+      - ${HF_HUB_CACHE_HOST:-${HOME}/.cache/huggingface/hub}:/hf/hub:ro
+    environment:
+      HF_HOME: /hf
+      HF_HUB_OFFLINE: "1"
+      HOME: /tmp  # vLLM, triton and inductor caches land on the tmpfs
+      USER: vllm  # getpass.getuser() needs a name for a uid missing from /etc/passwd
+    user: "10001:10001"
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:size=4g,exec"]  # Triton JIT-loads compiled kernels from /tmp
+    shm_size: 2g  # vLLM engine-core IPC; instead of ipc: host
+    mem_limit: 28g  # online FP8 quantization reads the 19 GB BF16 weights through host memory
+    pids_limit: 1024  # threads count; the lane-D probe container ran ~270
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [ai]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - {driver: nvidia, count: 1, capabilities: [gpu]}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/v1/models', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 300s
+
+  api:
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}  # the GPU overlay serves the local LLM; LLM_PROVIDER=claude still wins
+  worker:
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-8}  # measured 2026-12-13 on dev60: 8.9 vs 5.1 docs/min at 4, accuracy within rerun spread (R65); 2 with the vl-reader profile

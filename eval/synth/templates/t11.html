@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:14mm} body{font:10pt "Synth Open Sans";color:#223} .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:6mm 0} .cards>div{border:1px solid #99a;border-radius:3mm;padding:3mm}
+.it{width:100%;border:1px solid #99a;border-radius:3mm} .it th{background:#e8e8f4;padding:5px;text-align:left} .it th.r{text-align:right} .it td{padding:5px;border-top:1px solid #dde}
+.tot{margin:4mm 0 0 auto;width:72mm;border:1px solid #99a;border-radius:3mm} .tot td{padding:4px 6px} .grand td{font-weight:bold;background:#e8e8f4}
+</style></head><body><div style="display:flex;justify-content:space-between"><h2 style="margin:0">{{c.sup.name}}</h2><h2 style="margin:0">{{c.title}}</h2></div>{{c.sup.lines|join(" | ")}}
+<div class="cards"><div><small>{{c.L.no}}</small><br><b class="nw">{{c.number}}</b></div><div><small>{{c.L.date}}</small><br>{{c.date}}</div><div><small>{{c.L.due}}</small><br>{{c.due}}</div><div>{% if c.cus %}<small>{{c.L.bill}}</small><br>{{c.cus.name}}{% endif %}</div></div>
+<table class="it">{{m.head(c)}}{{m.rows(c)}}</table>{{m.tot(c)}}<p>{{c.L.pay}} {{c.note}}</p></body></html>

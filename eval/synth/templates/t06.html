@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:0 0 15mm 0} body{font:10pt "Synth Lato"} .band{background:#0b7a75;color:#fff;padding:12mm 16mm;display:flex;justify-content:space-between}
+.band h1{margin:0;font-size:24pt;font-weight:300} .ct{padding:8mm 16mm} .cus{text-align:right;margin-bottom:6mm} .it{width:100%} .it th{text-align:left;padding:5px;color:#0b7a75;border-bottom:1px solid #0b7a75} .it th.r{text-align:right}
+.it td{padding:5px} .tot{margin:5mm 0 0 auto;width:75mm} .tot td{padding:3px 5px} .grand td{font-weight:bold;font-size:12pt;color:#0b7a75}
+</style></head><body><div class="band"><div><h1>{{c.title}}</h1>{{c.L.no}} <span class="nw">{{c.number}}</span></div><div style="text-align:right">{{m.addr(c.sup)}}</div></div>
+<div class="ct"><div class="cus">{% if c.cus %}<small>{{c.L.bill}}</small><br>{{m.addr(c.cus)}}<br>{% endif %}{{c.L.date}}: {{c.date}} · {{c.L.due}}: {{c.due}}</div>
+<table class="it">{{m.head(c)}}{{m.rows(c)}}</table>{{m.tot(c)}}<p>{{c.L.pay}} {{c.note}}</p></div></body></html>

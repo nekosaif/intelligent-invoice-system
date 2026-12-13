@@ -1,0 +1,14 @@
+# Added on top of compose.test.yaml by `make test-report` and the failure scenarios
+# (services/core/tests/failure): the real parser, ocr and embed of the test project, on loopback
+# ports the tests read. A separate file, so other projects that layer compose.test.yaml with
+# their own port overrides do not also get these ports (compose appends `ports` lists).
+services:
+  parser:
+    ports: ["127.0.0.1:${DOCINTEL_TEST_PARSER_PORT:-58334}:8000"]
+    networks: [sandbox, test]
+  ocr:
+    ports: ["127.0.0.1:${DOCINTEL_TEST_OCR_PORT:-58335}:8000"]
+    networks: [ai, test]
+  embed:
+    ports: ["127.0.0.1:${DOCINTEL_TEST_EMBED_PORT:-58336}:80"]
+    networks: [ai, search, test]

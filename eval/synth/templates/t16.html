@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:15mm} body{font:9.5pt "Synth Noto Sans"} dl{display:grid;grid-template-columns:auto 1fr;gap:1mm 4mm;margin:0} dt{color:#666} dd{margin:0} .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8mm;margin-bottom:6mm}
+.it{width:100%} .it th{padding:4px;text-align:left;border-bottom:1px solid #000} .it th.r{text-align:right} .it td{padding:3px 4px} .it tbody tr:nth-child(odd){background:#f3f3f3}
+.tot{width:55mm;margin-left:auto} .tot td{padding:3px 4px} .grand td{font-weight:bold;border-top:1px solid #000}
+</style></head><body><div class="cols"><div>{{m.addr(c.sup)}}</div><div>{% if c.cus %}<small>{{c.L.bill}}</small><br>{{m.addr(c.cus)}}{% endif %}</div>
+<dl><dt>{{c.L.no}}</dt><dd class="nw">{{c.number}}</dd><dt>{{c.L.date}}</dt><dd>{{c.date}}</dd><dt>{{c.L.due}}</dt><dd>{{c.due}}</dd></dl></div><h2>{{c.title}}</h2>
+<table class="it">{{m.head(c,true)}}{{m.rows(c,true)}}</table><div style="margin-top:5mm">{{m.tot(c)}}</div><p>{{c.L.pay}} {{c.note}}</p></body></html>

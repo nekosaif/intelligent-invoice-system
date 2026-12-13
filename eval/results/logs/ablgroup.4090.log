@@ -1,0 +1,26 @@
+compose files of the running worker: ./compose.yaml,./compose.gpu.yaml,~/.claude/jobs/5e111f1d/tmp/dev-local-llm.yaml
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 
+worker env ok: GROUNDING_MODE=off EVAL_MODE=true
+/config ok: grounding_mode=off | freshness checked
+./eval/results/synth-test-local-grounding_mode-off-no_grounding-20261213T125325.json
+restoring worker (no override)
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 
+compose files of the running worker: ./compose.yaml,./compose.gpu.yaml,~/.claude/jobs/5e111f1d/tmp/dev-local-llm.yaml
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 
+worker env ok: SECOND_READER=off
+/config ok: second_reader=off | freshness checked
+./eval/results/synth-test-local-second_reader-off-no_second_reader-20261213T130306.json
+restoring worker (no override)
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 

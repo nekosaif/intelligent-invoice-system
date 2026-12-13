@@ -1,0 +1,10 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+# written by `pnpm dev:mock`; development only
+public/mockServiceWorker.js
+# Playwright (e2e/): failure screenshots and traces, and the stack project's generated password
+test-results/
+playwright-report/
+e2e/.auth/

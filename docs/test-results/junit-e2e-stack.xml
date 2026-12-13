@@ -1,0 +1,36 @@
+<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="36.406366999999996">
+<testsuite name="e2e/stack/stack.setup.ts" timestamp="2026-12-13T18:23:38.510Z" hostname="stack-setup" tests="1" failures="0" skipped="0" time="1.111" errors="0">
+<testcase name="e2e reviewer exists" classname="e2e/stack/stack.setup.ts" time="1.111">
+</testcase>
+</testsuite>
+<testsuite name="e2e/stack/flow.spec.ts" timestamp="2026-12-13T18:23:38.510Z" hostname="stack" tests="1" failures="0" skipped="0" time="34.43" errors="0">
+<testcase name="upload → extract → review → correct → approve → search → reconcile" classname="e2e/stack/flow.spec.ts" time="34.43">
+<properties>
+<property name="serial" value="">
+</property>
+<property name="open errors after extraction" value="[]">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="e2e/stack/smoke.spec.ts" timestamp="2026-12-13T18:23:38.510Z" hostname="stack" tests="3" failures="0" skipped="0" time="1.682" errors="0">
+<testcase name="pages carry a per-request nonce CSP that the app&apos;s scripts satisfy; sign-in works" classname="e2e/stack/smoke.spec.ts" time="0.503">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="a synthetic invoice PDF uploads and reaches Completed" classname="e2e/stack/smoke.spec.ts" time="0.612">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="the invoice found in it shows the extracted fields" classname="e2e/stack/smoke.spec.ts" time="0.567">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+</testsuites>

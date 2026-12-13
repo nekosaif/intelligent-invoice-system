@@ -1,0 +1,17 @@
+# Private mode (spec §14): nothing leaves the machine. Use with the GPU overlay, which runs the
+# local LLM:
+#   docker compose -f compose.yaml -f compose.gpu.yaml -f compose.private.yaml up -d
+# Enforced twice: the worker loses `egress` (no route out; only Caddy keeps one, to publish its
+# port), and api and worker start with PRIVATE_MODE=true, whose settings check refuses any cloud
+# provider. LLM_PROVIDER defaults to local; LLM_PROVIDER=claude is passed on, not replaced, so
+# the services refuse to start instead of quietly running something else.
+x-private: &private
+  PRIVATE_MODE: "true"
+  LLM_PROVIDER: ${LLM_PROVIDER:-local}
+
+services:
+  api:
+    environment: *private
+  worker:
+    environment: *private
+    networks: !override [data, sandbox, ai]

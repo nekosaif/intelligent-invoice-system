@@ -1,0 +1,324 @@
+# Base stack (CPU-safe). Networks (spec §5): `public` (Caddy) and `egress` (the worker, for the
+# cloud LLM) have a route out; every other network is internal. compose.private.yaml (Task 28)
+# takes `egress` away from the worker.
+# CPU limits live in compose.cpu-limits.yaml: Docker on this host has no cgroup cpu
+# controller ("No cpu cfs quota support"), so any `cpus:` makes `up` fail here.
+# memory.max and pids.max are enforced (checked inside the containers).
+name: docintel
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  pids_limit: 256
+  init: true  # PID 1 reaps orphans: busybox wget's ssl_client leaked a zombie per Caddy healthcheck
+
+services:
+  caddy:
+    <<: *hardened
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    user: "1000:1000"
+    # EDGE_PORT and EDGE_NET_PREFIX let a second stack (another compose project) run beside this one.
+    ports: ["${EDGE_BIND:-127.0.0.1}:${EDGE_PORT:-8443}:8443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    # ponytail: tmpfs means a fresh internal CA on every restart; use a volume for a real host name.
+    tmpfs: ["/data:uid=1000,gid=1000", "/config:uid=1000,gid=1000"]
+    networks:
+      public: {}
+      # Fixed address: the api trusts X-Forwarded-For from this IP only.
+      edge: {ipv4_address: "${EDGE_NET_PREFIX:-10.231.10}.2"}
+    depends_on:
+      api: {condition: service_healthy}
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--no-check-certificate", "https://localhost:8443/api/v1/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    <<: *hardened
+    build: {context: ., dockerfile: services/core/Dockerfile}
+    image: docintel-core:${DOCINTEL_TAG:-dev}
+    user: "10001:10001"  # the image's `app` user
+    command: ["uvicorn", "docintel.api.app:create_app", "--factory", "--host", "0.0.0.0",
+              "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "${EDGE_NET_PREFIX:-10.231.10}.2"]
+    env_file: [{path: .env, required: false}]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-claude}  # claude | local; compose.gpu.yaml and compose.private.yaml default local
+      FORWARDED_ALLOW_IPS: "${EDGE_NET_PREFIX:-10.231.10}.2"
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-https://localhost:${EDGE_PORT:-8443}}"
+    secrets:
+      - {source: database_url, target: DATABASE_URL}
+      - master_key
+      - s3_access_key
+      - s3_secret_key
+      - session_secret
+    tmpfs: ["/tmp"]
+    # Never `ai` or `egress` (R42): `search` reaches embed only; smart parsing goes via the worker.
+    networks: [edge, data, search]
+    depends_on:
+      db: {condition: service_healthy}
+      blob: {condition: service_healthy}
+    mem_limit: 1g
+
+  # One-off schema migration as docintel_owner: `make migrate` (docker compose run --rm migrate).
+  # The core image ships no alembic/ files, so they are mounted read-only from the checkout.
+  migrate:
+    <<: *hardened
+    image: docintel-core:${DOCINTEL_TAG:-dev}  # built by `api`; no build: here, so two services never race it
+    user: "10001:10001"
+    profiles: [tools]
+    restart: "no"
+    working_dir: /app
+    # Then the DBOS system tables in docintel_dbos (stack-verification §2, R22); api and worker
+    # run DBOS as docintel_app with run_migrations off. Both read the owner password from the
+    # secret file inside the process, so it never shows in a process list.
+    command: ["sh", "-c", "alembic upgrade head && python -m docintel.cli migrate-dbos"]
+    healthcheck: {disable: true}  # one-off job; the image's check probes the API port
+    secrets: [db_owner_password]
+    volumes:
+      - ./services/core/alembic.ini:/app/alembic.ini:ro
+      - ./services/core/alembic:/app/alembic:ro
+    tmpfs: ["/tmp"]
+    networks: [data]
+    depends_on:
+      db: {condition: service_healthy}
+    mem_limit: 512m
+
+  web:
+    <<: *hardened
+    build: {context: ./web}
+    user: "1000:1000"            # the image's `node` user
+    tmpfs:
+      - /app/.next/cache:size=64m,uid=1000,gid=1000
+      - /tmp:size=16m
+    environment:
+      NODE_ENV: production
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks: [edge]
+
+  db:
+    <<: *hardened
+    build: infra/postgres
+    image: docintel-db:${DOCINTEL_TAG:-dev}
+    user: postgres
+    environment:
+      POSTGRES_DB: docintel
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    # Read once by init.sql when the volume is first initialised (see the comment there).
+    secrets: [db_password, db_owner_password, db_app_password]
+    volumes: ["dbdata:/var/lib/postgresql"]
+    tmpfs: ["/var/run/postgresql", "/tmp"]
+    shm_size: 256m
+    networks: [data]
+    mem_limit: 2g
+    healthcheck:
+      # TCP, so it stays unhealthy while initdb's socket-only server runs.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "docintel"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  blob:
+    <<: *hardened
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
+    user: "1000:1000"
+    # master, volume and filer listen on 127.0.0.1 inside the container; only the S3 gateway
+    # (8333) binds the container's network. security.toml turns on JWT signing for volume
+    # and filer reads and writes. No WebDAV, IAM API, MQ, Iceberg or Lance.
+    command: ["server", "-dir=/data", "-ip=127.0.0.1", "-ip.bind=127.0.0.1",
+              "-master.volumeSizeLimitMB=1024", "-volume.max=0", "-filer",
+              "-s3", "-s3.ip.bind=0.0.0.0", "-s3.config=/run/secrets/s3_config",
+              "-s3.iam=false", "-s3.port.iceberg=0", "-s3.port.lance=0"]
+    secrets:
+      - s3_config
+      - {source: seaweedfs_security, target: /etc/seaweedfs/security.toml}
+    volumes: ["blobdata:/data"]
+    tmpfs: ["/tmp"]
+    networks: [data]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8333/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Untrusted bytes are parsed here: no secrets, no env_file, no volumes, sandbox network only.
+  parser:
+    build: ./services/parser
+    user: "10001"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777,noexec,nosuid  # 1536 MB budget (cache + uploads) + 512 MB page/sheet scratch headroom
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 9g  # 2g tmpfs + 2 workers x 2 children x 1.5 GB RLIMIT_AS (6g) + 2 workers and gunicorn (~1g)
+    memswap_limit: 9g  # no swap: a runaway child is killed, never paged
+    pids_limit: 256
+    networks: [sandbox]
+    # no secrets, no env_file, no volumes
+    environment:
+      MAX_FILE_MB: ${MAX_FILE_MB:-500}
+      MAX_PDF_PAGES: ${MAX_PDF_PAGES:-2000}
+      MAX_IMAGE_MP: ${MAX_IMAGE_MP:-100}
+      PARSE_TIMEOUT_S: ${PARSE_TIMEOUT_S:-120}
+      PAGE_TIMEOUT_S: ${PAGE_TIMEOUT_S:-60}
+      CACHE_MB: 1024  # contracts §4
+      TMPFS_MB: 1536  # budget inside the 2g tmpfs
+      CHILD_MEM_MB: 1536  # RLIMIT_AS of every parse child
+      CHILD_FSIZE_MB: 64  # RLIMIT_FSIZE of every parse child (page PNG, rows.json)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ocr:
+    build: ./services/ocr
+    user: "10001"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777,noexec,nosuid
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 4g
+    # Threads are capped (ORT intra 2 / inter 1, cv2 2, OPENBLAS_NUM_THREADS=1 in the image): task 8c measured 16
+    # threads in the container after reads (7 per worker) and 20 under 16 concurrent requests (9 per worker).
+    # Replaces the 512 stopgap.
+    pids_limit: 256
+    networks: [ai]
+    environment:
+      # rapidocr (default, R32) | paddleocr_vl (opt-in: also start vllm-ocr with `--profile vl-reader`; per-page
+      # fallback to RapidOCR on length stop, error or timeout). Any other value stops the service at startup.
+      OCR_ENGINE: ${OCR_ENGINE:-rapidocr}
+      VLLM_OCR_URL: http://vllm-ocr:8000/v1
+      VLLM_OCR_MODEL: PaddleOCR-VL-1.8-0.9B
+    # The healthcheck's connection counts against --limit-concurrency 5 (4 requests + 1, ruling R44): a saturated
+    # worker may answer /healthz with 503. Only depends_on uses this health status today.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Worker (Task 9): DBOS workflows. Same image as api; runs as docintel_app with DBOS
+  # run_migrations off, so `make migrate` (alembic + dbos migrate as the owner) comes first.
+  worker:
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    pids_limit: 256
+    image: docintel-core:${DOCINTEL_TAG:-dev}  # built by `api`; no build: here, so two services never race it
+    user: "10001:10001"
+    init: true
+    command: ["python", "-m", "docintel.pipeline.workflows"]
+    env_file: [{path: .env, required: false}]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-claude}
+    secrets:
+      - {source: database_url, target: DATABASE_URL}
+      - master_key
+      - s3_access_key
+      - s3_secret_key
+      - session_secret
+      - anthropic_api_key  # empty file in local mode; read by the Claude provider only
+    tmpfs: ["/tmp"]
+    # `egress`: the cloud LLM (spec §5); compose.private.yaml (Task 28) keeps it off.
+    networks: [data, sandbox, ai, egress]
+    depends_on:
+      db: {condition: service_healthy}
+      blob: {condition: service_healthy}
+      parser: {condition: service_healthy}
+      ocr: {condition: service_healthy}
+    mem_limit: 2g  # F1: pages are fetched one at a time; 2 g covers 4 batches + DBOS
+    # The worker serves no HTTP. Healthy = its database role reaches the DBOS system tables,
+    # so `up --wait` fails loudly when `make migrate` has not run. DBOS recovers workflows on restart.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,psycopg; u=pathlib.Path('/run/secrets/DATABASE_URL').read_text().strip().replace('+psycopg','').rsplit('/',1)[0]; psycopg.connect(u+'/docintel_dbos', connect_timeout=3).execute('SELECT 1 FROM dbos.workflow_status LIMIT 1')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # Query/document embeddings (Task 19): TEI with Qwen/Qwen3-Embedding-0.6B, 1024 dims. CPU in
+  # every mode (R39). Weights come read-only from the host HF cache (`make models` fills it).
+  # --model-id is the snapshot path: TEI's hub client writes into the cache even offline.
+  # Default --max-batch-tokens 16384 OOMs at 4g; inputs over 4096 tokens are truncated.
+  embed:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1@sha256:65757d88b73e0a897d63716e4069116e90789b3dd7524dab420133f175e3718f
+    command:
+      - --model-id
+      - /data/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+      - --served-model-name
+      - Qwen/Qwen3-Embedding-0.6B  # == docintel.clients.embed.MODEL
+      - --max-batch-tokens
+      - "4096"
+      - --max-client-batch-size
+      - "32"  # == docintel.clients.embed.BATCH
+      - --json-output
+    volumes:
+      - ${HF_HUB_CACHE_HOST:-${HOME}/.cache/huggingface/hub}:/data:ro
+    environment:
+      HF_HUB_OFFLINE: "1"
+    user: "10001:10001"
+    init: true
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 4g
+    pids_limit: 256  # ~114 threads at idle (one tokenization worker per core)
+    networks: [ai, search]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:80/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+networks:
+  public: {}
+  egress: {}  # the worker's route out (cloud LLM); absent in private mode
+  edge:
+    internal: true
+    # Dynamic addresses come from the upper half, so caddy's fixed .2 is never taken.
+    ipam: {config: [{subnet: "${EDGE_NET_PREFIX:-10.231.10}.0/24", ip_range: "${EDGE_NET_PREFIX:-10.231.10}.128/25"}]}
+  data: {internal: true}
+  sandbox: {internal: true}
+  ai: {internal: true}
+  # api <-> embed only (R42): the api reaches query embeddings without joining `ai`.
+  search: {internal: true}
+
+volumes:
+  dbdata: {}
+  blobdata: {}
+
+# Files written by `make secrets` (git-ignored). Mode 0644 inside a 0700 directory, because
+# compose bind-mounts them unchanged and each container runs as its own uid.
+secrets:
+  database_url: {file: ./secrets/database_url}
+  db_password: {file: ./secrets/db_password}
+  db_owner_password: {file: ./secrets/db_owner_password}
+  db_app_password: {file: ./secrets/db_app_password}
+  s3_config: {file: ./secrets/s3_config.json}
+  seaweedfs_security: {file: ./secrets/seaweedfs_security.toml}
+  master_key: {file: ./secrets/master_key}
+  s3_access_key: {file: ./secrets/s3_access_key}
+  s3_secret_key: {file: ./secrets/s3_secret_key}
+  session_secret: {file: ./secrets/session_secret}
+  anthropic_api_key: {file: ./secrets/anthropic_api_key}  # empty unless LLM_PROVIDER=claude

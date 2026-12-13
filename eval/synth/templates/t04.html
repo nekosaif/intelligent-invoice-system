@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:0} body{font:10pt "Synth Liberation Sans"} .side{position:fixed;left:0;top:0;bottom:0;width:62mm;background:#1f3a5f;color:#fff;padding:14mm 8mm}
+.side h1{font-size:18pt;margin:0 0 8mm} .main{margin-left:70mm;padding:14mm 12mm 14mm 4mm} .it{width:100%} .it th{color:#1f3a5f;border-bottom:2px solid #1f3a5f;text-align:left;padding:4px} .it th.r{text-align:right}
+.it td{padding:5px 4px;border-bottom:1px solid #ddd} .tot{width:100%;margin-top:6mm} .tot td{padding:3px 4px} .grand td{background:#1f3a5f;color:#fff;font-weight:bold}
+</style></head><body><div class="side"><h1>{{c.title}}</h1><p>{{c.L.no}}<br><b class="nw">{{c.number}}</b></p><p>{{c.L.date}}<br><b>{{c.date}}</b></p><p>{{c.L.due}}<br><b>{{c.due}}</b></p>
+{% if c.cus %}<p>{{c.L.bill}}<br>{{m.addr(c.cus)}}</p>{% endif %}</div>
+<div class="main"><p style="font-size:14pt">{{m.addr(c.sup)}}</p><table class="it">{{m.head(c)}}{{m.rows(c)}}</table>{{m.tot(c)}}<p>{{c.L.pay}} {{c.note}}</p></div></body></html>

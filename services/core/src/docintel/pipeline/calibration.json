@@ -1,0 +1,16 @@
+{
+ "bias": -1.0,
+ "grounded_exact": 2.2,
+ "grounded_fuzzy": 1.0,
+ "inferred": -1.5,
+ "ocr_conf": 1.5,
+ "agree": 1.6,
+ "disagree": -2.5,
+ "arith_ok": 1.4,
+ "arith_fail": -2.5,
+ "source_text_layer": 0.6,
+ "source_sheet": 2.0,
+ "ambiguous": -1.5,
+ "ocr_conf_neutral": 0.85,
+ "fitted": false
+}

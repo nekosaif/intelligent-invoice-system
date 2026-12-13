@@ -1,0 +1,64 @@
+[project]
+name = "docintel"
+version = "0.1.0"
+description = "Invoice document intelligence: API and worker"
+requires-python = "==3.13.*"
+dependencies = [
+    "aioboto3==15.5.0",
+    "aiohttp==3.14.5",
+    "alembic==1.20.1",
+    "anthropic==2.20.0",
+    "argon2-cffi==25.1.0",
+    "cryptography==51.0.1",
+    "dbos==3.7.0",
+    "fastapi==0.168.0",
+    "greenlet==3.5.6",
+    "httpx2==2.18.1",
+    "pgvector==0.5.1",
+    "pillow==13.0.0",
+    "prometheus-client==0.26.0",
+    "psycopg[binary]==3.3.10",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "python-multipart==0.0.34",
+    "rapidfuzz==3.14.3",
+    "sqlalchemy==2.1.10",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.1",
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "pytest-alembic==0.13.2",
+    "ruff==0.17.7",
+]
+
+[build-system]
+requires = ["uv_build==0.12.23"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "integration: needs the stack from `make up-test`",
+    "gpu: needs a GPU and the model servers",
+    "live: calls a paid cloud API",
+    "needs_pipeline: needs the full pipeline (Task 18) on a running stack",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]

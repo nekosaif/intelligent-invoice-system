@@ -1,0 +1,43 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+# Every response, error pages included. HTML pages set their own CSP in the Next.js app
+# (per-request nonce), see docs/superpowers/specs/2026-12-13-contracts.md §6.
+(common_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+}
+
+https://localhost:8443 {
+	tls internal
+	import common_headers
+
+	handle /api/* {
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		reverse_proxy api:8000
+	}
+
+	# Upstream is resolved per request, so Caddy starts (and answers 502 here) before the
+	# web service exists. `?` sets the fallback CSP only on responses the web app sent without
+	# one (assets outside its middleware); pages keep the app's nonce policy.
+	handle {
+		header ?Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		reverse_proxy web:3000
+	}
+
+	handle_errors {
+		import common_headers
+		@api path /api/*
+		header @api Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		@page not path /api/*
+		header @page Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		respond "{err.status_code} {err.status_text}"
+	}
+}

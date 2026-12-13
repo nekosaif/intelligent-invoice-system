@@ -1,0 +1,7 @@
+# CRITICAL findings `make scan` accepts, one per line with the reason (docs/security.md, "Image scanning").
+# Review on every base-image bump; delete a line as soon as a fixed package exists.
+
+# libxml2 in docintel-db (postgres:18.7-trixie): no fixed Debian package yet. PostgreSQL links it
+# for the SQL/XML functions only; the app sends no XML to the database and its role runs only the
+# app's parameterised statements, so the parser is not reachable with attacker input.
+CVE-2026-6653

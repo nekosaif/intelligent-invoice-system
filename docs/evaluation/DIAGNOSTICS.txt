@@ -1,0 +1,290 @@
+synth: synth-test-local-baseline-final-20261213T120107.json (96 documents)
+latency: synth-test-local-baseline-final-latency-20261213T122943.json (20 documents)
+synth_scan: synth_scan-test-local-baseline-final-20261213T121116.json (96 documents)
+no_grounding: synth-test-local-grounding_mode-off-no_grounding-20261213T125325.json (96 documents)
+no_second_reader: synth-test-local-second_reader-off-no_second_reader-20261213T130306.json (96 documents)
+text_only: synth_scan-test-local-extract_send_images-never-text_only-20261213T124215.json (96 documents)
+cord: cord-test-local-baseline-final-4090-20261213T135538.json (100 documents)
+sroie: sroie-test-local-baseline-final-pro6000-20261213T134428.json (347 documents)
+
+## Field outcomes by cause: cord (n=100 documents; ids in brackets, first 8)
+
+subtotal (65 documents with a truth value):
+    37  correct  [0003, 0004, 0007, 0008, 0009, 0010, 0014, 0016]
+    29  correct_null  [0001, 0006, 0011, 0012, 0015, 0022, 0023, 0024]
+    22  missed: grounding refused a wrong value 1000x too small (not_in_evidence)  [0000, 0002, 0005, 0032, 0034, 0051, 0052, 0053]
+     6  hallucinated  [0018, 0021, 0025, 0035, 0069, 0071]
+     5  missed: model returned null  [0013, 0038, 0089, 0095, 0098]
+     1  missed: no invoice  [0020]
+tax (41 documents with a truth value):
+    59  correct_null  [0001, 0002, 0003, 0004, 0006, 0009, 0010, 0011]
+    22  correct  [0007, 0008, 0016, 0019, 0027, 0028, 0029, 0030]
+    10  missed: grounding refused a wrong value 1000x too small (not_in_evidence)  [0000, 0005, 0034, 0051, 0056, 0059, 0075, 0083]
+     6  missed: model returned null  [0013, 0014, 0038, 0048, 0095, 0098]
+     1  missed: no invoice  [0020]
+     1  wrong  [0033]
+     1  missed: grounding refused a wrong value (not_in_evidence)  [0066]
+total (95 documents with a truth value):
+    52  correct  [0001, 0003, 0004, 0006, 0007, 0008, 0010, 0011]
+    32  missed: grounding refused a wrong value 1000x too small (not_in_evidence)  [0000, 0002, 0005, 0015, 0032, 0034, 0044, 0045]
+     5  missed: model returned null  [0013, 0018, 0071, 0086, 0095]
+     3  correct_null  [0009, 0037, 0039]
+     3  wrong  [0033, 0035, 0096]
+     2  hallucinated  [0057, 0076]
+     1  missed: no invoice  [0020]
+     1  missed: grounding refused a CORRECT value (not_in_evidence)  [0036]
+     1  missed: grounding refused a wrong value (not_in_evidence)  [0089]
+
+## Field outcomes by cause: sroie (n=347 documents; ids in brackets, first 8)
+
+invoice_date (347 documents with a truth value):
+   281  correct  [0000, 0001, 0002, 0003, 0004, 0005, 0006, 0007]
+    40  missed: grounding refused a CORRECT value (not_in_evidence)  [0013, 0035, 0036, 0037, 0038, 0039, 0041, 0044]
+    15  missed: grounding refused a CORRECT value (unknown_line)  [0051, 0091, 0121, 0140, 0229, 0236, 0237, 0240]
+     4  wrong  [0024, 0065, 0138, 0317]
+     4  missed: grounding refused a wrong value (not_in_evidence)  [0043, 0132, 0133, 0168]
+     2  missed: model returned null  [0158, 0238]
+     1  missed: no invoice  [0181]
+supplier_name (347 documents with a truth value):
+   270  correct  [0000, 0001, 0004, 0005, 0006, 0008, 0009, 0010]
+    70  wrong  [0002, 0003, 0007, 0013, 0015, 0018, 0020, 0024]
+     4  missed: grounding refused a CORRECT value (not_in_evidence)  [0108, 0131, 0229, 0260]
+     1  missed: grounding refused a wrong value (not_in_evidence)  [0169]
+     1  missed: no invoice  [0181]
+     1  missed: grounding refused a wrong value (unknown_line)  [0298]
+total (347 documents with a truth value):
+   320  correct  [0000, 0001, 0002, 0003, 0004, 0005, 0006, 0007]
+    11  wrong  [0013, 0110, 0130, 0152, 0169, 0171, 0196, 0230]
+     9  missed: grounding refused a CORRECT value (unknown_line)  [0140, 0229, 0236, 0240, 0243, 0251, 0276, 0298]
+     5  missed: grounding refused a CORRECT value (not_in_evidence)  [0080, 0088, 0119, 0195, 0231]
+     1  missed: no invoice  [0181]
+     1  missed: model returned null  [0192]
+
+## Field outcomes by cause: synth (n=96 documents; ids in brackets, first 8)
+
+currency (96 documents with a truth value):
+    96  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+customer_name (94 documents with a truth value):
+    77  correct  [0012, 0013, 0015, 0016, 0030, 0031, 0032, 0033]
+    10  wrong  [0014, 0051, 0068, 0143, 0177, 0179, 0197, 0212]
+     7  missed: grounding refused a CORRECT value (not_in_evidence)  [0017, 0035, 0125, 0161, 0215, 0251, 0287]
+     2  correct_null  [0052, 0174]
+invoice_date (96 documents with a truth value):
+    89  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0032, 0033]
+     7  wrong  [0030, 0031, 0141, 0161, 0211, 0213, 0230]
+invoice_number (96 documents with a truth value):
+    86  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+    10  missed: grounding refused a CORRECT value (not_visible)  [0032, 0050, 0104, 0122, 0140, 0194, 0212, 0230]
+subtotal (92 documents with a truth value):
+    91  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0031, 0032]
+     3  hallucinated  [0034, 0247, 0249]
+     1  missed: model returned null  [0030]
+     1  correct_null  [0177]
+supplier_name (96 documents with a truth value):
+    78  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0032, 0033]
+     9  missed: model returned null  [0030, 0031, 0071, 0139, 0156, 0157, 0210, 0215]
+     7  wrong  [0048, 0051, 0068, 0120, 0177, 0193, 0214]
+     2  missed: grounding refused a wrong value (not_in_evidence)  [0179, 0197]
+tax (91 documents with a truth value):
+    86  correct  [0012, 0014, 0015, 0016, 0017, 0030, 0031, 0032]
+     5  correct_null  [0013, 0051, 0106, 0159, 0192]
+     5  missed: model returned null  [0034, 0052, 0067, 0175, 0229]
+total (96 documents with a truth value):
+    96  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+
+## Field outcomes by cause: synth_scan (n=96 documents; ids in brackets, first 8)
+
+currency (96 documents with a truth value):
+    91  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0032]
+     2  missed: model returned null  [0174, 0228]
+     1  missed: grounding refused a CORRECT value (not_in_evidence)  [0031]
+     1  missed: grounding refused a CORRECT value (unknown_line)  [0139]
+     1  wrong  [0267]
+customer_name (94 documents with a truth value):
+    79  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+    10  wrong  [0086, 0103, 0157, 0160, 0178, 0196, 0212, 0214]
+     5  missed: grounding refused a CORRECT value (not_in_evidence)  [0105, 0122, 0124, 0177, 0230]
+     2  correct_null  [0052, 0174]
+invoice_date (96 documents with a truth value):
+    82  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0032, 0034]
+     8  wrong  [0030, 0031, 0053, 0141, 0161, 0211, 0213, 0230]
+     6  missed: grounding refused a CORRECT value (not_in_evidence)  [0033, 0048, 0070, 0177, 0210, 0249]
+invoice_number (96 documents with a truth value):
+    82  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+    10  missed: grounding refused a CORRECT value (not_in_evidence)  [0048, 0050, 0066, 0070, 0158, 0174, 0194, 0210]
+     4  wrong  [0195, 0268, 0286, 0287]
+subtotal (92 documents with a truth value):
+    71  correct  [0013, 0014, 0015, 0016, 0031, 0032, 0033, 0035]
+    15  missed: grounding refused a CORRECT value (not_in_evidence)  [0012, 0017, 0030, 0052, 0053, 0084, 0102, 0120]
+     4  hallucinated  [0034, 0177, 0247, 0249]
+     3  wrong  [0068, 0103, 0268]
+     2  missed: model returned null  [0174, 0228]
+     1  missed: grounding refused a wrong value (not_in_evidence)  [0069]
+supplier_name (96 documents with a truth value):
+    78  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0031, 0032]
+    11  missed: grounding refused a CORRECT value (not_in_evidence)  [0049, 0051, 0103, 0104, 0105, 0123, 0141, 0175]
+     4  wrong  [0174, 0177, 0194, 0268]
+     3  missed: model returned null  [0030, 0086, 0228]
+tax (91 documents with a truth value):
+    75  correct  [0012, 0014, 0015, 0016, 0017, 0031, 0032, 0033]
+     8  missed: grounding refused a CORRECT value (not_in_evidence)  [0030, 0070, 0085, 0088, 0139, 0195, 0215, 0250]
+     5  correct_null  [0013, 0051, 0106, 0159, 0192]
+     5  missed: model returned null  [0034, 0052, 0174, 0228, 0247]
+     3  wrong  [0158, 0268, 0282]
+total (96 documents with a truth value):
+    86  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0031, 0032]
+     7  missed: grounding refused a CORRECT value (not_in_evidence)  [0030, 0035, 0053, 0102, 0157, 0195, 0286]
+     2  missed: model returned null  [0174, 0228]
+     1  wrong  [0158]
+
+## Field outcomes by cause: no_grounding (n=96 documents; ids in brackets, first 8)
+
+currency (96 documents with a truth value):
+    96  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+customer_name (94 documents with a truth value):
+    83  correct  [0012, 0013, 0015, 0016, 0030, 0031, 0032, 0033]
+    11  wrong  [0014, 0017, 0051, 0068, 0143, 0177, 0179, 0197]
+     2  correct_null  [0052, 0174]
+invoice_date (96 documents with a truth value):
+    88  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0032, 0033]
+     8  wrong  [0030, 0031, 0141, 0161, 0211, 0213, 0230, 0286]
+invoice_number (96 documents with a truth value):
+    96  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+subtotal (92 documents with a truth value):
+    91  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0031, 0032]
+     2  hallucinated  [0034, 0247]
+     2  correct_null  [0177, 0249]
+     1  missed: model returned null  [0030]
+supplier_name (96 documents with a truth value):
+    77  correct  [0012, 0013, 0014, 0015, 0016, 0032, 0033, 0034]
+    10  wrong  [0017, 0048, 0051, 0068, 0120, 0177, 0179, 0193]
+     9  missed: model returned null  [0030, 0031, 0071, 0139, 0156, 0157, 0210, 0215]
+tax (91 documents with a truth value):
+    86  correct  [0012, 0014, 0015, 0016, 0017, 0030, 0031, 0032]
+     5  correct_null  [0013, 0051, 0106, 0159, 0192]
+     5  missed: model returned null  [0034, 0052, 0067, 0175, 0229]
+total (96 documents with a truth value):
+    96  correct  [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+
+## Paired by document: synth_scan vs synth (n=96 documents in both)
+
+currency: both right 91; only synth_scan right 0 [] (in synth: {}); only synth right 5 [0031, 0139, 0174, 0228, 0267] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 1, 'missed: grounding refused a CORRECT value (unknown_line)': 1, 'missed: model returned null': 2, 'wrong': 1})
+customer_name: both right 67; only synth_scan right 14 [0014, 0017, 0035, 0051, 0068, 0125, 0143, 0161] (in synth: {'wrong': 8, 'missed: grounding refused a CORRECT value (not_in_evidence)': 6}); only synth right 12 [0086, 0103, 0105, 0122, 0124, 0157, 0160, 0178] (in synth_scan: {'wrong': 8, 'missed: grounding refused a CORRECT value (not_in_evidence)': 4})
+invoice_date: both right 82; only synth_scan right 0 [] (in synth: {}); only synth right 7 [0033, 0048, 0053, 0070, 0177, 0210, 0249] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 6, 'wrong': 1})
+invoice_number: both right 74; only synth_scan right 8 [0032, 0104, 0122, 0140, 0212, 0230, 0266, 0284] (in synth: {'missed: grounding refused a CORRECT value (not_visible)': 8}); only synth right 12 [0048, 0066, 0070, 0158, 0174, 0195, 0210, 0228] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 8, 'wrong': 4})
+subtotal: both right 71; only synth_scan right 0 [] (in synth: {}); only synth right 21 [0012, 0017, 0052, 0053, 0068, 0069, 0084, 0102] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 14, 'wrong': 3, 'missed: grounding refused a wrong value (not_in_evidence)': 1, 'missed: model returned null': 2, 'hallucinated': 1})
+supplier_name: both right 64; only synth_scan right 14 [0031, 0048, 0068, 0071, 0120, 0139, 0156, 0157] (in synth: {'missed: model returned null': 7, 'wrong': 5, 'missed: grounding refused a wrong value (not_in_evidence)': 2}); only synth right 14 [0049, 0086, 0103, 0104, 0105, 0123, 0141, 0174] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 10, 'missed: model returned null': 1, 'wrong': 3})
+tax: both right 77; only synth_scan right 3 [0067, 0175, 0229] (in synth: {'missed: model returned null': 3}); only synth right 14 [0030, 0070, 0085, 0088, 0139, 0158, 0174, 0195] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 8, 'wrong': 3, 'missed: model returned null': 3})
+total: both right 86; only synth_scan right 0 [] (in synth: {}); only synth right 10 [0030, 0035, 0053, 0102, 0157, 0158, 0174, 0195] (in synth_scan: {'missed: grounding refused a CORRECT value (not_in_evidence)': 7, 'wrong': 1, 'missed: model returned null': 2})
+
+## Line items: synth (clean PDF) (n=96 documents, 2167 truth rows, 2167 predicted rows, 2038 fully correct rows)
+
+  documents with every row right: 80; with fewer rows than truth: 0 []; with none: 0 []; with more: 0 []
+  rows missing (truth minus predicted, summed over documents with fewer rows): 0
+  line-item notes (first invoice per document): {'quantity:ungrounded:not_in_evidence': 64, 'quantity:not_visible': 34, 'amount:not_visible': 1}
+  row recall by page count: 1 page(s): 66 docs, 347/367 = 0.946; 2 page(s): 24 docs, 1331/1440 = 0.924; 3 page(s): 6 docs, 360/360 = 1.000
+
+## Line items: synth_scan (n=96 documents, 2167 truth rows, 1724 predicted rows, 734 fully correct rows)
+
+  documents with every row right: 5; with fewer rows than truth: 37 [0015, 0030, 0033, 0035, 0050, 0053, 0066, 0070]; with none: 0 []; with more: 6 [0086, 0104, 0177, 0233, 0246, 0248]
+  rows missing (truth minus predicted, summed over documents with fewer rows): 456
+  line-item notes (first invoice per document): {'amount:ungrounded:not_in_evidence': 304, 'description:ungrounded:not_in_evidence': 226, 'quantity:ungrounded:not_in_evidence': 214, 'unit_price:ungrounded:not_in_evidence': 137, 'arith_fail': 45, 'description:ungrounded:invalid_value': 1}
+  row recall by page count: 1 page(s): 66 docs, 105/367 = 0.286; 2 page(s): 24 docs, 480/1440 = 0.333; 3 page(s): 6 docs, 149/360 = 0.414
+  of 80 documents whose line items were fully right on the clean PDF, 75 are not fully right on the scan
+
+## Over-splitting: synth_scan (96 documents)
+
+  documents by invoices produced: {1: 94, 2: 2}; with an open uncertain_split issue: 29
+  of 37 documents with fewer rows than truth (456 rows missing), 2 were split into several invoices, holding 23 rows outside the scored first invoice
+
+## Line items: synth_scan text_only (n=96 documents, 2167 truth rows, 2003 predicted rows, 698 fully correct rows)
+
+  documents with every row right: 5; with fewer rows than truth: 44 [0012, 0015, 0030, 0031, 0032, 0035, 0050, 0051]; with none: 1 [0284]; with more: 10 [0066, 0085, 0104, 0107, 0124, 0139, 0193, 0212]
+  rows missing (truth minus predicted, summed over documents with fewer rows): 190
+  line-item notes (first invoice per document): {'amount:ungrounded:not_in_evidence': 272, 'quantity:ungrounded:not_in_evidence': 193, 'arith_fail': 156, 'description:ungrounded:not_in_evidence': 139, 'unit_price:ungrounded:not_in_evidence': 77}
+  row recall by page count: 1 page(s): 66 docs, 78/367 = 0.213; 2 page(s): 24 docs, 496/1440 = 0.344; 3 page(s): 6 docs, 124/360 = 0.344
+  of 80 documents whose line items were fully right on the clean PDF, 75 are not fully right on the scan
+
+## Paired by document: synth vs no_grounding (n=96 documents in both)
+
+currency: both right 96; only synth right 0 [] (in no_grounding: {}); only no_grounding right 0 [] (in synth: {})
+customer_name: both right 79; only synth right 0 [] (in no_grounding: {}); only no_grounding right 6 [0035, 0125, 0161, 0215, 0251, 0287] (in synth: {'missed: grounding refused a CORRECT value (not_in_evidence)': 6})
+invoice_date: both right 88; only synth right 1 [0286] (in no_grounding: {'wrong': 1}); only no_grounding right 0 [] (in synth: {})
+invoice_number: both right 86; only synth right 0 [] (in no_grounding: {}); only no_grounding right 10 [0032, 0050, 0104, 0122, 0140, 0194, 0212, 0230] (in synth: {'missed: grounding refused a CORRECT value (not_visible)': 10})
+subtotal: both right 92; only synth right 0 [] (in no_grounding: {}); only no_grounding right 1 [0249] (in synth: {'hallucinated': 1})
+supplier_name: both right 77; only synth right 1 [0017] (in no_grounding: {'wrong': 1}); only no_grounding right 0 [] (in synth: {})
+tax: both right 91; only synth right 0 [] (in no_grounding: {}); only no_grounding right 0 [] (in synth: {})
+total: both right 96; only synth right 0 [] (in no_grounding: {}); only no_grounding right 0 [] (in synth: {})
+
+## What the baseline's grounding refusals would have stored (judged by the no_grounding arm on the same document)
+
+    16  refused value was correct; no_grounding stored: correct  [0032:invoice_number, 0035:customer_name, 0050:invoice_number, 0104:invoice_number, 0122:invoice_number, 0125:customer_name, 0140:invoice_number, 0161:customer_name]
+     2  refused value was wrong; no_grounding stored: wrong  [0179:supplier_name, 0197:supplier_name]
+     1  refused value was correct; no_grounding stored: wrong  [0017:customer_name]
+  hallucinated fields, baseline: 3 [0034:subtotal=35915.69, 0247:subtotal=1061.13, 0249:subtotal=9653.12]
+  hallucinated fields, no_grounding: 2 [0034:subtotal=35915.69, 0247:subtotal=1061.13]
+
+## Line items: no_grounding (n=96 documents, 2167 truth rows, 2169 predicted rows, 2103 fully correct rows)
+
+  documents with every row right: 93; with fewer rows than truth: 0 []; with none: 0 []; with more: 1 [0052]
+  rows missing (truth minus predicted, summed over documents with fewer rows): 0
+  line-item notes (first invoice per document): {'quantity:ungrounded:not_in_evidence': 64, 'grounding_off': 64, 'arith_fail': 64}
+  row recall by page count: 1 page(s): 66 docs, 367/367 = 1.000; 2 page(s): 24 docs, 1376/1440 = 0.956; 3 page(s): 6 docs, 360/360 = 1.000
+
+## Line-item quantity cells: baseline vs no_grounding (2167 truth rows)
+
+   2025  baseline right (no note); no_grounding right  documents: 95 [0012, 0013, 0014, 0015, 0016, 0017, 0030, 0031]
+     64  baseline null (quantity:ungrounded:not_in_evidence); no_grounding wrong  documents: 2 [0214, 0229]
+     34  baseline null (quantity:not_visible); no_grounding right  documents: 13 [0034, 0052, 0070, 0088, 0106, 0124, 0142, 0160]
+     30  baseline null (no note); no_grounding right  documents: 1 [0175]
+     14  skipped (repeated or unaligned description)  documents: 0 []
+
+## Rerun spread: synth baseline (concurrency 12) vs latency run (concurrency 1), same build and arm (20 documents, 160 header outcomes)
+
+  header outcomes that changed: 1 ['0052:tax missed->correct']
+  documents whose line items changed (fully correct rows / predicted rows): 1 ['0052 7/8->6/9 (truth 8)']
+
+## Paired by document: synth vs no_second_reader (n=96 documents in both)
+
+currency: both right 96; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+customer_name: both right 79; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+invoice_date: both right 88; only synth right 1 [0286] (in no_second_reader: {'wrong': 1}); only no_second_reader right 0 [] (in synth: {})
+invoice_number: both right 86; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+subtotal: both right 92; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 1 [0249] (in synth: {'hallucinated': 1})
+supplier_name: both right 78; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+tax: both right 91; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+total: both right 96; only synth right 0 [] (in no_second_reader: {}); only no_second_reader right 0 [] (in synth: {})
+
+## Review: cord (99 of 99 documents with an invoice need review)
+
+  documents with an open error/warning of each code: {'missing_field': 99, 'ungrounded_value': 48, 'low_quality_scan': 17, 'low_confidence': 16, 'totals_mismatch': 9, 'line_amount_mismatch': 2, 'lines_sum_mismatch': 2, 'negative_amount': 1}
+  required fields reported missing (error): {'invoice_number': 99, 'invoice_date': 99, 'currency': 98, 'supplier_name': 92, 'total': 42}
+  still in review if low_confidence were ignored: 99; if missing_field were ignored: 73
+
+## Review: sroie (346 of 346 documents with an invoice need review)
+
+  documents with an open error/warning of each code: {'missing_field': 345, 'ungrounded_value': 294, 'low_confidence': 200, 'totals_mismatch': 101, 'ambiguous_date': 98, 'lines_sum_mismatch': 40, 'line_amount_mismatch': 39, 'date_too_old': 19, 'negative_amount': 4, 'possible_duplicate': 1}
+  required fields reported missing (error): {'currency': 318, 'invoice_date': 61, 'invoice_number': 34, 'total': 15, 'supplier_name': 6}
+  still in review if low_confidence were ignored: 346; if missing_field were ignored: 337
+
+## Review: synth (64 of 96 documents with an invoice need review)
+
+  documents with an open error/warning of each code: {'missing_field': 39, 'suspicious_content': 24, 'ungrounded_value': 19, 'totals_mismatch': 17, 'low_confidence': 15, 'ambiguous_date': 7, 'lines_sum_mismatch': 3, 'uncertain_split': 2}
+  required fields reported missing (error): {'supplier_name': 11, 'invoice_number': 10}
+  still in review if low_confidence were ignored: 62; if missing_field were ignored: 51
+
+## Review: synth_scan (90 of 96 documents with an invoice need review)
+
+  documents with an open error/warning of each code: {'missing_field': 57, 'low_confidence': 57, 'ungrounded_value': 50, 'low_quality_scan': 29, 'uncertain_split': 29, 'line_amount_mismatch': 22, 'totals_mismatch': 17, 'ambiguous_date': 12, 'lines_sum_mismatch': 9, 'negative_amount': 1}
+  required fields reported missing (error): {'supplier_name': 14, 'invoice_number': 10, 'total': 9, 'invoice_date': 6, 'currency': 4}
+  still in review if low_confidence were ignored: 78; if missing_field were ignored: 87
+
+## Register: register-test-local-baseline-final-4090-harnessfix-20261213T142524.json (24 injected, 80 non-injected invoices)
+
+  not detected: INV-2025-0267 (row_removed): expected missing_left, got None
+  not attributed to an injected row: mismatch register INV-2025-0031 / PDF INV-2025-0031 diffs {'invoice_date': ['2025-06-08', '2025-08-06']}
+  not attributed to an injected row: mismatch register FA-2026-0142 / PDF FA-2026-0142 diffs {'invoice_date': ['2026-05-07', '2026-07-05']}
+  not attributed to an injected row: mismatch register RE-2026-0162 / PDF RE-2026-0162 diffs {'invoice_date': ['2026-12-02', '2026-02-12']}
+  not attributed to an injected row: mismatch register INV-2025-0212 / PDF INV-2025-0212 diffs {'invoice_date': ['2025-04-09', '2025-09-04']}
+  not attributed to an injected row: mismatch register FA-2025-0231 / PDF None diffs {'invoice_date': ['2025-12-02', '2025-02-12']}
+  not attributed to an injected row: missing_left register None / PDF None diffs {}

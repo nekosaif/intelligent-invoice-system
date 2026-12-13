@@ -1,0 +1,7 @@
+{% import "_m.html" as m %}<html><head><style>{{base|safe}}
+@page{size:A4;margin:20mm} body{font:10pt "Synth Cabin"} h1{font-size:16pt;margin:0} .it{width:100%;margin-top:8mm} .it td{padding:6px 0;border-bottom:1px solid #aaa;vertical-align:top} .it small{color:#555}
+.sum{margin-top:6mm;display:flex;justify-content:flex-end} .tot{width:80mm} .tot td{padding:3px 0} .grand td{font-weight:bold;border-top:1px solid #000;border-bottom:1px solid #000}
+</style></head><body><h1>{{c.title}}</h1>{{c.L.no}} <span class="nw">{{c.number}}</span> / {{c.date}}<br>{{c.sup.name}}, {{c.sup.lines|join(", ")}}
+{% if c.cus %}<p>{{c.L.bill}}: {{c.cus.name}}<br>{{c.cus.lines|join(", ")}}</p>{% endif %}
+<table class="it"><thead><tr><td><b>{{c.L.desc}}</b></td><td class="r"><b>{{c.L.amt}}</b></td></tr></thead><tbody>{% for i in c.rows %}<tr><td>{{i.desc}}<br><small>{{c.L.qty}} {{i.qty}} × {{i.unit}}</small></td><td class="r nw">{{i.amount}}</td></tr>{% endfor %}</tbody></table>
+<div class="sum">{{m.tot(c)}}</div><p>{{c.L.due}}: {{c.due}}. {{c.L.pay}} {{c.note}}</p></body></html>

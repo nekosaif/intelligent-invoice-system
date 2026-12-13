@@ -1,0 +1,4 @@
+{% macro head(c, idx=false) %}<thead><tr>{% if idx %}<th>#</th>{% endif %}<th>{{c.L.desc}}</th><th class="r">{{c.L.qty}}</th><th class="r">{{c.L.unit}}</th><th class="r">{{c.L.amt}}</th></tr></thead>{% endmacro %}
+{% macro rows(c, idx=false) %}<tbody>{% for i in c.rows %}<tr>{% if idx %}<td>{{loop.index}}</td>{% endif %}<td>{{i.desc}}</td><td class="r nw">{{i.qty}}</td><td class="r nw">{{i.unit}}</td><td class="r nw">{{i.amount}}</td></tr>{% endfor %}</tbody>{% endmacro %}
+{% macro tot(c, cls="tot") %}<table class="{{cls}}">{% for t in c.tot %}<tr class="{{t.kind}}"><td>{{t.label}}</td><td class="r nw">{{t.value}}</td></tr>{% endfor %}</table>{% endmacro %}
+{% macro addr(p) %}<b>{{p.name}}</b>{% for l in p.lines %}<br>{{l}}{% endfor %}{% endmacro %}

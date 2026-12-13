@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Ledger palette: neutral paper surfaces, green-ink accent, red and amber only for problems. */
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f6f6f4;
+  --color-sheet: #ffffff;
+  --color-shade: #eeeeeb;
+  --color-ink: #1c1b19;
+  --color-ink-2: #53514c;
+  --color-ink-3: #6a675f;
+  --color-rule: rgb(28 27 25 / 0.1);
+  --color-rule-strong: rgb(28 27 25 / 0.2);
+
+  --color-ledger: #1d5c47;
+  --color-ledger-deep: #154535;
+  --color-ledger-soft: #e7f0ec;
+  --color-alert: #b42318;
+  --color-alert-soft: #fbecea;
+  --color-caution: #8a5300;
+  --color-caution-soft: #f8f0e1;
+
+  /* Type scale: body is 14px (text-sm); these three are the app's other steps. */
+  --text-meta: 13px;
+  --text-meta--line-height: 1.25rem;
+  --text-section: 15px;
+  --text-section--line-height: 1.375rem;
+  --text-key: 11px;
+  --text-key--line-height: 1rem;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    @apply bg-paper text-ink font-sans text-sm antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible { outline-color: var(--color-ledger); }
+  ::selection { background: var(--color-ledger-soft); }
+}
+
+/* Native <progress>, styled once. Paints thin like a ruled line. */
+@layer components {
+  .bar {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--color-shade);
+    color: var(--color-ledger);
+  }
+  .bar::-webkit-progress-bar { background: var(--color-shade); }
+  .bar::-webkit-progress-value { background: var(--color-ledger); }
+  .bar::-moz-progress-bar { background: var(--color-ledger); }
+  .bar:indeterminate { background: repeating-linear-gradient(90deg, var(--color-rule-strong) 0 6px, transparent 6px 10px); }
+  .bar:indeterminate::-webkit-progress-bar { background: transparent; }
+  .bar.is-error::-webkit-progress-value { background: var(--color-alert); }
+  .bar.is-error::-moz-progress-bar { background: var(--color-alert); }
+
+  /* positioned, so a screen-reader-only header inside a scrolling table never widens the page */
+  .ledger { position: relative; }
+  /* Accounting double rule under table headers. */
+  .ledger thead th { border-bottom: 3px double var(--color-rule-strong); }
+  .ledger tbody tr + tr > :is(td, th) { border-top: 1px solid var(--color-rule); }
+  /* One row state for every ledger table: hover and keyboard focus inside a row both shade it. */
+  .ledger tbody tr:hover, .ledger tbody tr:focus-within { background: var(--color-paper); }
+
+  dialog::backdrop { background: rgb(28 27 25 / 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

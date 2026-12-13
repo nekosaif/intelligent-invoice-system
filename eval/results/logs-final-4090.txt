@@ -1,0 +1,119 @@
+[18:01:07] start synth_test
+[18:11:16] end synth_test rc=0
+[18:11:16] start synth_scan_test
+[18:28:59] end synth_scan_test rc=0
+[18:28:59] start latency
+[18:29:07] switched to queue runner
+[18:29:07] 4090 start latency
+[18:29:07] 4090 end latency rc=1
+[18:29:07] 4090 returned latency to the queue
+[18:29:07] 4090 start latency
+[18:29:08] 4090 end latency rc=1
+[18:29:08] 4090 returned latency to the queue
+[18:29:08] 4090 start latency
+[18:29:08] 4090 end latency rc=1
+[18:29:08] 4090 returned latency to the queue
+[18:29:08] 4090 start latency
+[18:29:09] 4090 end latency rc=1
+[18:29:09] 4090 returned latency to the queue
+[18:29:09] 4090 start latency
+[18:29:09] 4090 end latency rc=1
+[18:29:09] 4090 returned latency to the queue
+[18:29:09] 4090 start latency
+[18:29:10] 4090 end latency rc=1
+[18:29:10] 4090 returned latency to the queue
+[18:29:10] 4090 start latency
+[18:29:10] 4090 end latency rc=1
+[18:29:10] 4090 returned latency to the queue
+[18:29:10] 4090 start latency
+[18:29:11] 4090 end latency rc=1
+[18:29:11] 4090 returned latency to the queue
+[18:29:11] 4090 start latency
+[18:29:11] 4090 end latency rc=1
+[18:29:11] 4090 returned latency to the queue
+[18:29:11] 4090 start latency
+[18:29:12] 4090 end latency rc=1
+[18:29:12] 4090 returned latency to the queue
+[18:29:12] 4090 start latency
+[18:29:12] 4090 end latency rc=1
+[18:29:12] 4090 returned latency to the queue
+[18:29:12] 4090 start latency
+[18:29:13] 4090 end latency rc=1
+[18:29:13] 4090 returned latency to the queue
+[18:29:13] 4090 start latency
+[18:29:13] 4090 end latency rc=1
+[18:29:13] 4090 returned latency to the queue
+[18:29:13] 4090 start latency
+[18:29:14] 4090 end latency rc=1
+[18:29:14] 4090 returned latency to the queue
+[18:29:14] 4090 start latency
+[18:29:14] 4090 end latency rc=1
+[18:29:14] 4090 returned latency to the queue
+[18:29:14] 4090 start latency
+[18:29:15] 4090 end latency rc=1
+[18:29:15] 4090 returned latency to the queue
+[18:29:15] 4090 start latency
+[18:29:15] 4090 end latency rc=1
+[18:29:15] 4090 returned latency to the queue
+[18:29:15] 4090 start latency
+[18:29:16] 4090 end latency rc=1
+[18:29:16] 4090 returned latency to the queue
+[18:29:16] 4090 start latency
+[18:29:16] 4090 end latency rc=1
+[18:29:16] 4090 returned latency to the queue
+[18:29:16] 4090 start latency
+[18:29:17] 4090 end latency rc=1
+[18:29:17] 4090 returned latency to the queue
+[18:29:17] 4090 start latency
+[18:29:17] 4090 end latency rc=1
+[18:29:17] 4090 returned latency to the queue
+[18:29:17] 4090 start latency
+[18:29:18] 4090 end latency rc=1
+[18:29:18] 4090 returned latency to the queue
+[18:29:18] 4090 start latency
+[18:29:18] 4090 end latency rc=1
+[18:29:18] 4090 returned latency to the queue
+[18:29:18] 4090 start latency
+[18:29:19] 4090 end latency rc=1
+[18:29:19] 4090 returned latency to the queue
+[18:29:19] 4090 start latency
+[18:29:19] 4090 end latency rc=1
+[18:29:19] 4090 returned latency to the queue
+[18:29:19] 4090 start latency
+[18:29:20] 4090 end latency rc=1
+[18:29:20] 4090 returned latency to the queue
+[18:29:20] 4090 start latency
+[18:29:20] 4090 end latency rc=1
+[18:29:20] 4090 returned latency to the queue
+[18:29:20] 4090 start latency
+[18:29:21] 4090 end latency rc=1
+[18:29:21] 4090 returned latency to the queue
+[18:29:21] 4090 start latency
+[18:29:21] 4090 end latency rc=1
+[18:29:21] 4090 returned latency to the queue
+[18:29:21] 4090 start latency
+[18:29:22] 4090 end latency rc=1
+[18:29:22] 4090 returned latency to the queue
+[18:29:22] 4090 start latency
+[18:29:22] 4090 end latency rc=1
+[18:29:22] 4090 returned latency to the queue
+[18:29:22] 4090 start latency
+[18:29:23] 4090 end latency rc=1
+[18:29:23] 4090 returned latency to the queue
+[18:29:23] 4090 start latency
+[18:29:42] 4090 start latency
+[18:42:10] 4090 end latency rc=0
+[18:42:10] 4090 start text_only_scan
+[18:53:19] 4090 end text_only_scan rc=0
+[18:53:19] 4090 start ablgroup
+[19:12:00] 4090 end ablgroup rc=0
+[19:12:00] 4090 start streams
+[19:12:00] 4090 end streams rc=1
+[19:12:00] 4090 returned streams to the queue
+[19:12:20] 4090 start streams
+[19:42:31] 4090 end streams rc=0
+[19:42:31] 4090 start register
+[19:55:31] 4090 end register rc=0
+[19:55:31] 4090 start cord
+[20:02:09] 4090 end cord rc=0
+[20:02:09] 4090: nothing left for me

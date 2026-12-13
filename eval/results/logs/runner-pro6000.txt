@@ -1,0 +1,5 @@
+[18:31:28] pro6000 start scale
+[19:44:20] pro6000 end scale rc=0
+[19:44:20] pro6000 start sroie
+[20:10:39] pro6000 end sroie rc=0
+[20:10:39] pro6000: nothing left for me

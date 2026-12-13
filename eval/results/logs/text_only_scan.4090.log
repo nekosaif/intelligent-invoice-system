@@ -1,0 +1,13 @@
+compose files of the running worker: ./compose.yaml,./compose.gpu.yaml,~/.claude/jobs/5e111f1d/tmp/dev-local-llm.yaml
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 
+worker env ok: EXTRACT_SEND_IMAGES=never
+/config ok: extract_send_images=never | freshness checked
+./eval/results/synth_scan-test-local-extract_send_images-never-text_only-20261213T124215.json
+restoring worker (no override)
+ Container docintel-worker-1 Recreate 
+ Container docintel-worker-1 Recreated 
+ Container docintel-worker-1 Starting 
+ Container docintel-worker-1 Started 
