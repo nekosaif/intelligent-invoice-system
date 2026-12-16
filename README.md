@@ -44,7 +44,7 @@ Then pick one of three modes. Start with the GPU mode if you have the GPU: it is
 
 | Mode | Command | What runs where |
 |---|---|---|
-| GPU, local model (the evaluated mode) | `make up-gpu` | Every number in the evaluation comes from this mode. Adds `vllm-llm`: Qwen3.5-9B in FP8 with a 32k context on one NVIDIA GPU with 24 GB. vLLM takes `LLM_GPU_UTIL` (default 0.85) of the whole GPU's memory, so on a larger or shared GPU set it in `.env` to what is free (0.22 is enough on a 96 GB card). `LLM_PROVIDER` defaults to `local`. Optional VL page reader: add `--profile vl-reader` and `OCR_ENGINE=paddleocr_vl LLM_GPU_UTIL=0.62 LLM_CONCURRENCY=2` (see `compose.gpu.yaml`) |
+| GPU, local model (the evaluated mode) | `make up-gpu` | Every number in the published evaluation comes from this mode (the later DGX Spark runs used the same local provider with the model served from DGX Spark (GB10)). Adds `vllm-llm`: Qwen3.5-9B in FP8 with a 32k context on one NVIDIA GPU with 24 GB. vLLM takes `LLM_GPU_UTIL` (default 0.85) of the whole GPU's memory, so on a larger or shared GPU set it in `.env` to what is free (0.22 is enough on a 96 GB card). `LLM_PROVIDER` defaults to `local`. Optional VL page reader: add `--profile vl-reader` and `OCR_ENGINE=paddleocr_vl LLM_GPU_UTIL=0.62 LLM_CONCURRENCY=2` (see `compose.gpu.yaml`) |
 | Private | `make up-private` | The GPU mode with nothing leaving the machine: the worker loses its only route out, and api and worker refuse to start with any provider but the local one. `scripts/check_private_mode.sh` proves both on a fresh stack ([`docs/security.md`](docs/security.md#private-mode)) |
 | CPU, cloud model (implemented, not evaluated in this submission) | `make secrets`, paste your Anthropic API key into `secrets/anthropic_api_key` (never into `.env`), then `make up` | Requires the `anthropic_api_key` secret; without it extraction fails and the file page shows "Cloud model not configured: set the anthropic_api_key secret or use local mode." Not run against the live Claude API for this submission. In the test suite the Claude path runs against a fake client. One manual end-to-end run used an Anthropic-compatible stub that forwarded to a free, non-Claude OpenRouter model (`scripts/anthropic_stub.py`, see `services/core/README.md`). That run exercised the code path only; Claude's own accuracy is unevaluated, and the run is not part of `make test-report`. Everything on CPU: RapidOCR for scans, embeddings on CPU. Extraction calls Claude Opus 5.5 (`LLM_PROVIDER=claude`, the default for `make up`), which costs money per document |
 
@@ -63,6 +63,20 @@ Open https://localhost:8443 and sign in. (A stack given another `EDGE_PORT` in `
 ### A demo set
 
 `make demo` creates an admin `demo@docintel.local` with a generated password in `secrets/demo-password`, then uploads a mixed set: a digital invoice with one field left off the page, a scanned receipt, a PDF holding three invoices, a password-protected PDF and a register CSV of those three invoices with one total changed. `make demo-clean` erases them again. In cloud mode Claude extracts its documents, and those calls are billed. [`docs/walkthrough-script.md`](docs/walkthrough-script.md) walks through the result.
+
+### Hosted demo
+
+A read-only copy runs at **https://projects.nekosaif.com/intelligent-invoice-system**, preloaded with the demo set above. It is open to anyone, with no password: a visitor lands straight in the file list as `demo-viewer@docintel.local`, a `viewer` (`DEMO_VIEWER_EMAIL` in `compose.public.yaml`, see [`services/core/README.md`](services/core/README.md#configuration)). You can open files, read invoices against their pages, search, open saved comparisons and see operations, but not upload, edit, approve, reject or start a reconciliation (the API answers 403). A "Read-only demo" note at the top of each page links to the real sign-in form, which the owner's admin account still uses. That viewer has no password login while the demo is on. Extraction there uses the owner's hosted Qwen4-35B-A3B through the `local` provider (an OpenAI-compatible server with a key), so its results are not the evaluated configuration below.
+
+How it is run: `compose.public.yaml` is the CPU stack as compose project `iis` with its own image tags, subnets and ports, so it sits beside a dev stack. Caddy serves it in plain HTTP on `127.0.0.1:8580` for a Cloudflare tunnel on the same host (Cloudflare terminates TLS), under the sub-path, and also on `https://localhost:8544/intelligent-invoice-system` (the same app, for `make demo-public` and local checks). Put the model key in `secrets/qwen4_api_key` and its base URL in `secrets/qwen4_base_url`, then:
+
+```bash
+make up-public       # secrets, build (web with NEXT_PUBLIC_BASE_PATH=/intelligent-invoice-system), db, bucket, migrate, start
+make demo-public     # the demo viewer and make demo as the admin (password in secrets/demo-password)
+make down-public
+```
+
+Any other command on that stack needs the same settings, `IIS_LLM_BASE_URL=$(cat secrets/qwen4_base_url) EDGE_PORT=8544 EDGE_NET_PREFIX=10.231.20 docker compose -p iis -f compose.yaml -f compose.public.yaml ...` (`PUBLIC_COMPOSE` in the Makefile). A bare `docker compose` here acts on the project `docintel`. Sub-path settings: [`web/README.md`](web/README.md#serving-under-a-sub-path) and [`services/core/README.md`](services/core/README.md#serving-under-a-sub-path).
 
 ## Architecture
 
@@ -184,6 +198,24 @@ Full tables, method and diagnosis: [docs/evaluation/REPORT.md](docs/evaluation/R
 - Speed on the RTX 4090: 9.585 synthetic documents per minute at 12 in flight; one document at a time, 19.802 s p50 and 83.166 s p95 per document (19 documents). Cost per document has no price on the local model; a synthetic document uses about 9,050 input and 2,460 output tokens.
 - Turning grounding off raises all fields correct to 0.625, because grounding refuses some correct values it cannot find printed exactly; on CORD it is what keeps amounts misread by a factor of 1000 out of the data. Every receipt goes to review, mainly because receipts lack required invoice fields.
 - No cloud model was evaluated. Confidence scores use hand-set coefficients.
+
+### Three-way comparison (same held-out sets, two more runs)
+
+The same frozen pipeline was run twice more with the LLM served from NVIDIA DGX Spark (GB10): once with the same Qwen3.5-9B, once with Qwen4-35B-A3B. The document pipeline ran on the x86 host's CPU in both. Serving setup and concurrency differ per dataset, both DGX runs used a newer build whose routing changes which documents go to review, and speeds are not comparable across columns. Per-dataset tables, settings and caveats: [docs/evaluation/SUMMARY.md](docs/evaluation/SUMMARY.md#three-way-comparison-added-2026-12-15).
+
+| Dataset (denominator) | Qwen3.5-9B, RTX 4090 (published) | Qwen3.5-9B, DGX Spark | Qwen4-35B-A3B, DGX Spark |
+|---|---|---|---|
+| Synthetic clean: all fields correct (96) | 0.396 [0.302, 0.490] | 0.385 [0.292, 0.479] | 0.448 [0.344, 0.542] |
+| Synthetic clean: line-item F1 (2167 rows) | 0.940 | 0.982 | 0.777 |
+| Synthetic scans: all fields correct (96) | 0.010 [0.000, 0.031] | 0.000 [0.000, 0.000] | 0.031 [0.000, 0.073], 15 of 96 failed |
+| Synthetic scans: line-item F1 (2167 rows) | 0.377 | 0.375 | 0.172 |
+| CORD: all fields correct (100) | 0.200 [0.120, 0.280] | 0.190 [0.110, 0.270] | 0.260 [0.180, 0.350] |
+| SROIE: all fields correct (347) | 0.599 [0.545, 0.654] (RTX PRO 6000) | 0.597 [0.542, 0.651] | 0.683 [0.634, 0.732] |
+| Splitting: boundary F1 (29 streams, 67 cuts) | 0.993 [0.977, 1.000] | 0.993 [0.977, 1.000] | 0.993 [0.977, 1.000] |
+| Register: detected of 24 / false alarms of 80 | 23 / 5 | 23 / 5 | 22 / 4 |
+| 1000-page file: boundary F1 / field accuracy | 0.998 / 0.949 (RTX PRO 6000) | 0.996 / 0.947 | 1.000 / 0.976, 1 document failed |
+
+Qwen4-35B-A3B reads header fields better (SROIE, CORD amounts, synthetic headers), but on 22 of the 30 clean synthetic documents with 60 line items it returned only the rows of page 1, and 15 long scans failed with request timeouts on the hosted endpoint. On the four document datasets the 9B on DGX Spark matches the published 9B on all fields correct within one document.
 
 ## Repository map
 

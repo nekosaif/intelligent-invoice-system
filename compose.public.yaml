@@ -1,0 +1,61 @@
+# Hosted demo (README, "Hosted demo"): https://projects.nekosaif.com/intelligent-invoice-system through
+# a Cloudflare tunnel on this host, as project `iis` beside any dev stack. CPU only; the model is a
+# hosted OpenAI-compatible server reached through the `local` provider. Use `make up-public` and
+# `make down-public`: PUBLIC_COMPOSE in the Makefile sets the interpolation variables this needs
+# (EDGE_PORT=8544, EDGE_NET_PREFIX=10.231.20), so the edge network and ports never clash with docintel's.
+#   127.0.0.1:8580  plain HTTP for the tunnel (Caddyfile, last site), served under the base path
+#   https://localhost:8544  the usual site, for make demo-public and local checks
+name: iis
+
+x-llm: &llm
+  LLM_PROVIDER: local
+  LOCAL_LLM_BASE_URL: ${IIS_LLM_BASE_URL:?the hosted model's base URL; make up-public reads it from secrets/qwen4_base_url}
+  LLM_MODEL_EXTRACT: qwen4-35b-a3b
+  LLM_MODEL_VERIFY: qwen4-35b-a3b
+  LLM_MODEL_SEGMENT: qwen4-35b-a3b
+  LLM_MODEL_MAP: qwen4-35b-a3b
+  LLM_MODEL_QUERY: qwen4-35b-a3b
+  LLM_CONCURRENCY: "4"
+
+services:
+  caddy:
+    ports: ["127.0.0.1:8580:8580"]
+
+  api:
+    image: docintel-core:iis  # never the dev stack's docintel-core:dev
+    environment:
+      <<: *llm
+      PUBLIC_ORIGIN: "https://projects.nekosaif.com,https://localhost:${EDGE_PORT:-8544}"
+      DEMO_VIEWER_EMAIL: demo-viewer@docintel.local  # open to anyone as this viewer (make demo-public)
+
+  worker:
+    image: docintel-core:iis
+    environment:
+      <<: *llm
+      LOCAL_LLM_API_KEY_FILE: /run/secrets/qwen4_api_key
+    secrets: [qwen4_api_key]
+
+  migrate:
+    image: docintel-core:iis
+
+  db:
+    image: docintel-db:iis
+
+  web:
+    build:
+      args: {NEXT_PUBLIC_BASE_PATH: /intelligent-invoice-system}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/intelligent-invoice-system/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
+# Fixed subnets: the default address pools on this host are nearly used up. 10.231.21.1 (the
+# `public` gateway) is the tunnel's peer that the Caddyfile trusts.
+networks:
+  public: {ipam: {config: [{subnet: 10.231.21.0/24}]}}
+  egress: {ipam: {config: [{subnet: 10.231.22.0/24}]}}
+  data: {ipam: {config: [{subnet: 10.231.23.0/24}]}}
+  sandbox: {ipam: {config: [{subnet: 10.231.24.0/24}]}}
+  ai: {ipam: {config: [{subnet: 10.231.25.0/24}]}}
+  search: {ipam: {config: [{subnet: 10.231.26.0/24}]}}
+
+secrets:
+  qwen4_api_key: {file: ./secrets/qwen4_api_key}  # the hosted model's key; mode 644 like the others

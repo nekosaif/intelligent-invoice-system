@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,10 +7,27 @@ import { api, ApiError } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { safeNext } from "@/lib/redirect";
 
+// When the open demo last sent this tab on: bounced back here within DEMO_RETRY_MS means its session did not
+// take (a refused cookie), so show the form instead of looping.
+const DEMO_AT = "demo-entered-at";
+const DEMO_RETRY_MS = 30_000;
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  // Sent here from a page (?next) on a deployment with the open demo: enter it, no click. Opened on purpose
+  // (no ?next: the demo note's Sign in, after signing out) or demo off: the form. Blank until decided.
+  const [form, setForm] = useState(false);
+  const started = useRef(false); // strict mode runs effects twice
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const next = new URLSearchParams(window.location.search).get("next");
+    const tryDemo = next !== null && Date.now() - Number(sessionStorage.getItem(DEMO_AT) ?? 0) >= DEMO_RETRY_MS;
+    if (tryDemo) sessionStorage.setItem(DEMO_AT, String(Date.now()));
+    (tryDemo ? api.post("/auth/demo") : Promise.reject())
+      .then(() => window.location.assign(safeNext(next, window.location.origin)), () => setForm(true));
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,6 +46,7 @@ export default function LoginPage() {
     }
   }
 
+  if (!form) return <main aria-busy="true" className="min-h-dvh"><title>Sign in – Docintel</title></main>;
   return (
     <main className="grid min-h-dvh place-items-center px-4">
       <title>Sign in – Docintel</title>

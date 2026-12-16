@@ -1,4 +1,4 @@
-"""/api/v1/auth: login, logout, me (contracts §1)."""
+"""/api/v1/auth: login, logout, me (contracts §1), and the open demo (DEMO_VIEWER_EMAIL)."""
 
 import asyncio
 from typing import Annotated
@@ -21,6 +21,9 @@ LOGIN_LIMIT, LOGIN_WINDOW_S = 5, 60
 # and every failure for an unknown email would otherwise write an audit row (A8).
 # ponytail: one office behind one NAT shares it; only failures count (a success gives back).
 LOGIN_IP_LIMIT = 30
+# Demo sign-ins per client address a minute: each makes a session row. Its own key, so a spent
+# password lockout never blocks the demo, and the demo never spends a login slot.
+DEMO_IP_LIMIT = 30
 # Argon2 takes 64 MiB per verification: cap concurrent ones so a login flood (fresh emails
 # dodge the per-email limit) cannot exhaust memory.
 _ARGON2_SLOTS = asyncio.Semaphore(4)
@@ -33,6 +36,35 @@ class LoginIn(BaseModel):
     password: str = Field(max_length=1024)
 
 
+async def _find_user(email: str) -> User | None:
+    """By email, case-insensitively (`email` already lower-cased)."""
+    async with session_scope() as s:
+        return (
+            await s.execute(
+                # exact match first: the unique constraint is case-sensitive
+                select(User)
+                .where(func.lower(User.email) == email)
+                .order_by(User.email != email)
+                .limit(1)
+            )
+        ).scalar_one_or_none()
+
+
+def _check_login_origin(request: Request) -> None:
+    # Login carries no cookie, but a browser always sends Origin on a cross-site POST:
+    # refuse a foreign one (login CSRF). Non-browser clients send none.
+    origin = request.headers.get("origin")
+    if origin is not None and not origin_allowed(
+        origin, None, request.app.state.settings.PUBLIC_ORIGIN
+    ):
+        raise HTTPException(403, "forbidden")
+
+
+def _demo_email(request: Request) -> str:
+    email: str = request.app.state.settings.DEMO_VIEWER_EMAIL
+    return email.strip().lower()
+
+
 def _email_id(email: str) -> UUID:
     """Failed logins are audited by a keyed hash of the email (first 128 bits, since
     audit_log.object_id is a uuid), never the email itself."""
@@ -41,13 +73,7 @@ def _email_id(email: str) -> UUID:
 
 @router.post("/login")
 async def login(body: LoginIn, request: Request, response: Response) -> Me:
-    # Login carries no cookie, but a browser always sends Origin on a cross-site POST:
-    # refuse a foreign one (login CSRF). Non-browser clients send none.
-    origin = request.headers.get("origin")
-    if origin is not None and not origin_allowed(
-        origin, None, request.app.state.settings.PUBLIC_ORIGIN
-    ):
-        raise HTTPException(403, "forbidden")
+    _check_login_origin(request)
     ip, email = client_ip(request), body.email.strip().lower()
     # Each attempt takes a slot before the password is checked (atomic, so concurrent guesses
     # cannot overrun the limit, and a correct guess after 5 failures still gets 429); a
@@ -58,17 +84,10 @@ async def login(body: LoginIn, request: Request, response: Response) -> Me:
     key = "login:" + keyed_hash(f"{ip}|{email}").hex()  # R38: no raw IP or email at rest
     if not await hit(key, LOGIN_LIMIT, LOGIN_WINDOW_S):
         raise HTTPException(429, "rate_limited")
-    async with session_scope() as s:
-        user = (
-            await s.execute(
-                # exact match first: the unique constraint is case-sensitive
-                select(User)
-                .where(func.lower(User.email) == email)
-                .order_by(User.email != email)
-                .limit(1)
-            )
-        ).scalar_one_or_none()
+    user = await _find_user(email)
     pw_hash = user.password_hash if user is not None and user.disabled_at is None else None
+    if email == _demo_email(request):
+        pw_hash = None  # the open demo user has no password login, so no lockout to provoke
     # Always one Argon2 verification, so unknown, disabled and wrong all take the same time.
     async with _ARGON2_SLOTS:
         ok = await asyncio.to_thread(verify_password, body.password, pw_hash or dummy_hash())
@@ -82,6 +101,34 @@ async def login(body: LoginIn, request: Request, response: Response) -> Me:
     await audit(user.id, "login_succeeded", None, None, ip)
     response.headers.append("set-cookie", session_cookie(token))
     return Me(id=user.id, email=user.email, role=user.role)
+
+
+@router.get("/demo", status_code=204)
+async def demo_available(request: Request) -> Response:
+    """204 when the open demo is on, 404 when off: the web asks before showing the demo note."""
+    if not _demo_email(request):
+        raise HTTPException(404, "not_found")
+    return Response(status_code=204)
+
+
+@router.post("/demo")
+async def demo_login(request: Request, response: Response) -> Me:
+    """A session for DEMO_VIEWER_EMAIL, no password: 404 when off, 403 unless that user is an
+    enabled viewer. Same Origin check as login, and a per-IP limit of its own."""
+    email = _demo_email(request)
+    if not email:
+        raise HTTPException(404, "not_found")
+    _check_login_origin(request)
+    ip = client_ip(request)
+    if not await hit("demo-ip:" + keyed_hash(ip).hex(), DEMO_IP_LIMIT, LOGIN_WINDOW_S):
+        raise HTTPException(429, "rate_limited")
+    user = await _find_user(email)
+    if user is None or user.disabled_at is not None or user.role != "viewer":
+        raise HTTPException(403, "forbidden")
+    token = await create_session(user.id)
+    await audit(user.id, "login_succeeded", None, None, ip)
+    response.headers.append("set-cookie", session_cookie(token))
+    return Me(id=user.id, email=user.email, role="viewer")
 
 
 @router.post("/logout", status_code=204)

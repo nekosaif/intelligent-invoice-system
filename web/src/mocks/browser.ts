@@ -1,5 +1,6 @@
 import { setupWorker } from "msw/browser";
 import { http, HttpResponse } from "msw/http";
+import { BASE_PATH } from "@/lib/api";
 import { handlers } from "./handlers";
 
 let started: Promise<unknown> | undefined;
@@ -15,7 +16,8 @@ export function startMocks() {
     // e2e hook: an init script may override handlers before the app's first request; tests can also do it later.
     window.__mock = { worker, http, HttpResponse };
     window.__mockSetup?.(window.__mock);
-    started = worker.start({ onUnhandledFrame: "bypass", quiet: true });
+    // public/ is served under the base path, so the worker script is too.
+    started = worker.start({ onUnhandledFrame: "bypass", quiet: true, serviceWorker: { url: `${BASE_PATH}/mockServiceWorker.js` } });
   }
   return started;
 }

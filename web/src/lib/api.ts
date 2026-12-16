@@ -6,12 +6,18 @@ export class ApiError extends Error {
   }
 }
 
+/** The sub-path the app is served under (next.config basePath), "" at the root. Inlined at build. */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Next prefixes Link, router.push and redirect() itself; URLs built by hand use this. */
+export const apiUrl = (path: string) => `${BASE_PATH}/api/v1${path}`;
+
 export function redirectToLogin() {
   const { pathname, search } = window.location;
-  if (pathname === "/login") return;
+  if (pathname === `${BASE_PATH}/login`) return;
   // A full page load on purpose: it drops every cached query from the expired session.
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-  window.location.assign(`/login?next=${encodeURIComponent(pathname + search)}`);
+  window.location.assign(`${BASE_PATH}/login?next=${encodeURIComponent(pathname + search)}`);
 }
 
 interface Options { version?: number | string; signal?: AbortSignal }
@@ -22,7 +28,7 @@ async function request<T>(method: string, path: string, body?: unknown, opts: Op
   if (opts.version !== undefined) headers.set("If-Match", String(opts.version));
   let res: Response;
   try {
-    res = await fetch(`/api/v1${path}`, {
+    res = await fetch(apiUrl(path), {
       method,
       headers,
       credentials: "include",

@@ -1,4 +1,5 @@
 import json
+import pytest
 
 from pypdf import PdfReader
 
@@ -61,3 +62,22 @@ def test_evaluate_scale_with_fake_api(tmp_path, monkeypatch):
     x = out["scale"]
     assert x["pages_per_min"] == 6.0 and x["failures_by_error_code"] == {"extract_failed": 2} and x["boundary"]["f1"] == 1.0
     assert out["invoice_ids"] == ["0000", "0001", "0002"]
+
+
+def test_scale_timeout_defaults_to_3_h_and_follows_the_env(tmp_path, monkeypatch):
+    seen = []
+    class Stop(Exception): pass
+    class Api:
+        timeout_s = 0
+        def process_file(self, p):
+            seen.append(self.timeout_s); raise Stop
+    d = tmp_path / "synth_scale"; d.mkdir()
+    (d / "scale_truth.json").write_text(json.dumps({"segments": []}))
+    monkeypatch.setattr(scale.MemSampler, "run", lambda self: None)
+    monkeypatch.delenv("EVAL_SCALE_TIMEOUT_H", raising=False)
+    for env in (None, "6"):
+        if env:
+            monkeypatch.setenv("EVAL_SCALE_TIMEOUT_H", env)
+        with pytest.raises(Stop):
+            scale.evaluate_scale(Api(), tmp_path)
+    assert seen == [3 * 3600, 6 * 3600]

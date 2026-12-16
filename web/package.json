@@ -14,6 +14,7 @@
     "test": "vitest run",
     "e2e": "playwright test --project=mock",
     "e2e:stack": "playwright test --project=stack",
+    "e2e:basepath": "E2E_BASE_PATH=/intelligent-invoice-system playwright test --project=mock-basepath",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "gen:api": "openapi-typescript ${OPENAPI:-http://localhost:8000/api/v1/openapi.json} --root-types --root-types-no-schema-prefix -o src/lib/api-schema.ts && tsc --noEmit"

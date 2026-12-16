@@ -1,5 +1,5 @@
 <testsuites id="" name="" tests="96" failures="0" skipped="0" errors="0" time="26.737303">
-<testsuite name="e2e/mock/a11y.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="13" failures="0" skipped="0" time="35.698" errors="0">
+<testsuite name="e2e/mock/a11y.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="13" failures="0" skipped="0" time="35.698" errors="0">
 <testcase name="sign-in has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="1.643">
 </testcase>
 <testcase name="file list has no serious or critical axe violations" classname="e2e/mock/a11y.spec.ts" time="2.309">
@@ -27,7 +27,7 @@
 <testcase name="states behind interaction: focused evidence, history drawer, search results, comparison" classname="e2e/mock/a11y.spec.ts" time="5.983">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/auth.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="5" failures="0" skipped="0" time="7.59" errors="0">
+<testsuite name="e2e/mock/auth.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="5" failures="0" skipped="0" time="7.59" errors="0">
 <testcase name="signing in goes to the page in ?next" classname="e2e/mock/auth.spec.ts" time="1.643">
 </testcase>
 <testcase name="a wrong password says so and stays on the form" classname="e2e/mock/auth.spec.ts" time="1.213">
@@ -39,7 +39,7 @@
 <testcase name="a protected page without a session redirects to sign-in and back" classname="e2e/mock/auth.spec.ts" time="2.153">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/files.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="9" failures="0" skipped="0" time="14.788" errors="0">
+<testsuite name="e2e/mock/files.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="9" failures="0" skipped="0" time="14.788" errors="0">
 <testcase name="file list › shows status, page counts and live progress" classname="e2e/mock/files.spec.ts" time="1.715">
 </testcase>
 <testcase name="file list › Reprocess appears only on failed and partly failed files, and sends once" classname="e2e/mock/files.spec.ts" time="1.632">
@@ -59,13 +59,13 @@
 <testcase name="file detail › a spreadsheet lists its invoices instead of page ranges" classname="e2e/mock/files.spec.ts" time="1.05">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/operations.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="2" failures="0" skipped="0" time="3.142" errors="0">
+<testsuite name="e2e/mock/operations.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="2" failures="0" skipped="0" time="3.142" errors="0">
 <testcase name="stats tables render, money strings exactly as sent" classname="e2e/mock/operations.spec.ts" time="1.545">
 </testcase>
 <testcase name="a null cost reads as not recorded" classname="e2e/mock/operations.spec.ts" time="1.597">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/reconcile.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="4" failures="0" skipped="0" time="5.171" errors="0">
+<testsuite name="e2e/mock/reconcile.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="4" failures="0" skipped="0" time="5.171" errors="0">
 <testcase name="pick two files: outcome counts, value differences side by side, filter by outcome" classname="e2e/mock/reconcile.spec.ts" time="1.754">
 </testcase>
 <testcase name="the same file on both sides is refused" classname="e2e/mock/reconcile.spec.ts" time="1.386">
@@ -75,7 +75,7 @@
 <testcase name="a viewer&apos;s file list has no upload or reprocess" classname="e2e/mock/reconcile.spec.ts" time="1.048">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/review.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="11" failures="0" skipped="0" time="16.355" errors="0">
+<testsuite name="e2e/mock/review.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="11" failures="0" skipped="0" time="16.355" errors="0">
 <testcase name="fields, confidence and issues are shown" classname="e2e/mock/review.spec.ts" time="1.452">
 </testcase>
 <testcase name="focusing a field highlights its evidence on the page image" classname="e2e/mock/review.spec.ts" time="1.341">
@@ -99,7 +99,7 @@
 <testcase name="a viewer sees values but no edit, approve or reject" classname="e2e/mock/review.spec.ts" time="1.408">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/search.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="7" failures="0" skipped="0" time="8.553" errors="0">
+<testsuite name="e2e/mock/search.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="7" failures="0" skipped="0" time="8.553" errors="0">
 <testcase name="keyword finds words and exact invoice numbers" classname="e2e/mock/search.spec.ts" time="1.381">
 </testcase>
 <testcase name="meaning finds related words; hybrid marks hits that have both" classname="e2e/mock/search.spec.ts" time="1.363">
@@ -115,13 +115,13 @@
 <testcase name="/ focuses the search box" classname="e2e/mock/search.spec.ts" time="0.704">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/security.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="2" failures="0" skipped="0" time="3.575" errors="0">
+<testsuite name="e2e/mock/security.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="2" failures="0" skipped="0" time="3.575" errors="0">
 <testcase name="a file named like markup is shown as text and runs nothing" classname="e2e/mock/security.spec.ts" time="1.182">
 </testcase>
 <testcase name="a supplier name like markup is stored, searched and shown as text" classname="e2e/mock/security.spec.ts" time="2.393">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/unsaved.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="11" failures="0" skipped="0" time="25.653" errors="0">
+<testsuite name="e2e/mock/unsaved.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="11" failures="0" skipped="0" time="25.653" errors="0">
 <testcase name="nav link with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.404">
 </testcase>
 <testcase name="sign out with a draft, asks first" classname="e2e/mock/unsaved.spec.ts" time="2.445">
@@ -145,7 +145,7 @@
 <testcase name="sign out with a draft, accepted: signs out, and the page load does not ask a second time" classname="e2e/mock/unsaved.spec.ts" time="2.178">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/upload.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="7" failures="0" skipped="0" time="36.261" errors="0">
+<testsuite name="e2e/mock/upload.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="7" failures="0" skipped="0" time="36.261" errors="0">
 <testcase name="dropping several files shows each one&apos;s progress, then each reaches Completed" classname="e2e/mock/upload.spec.ts" time="14.778">
 </testcase>
 <testcase name="a file type the parser cannot read is refused before sending" classname="e2e/mock/upload.spec.ts" time="1.365">
@@ -161,7 +161,7 @@
 <testcase name="finished notices stop at the latest 5; the rest collapse into one line with Dismiss all" classname="e2e/mock/upload.spec.ts" time="15.248">
 </testcase>
 </testsuite>
-<testsuite name="e2e/mock/workflow.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="mock" tests="25" failures="0" skipped="0" time="58.071" errors="0">
+<testsuite name="e2e/mock/workflow.spec.ts" timestamp="2026-12-13T18:03:44.355Z" hostname="<host>" tests="25" failures="0" skipped="0" time="58.071" errors="0">
 <testcase name="review queue: open problems first then oldest, filters, and reject-and-next carries the status line" classname="e2e/mock/workflow.spec.ts" time="2.263">
 </testcase>
 <testcase name="keyboard loop: focus lands on the problem, Enter saves, Ctrl+Enter saves, approves (with the warnings acknowledged) and moves on" classname="e2e/mock/workflow.spec.ts" time="2.043">

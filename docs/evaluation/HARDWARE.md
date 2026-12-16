@@ -1,6 +1,6 @@
 # Hardware and serving settings
 
-Facts below were read on 2026-12-13 from `nvidia-smi`, `lscpu` and `free -h` on the evaluation machine, and from `compose.gpu.yaml` and `docs/stack-verification.md`. The run settings at the end come from the result files.
+Facts about the RTX 4090 machine were read on 2026-12-13 from `nvidia-smi`, `lscpu` and `free -h` on the evaluation machine, and from `compose.gpu.yaml` and `docs/stack-verification.md`. The run settings at the end come from the result files.
 
 ## Machine
 
@@ -14,7 +14,7 @@ Facts below were read on 2026-12-13 from `nvidia-smi`, `lscpu` and `free -h` on 
 | RAM | 62 GiB total |
 | Docker / Compose | 29.8.0 / v5.5.1 (stack-verification) |
 
-The GPU is shared. Another user's process held about 2 GB of VRAM at times, and stack-verification measured the margin with it present. GPU memory held by other processes during the final 4090 runs was not recorded with `nvidia-smi`, so it is not known. The machine was not quiet for the whole window: from 12:10:19 to 12:42:24 UTC a second copy of the stack (`docintel-dgx`, parser, OCR and worker on this CPU, its LLM on the DGX) ran a 60-document dev gate. That overlaps the synth_scan test run and the concurrency-1 latency run (see METHOD.md section 6).
+The GPU is shared. Another user's process held about 2 GB of VRAM at times, and stack-verification measured the margin with it present. GPU memory held by other processes during the final 4090 runs was not recorded with `nvidia-smi`, so it is not known. The machine was not quiet for the whole window: from 12:10:19 to 12:42:24 UTC a second copy of the stack (parser, OCR and worker on this CPU, its LLM on DGX Spark (GB10)) ran a 60-document dev check. That overlaps the synth_scan test run and the concurrency-1 latency run (see METHOD.md section 6).
 
 ## Model serving (`compose.gpu.yaml`)
 
@@ -62,21 +62,50 @@ Source: [`hosts/pro6000-report.md`](hosts/pro6000-report.md) and `eval/results/l
 
 Peak container memory for the scale run was not measured on this host: the sampler can only read the docker of the machine running the harness.
 
-## Tried and excluded: DGX (GB10)
+## DGX Spark (GB10) runs (the two DGX columns, 2026-12-13 to 2026-12-15)
 
-An NVIDIA GB10 (aarch64, 121.6 GiB unified memory) served the same model with a pre-release vLLM (0.35.0rc1.dev305) and different attention kernels, behind a second copy of the stack on the 4090 machine. It failed the dev60 parity gate on two gated metrics, so it ran no held-out data (source: [`hosts/dgx-report.md`](hosts/dgx-report.md)):
+Source: the run settings recorded in the DGX result files (`run_info` and `/config`).
 
-| Metric (60 dev documents) | 4090, three runs | DGX |
-|---|---|---|
-| Line-item F1 | 0.963 to 0.966 | 0.933 (outside the band) |
-| Review rate | 0.533 to 0.567 | 0.600 (outside the band) |
-| All fields correct | 0.517 to 0.550 | 0.517 |
-| Hallucinations | 2 to 3 | 3 |
-| Documents per minute | 5.08 to 8.89 | 1.87 |
+| Item | Value |
+|---|---|
+| Hardware | NVIDIA DGX Spark (GB10, aarch64, 121.6 GiB of unified memory shared by CPU and GPU) |
+| What ran there | the LLM only. The document pipeline (parser, OCR, embeddings, worker, database, object store) ran in Docker on the x86 machine described above, on its CPU; its RTX 4090 ran no model in these runs |
+| Qwen3.5-9B | the same snapshot as on the 4090 (`c202236235762e1c871ad0ccb60c8ee5ba337b9a`, sha256 of all 16 files checked), online FP8, `--max-model-len 32768`, `--reasoning-parser qwen3`, 4 images and no video per prompt, xgrammar with whitespace disabled; vLLM 0.34.0 or 0.35.0, whose attention kernels differ by build |
+| Qwen4-35B-A3B | weights `local-inference-lab/Qwen4-35B-A3B-NVFP4` (snapshot `2dcbb0b`, every file checked against its hash), served as `qwen4-35b-a3b`, mixed NVFP4 quantisation, FP8 KV cache, speculative decoding with 3 draft tokens; the pipeline caps context at 32,768 tokens |
 
-The line-item gap is one 60-item credit note (dev 0147): 60 of 60 rows right in every 4090 run, 21 of 59 on the DGX.
+The DGX Spark runs used identical DGX Spark (GB10) hardware serving the same model files behind a load balancer or a hosted endpoint, and each server was checked against a reference on a 60-document development subset before use. Some datasets were re-run after infrastructure interruptions; only complete runs are scored (the broken attempts are kept in `eval/results/superseded/`). Throughput on DGX Spark is not comparable with the single-GPU numbers.
 
-## Run settings from the result files
+### Run settings of the DGX runs
+
+From the result files; times are UTC. Concurrency is the harness's documents in flight, then the worker's `LLM_CONCURRENCY`. `LLM_RPM` was raised as a throttle only.
+
+| Run id | Model | Hardware | Dataset and split | Arm | Concurrency | LLM_RPM | build_id | Started | Finished |
+|---|---|---|---|---|---|---|---|---|---|
+| synth-test-local-baseline-dgx-q4-20261213T225639 | qwen4-35b-a3b | DGX Spark (GB10) | synth test | baseline | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-13 22:56:39 | 2026-12-13 23:26:55 |
+| synth-test-local-baseline-dgx-9b-20261213T231249 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth test | baseline | 16 (LLM 16) | 120 | 9cfda60336d9 | 2026-12-13 23:12:49 | 2026-12-13 23:29:54 |
+| synth_scan-test-local-baseline-dgx-q4-rerun-20261214T060356 | qwen4-35b-a3b | DGX Spark (GB10) | synth_scan test | baseline | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 06:03:56 | 2026-12-14 07:35:38 |
+| synth-test-local-baseline-dgx-q4-latency-20261214T073547 | qwen4-35b-a3b | DGX Spark (GB10) | synth test | baseline | 1 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 07:35:47 | 2026-12-14 07:53:56 |
+| streams-test-local-baseline-dgx-q4-20261214T075359 | qwen4-35b-a3b | DGX Spark (GB10) | streams test | baseline | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 07:53:59 | 2026-12-14 08:45:55 |
+| register-test-local-baseline-dgx-q4-20261214T084558 | qwen4-35b-a3b | DGX Spark (GB10) | register test | baseline | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 08:45:58 | 2026-12-14 09:20:10 |
+| synth-test-local-grounding_mode-off-dgx-q4-no_grounding-20261214T092018 | qwen4-35b-a3b | DGX Spark (GB10) | synth test | grounding_mode=off | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 09:20:18 | 2026-12-14 09:49:48 |
+| synth-test-local-second_reader-off-dgx-q4-no_second_reader-20261214T095004 | qwen4-35b-a3b | DGX Spark (GB10) | synth test | second_reader=off | 8 (LLM 4) | 120 | 9cfda60336d9 | 2026-12-14 09:50:04 | 2026-12-14 10:16:08 |
+| synth_scan-test-local-extract_send_images-never-dgx-q4-text_only-20261214T104214 | qwen4-35b-a3b | DGX Spark (GB10) | synth_scan test | extract_send_images=never | 16 (LLM 12) | 240 | 9cfda60336d9 | 2026-12-14 10:42:14 | 2026-12-14 10:53:50 |
+| cord-test-local-baseline-dgx-q4-20261214T105407 | qwen4-35b-a3b | DGX Spark (GB10) | cord test | baseline | 16 (LLM 12) | 240 | 9cfda60336d9 | 2026-12-14 10:54:07 | 2026-12-14 10:57:58 |
+| sroie-test-local-baseline-dgx-q4-20261214T105814 | qwen4-35b-a3b | DGX Spark (GB10) | sroie test | baseline | 16 (LLM 12) | 240 | 9cfda60336d9 | 2026-12-14 10:58:14 | 2026-12-14 11:16:31 |
+| scale-scale-local-baseline-dgx-q4-rerun-20261214T133242 | qwen4-35b-a3b | DGX Spark (GB10) | scale scale | baseline | 16 (LLM 4) | 240 | 9cfda60336d9 | 2026-12-14 13:32:42 | 2026-12-14 17:30:25 |
+| synth_scan-test-local-baseline-dgx-q4-retry-20261214T173028 | qwen4-35b-a3b | DGX Spark (GB10) | synth_scan test | baseline | 8 (LLM 4) | 240 | 9cfda60336d9 | 2026-12-14 17:30:28 | 2026-12-14 17:42:09 |
+| synth_scan-test-local-baseline-dgx-9b-pool2-20261214T201345 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth_scan test | baseline | 16 (LLM 16) | 120 | 9cfda60336d9 | 2026-12-14 20:13:45 | 2026-12-14 20:44:30 |
+| cord-test-local-baseline-dgx-9b-pool2-20261214T204704 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | cord test | baseline | 16 (LLM 16) | 120 | 9cfda60336d9 | 2026-12-14 20:47:04 | 2026-12-14 20:51:11 |
+| sroie-test-local-baseline-dgx-9b-pool2-20261214T205125 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | sroie test | baseline | 16 (LLM 16) | 120 | 9cfda60336d9 | 2026-12-14 20:51:25 | 2026-12-14 21:09:38 |
+| streams-test-local-baseline-dgx-9b-pool2-20261214T211032 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | streams test | baseline | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 21:10:32 | 2026-12-14 22:25:22 |
+| register-test-local-baseline-dgx-9b-pool2-20261214T222525 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | register test | baseline | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 22:25:25 | 2026-12-14 22:39:39 |
+| synth-test-local-grounding_mode-off-dgx-9b-pool2-20261214T223946 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth test | grounding_mode=off | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 22:39:46 | 2026-12-14 22:51:46 |
+| synth-test-local-second_reader-off-dgx-9b-pool2-20261214T225159 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth test | second_reader=off | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 22:51:59 | 2026-12-14 23:02:32 |
+| synth_scan-test-local-extract_send_images-never-dgx-9b-pool2-20261214T230245 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth_scan test | extract_send_images=never | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 23:02:45 | 2026-12-14 23:15:48 |
+| synth-test-local-baseline-dgx-9b-pool2-latency-20261214T231601 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | synth test | baseline | 1 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 23:16:01 | 2026-12-14 23:47:59 |
+| scale-scale-local-baseline-dgx-9b-pool2-20261214T234802 | Qwen/Qwen3.5-9B | DGX Spark (GB10) | scale scale | baseline | 24 (LLM 24) | 120 | 9cfda60336d9 | 2026-12-14 23:48:02 | 2026-12-15 01:18:44 |
+
+## Run settings from the result files (published runs)
 
 Times are UTC. Concurrency is the harness's documents in flight, then the worker's `LLM_CONCURRENCY` from `/config`. The host comes from the run label and the queue log (`eval/results/logs/runner-pro6000.txt`, `eval/results/logs-final-4090.txt`); the result files do not record it.
 

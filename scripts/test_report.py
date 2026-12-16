@@ -205,13 +205,14 @@ def main(argv: list[str]) -> int:
     return 1 if bad or missing else 0
 
 
-# ponytail: keep absolute home paths out of the committed JUnit files (privacy); run after the XML is written.
+# ponytail: keep absolute home paths and the machine's hostname out of the committed JUnit files (privacy); run after the XML is written.
 def _scrub_paths(folder="docs/test-results"):
     import pathlib, re
     root = str(pathlib.Path(__file__).resolve().parents[1]) + "/"
     for f in pathlib.Path(folder).glob("junit-*.xml"):
         t = f.read_text().replace(root, "./")
-        f.write_text(re.sub(r"/home/[^/\s\"<]+/", "~/", t))
+        t = re.sub(r"/home/[^/\s\"<]+/", "~/", t)
+        f.write_text(re.sub(r'hostname="[^"]*"', 'hostname="<host>"', t))  # the test machine's name stays private too
 
 
 if __name__ == "__main__":

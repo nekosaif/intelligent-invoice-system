@@ -99,6 +99,7 @@ All under `/api/v1` except `/metrics`. Errors are `{"code": ..., "detail"?: ...}
 |---|---|---|
 | `GET /healthz`, `GET /readyz` | none | `readyz` checks the database (reachable and migrated) and blob store, 503 if either is not ready |
 | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me` | none / any | Login body is capped at 4 KiB |
+| `GET /auth/demo`, `POST /auth/demo` | none | The open demo (`DEMO_VIEWER_EMAIL`): 204 or 404; a viewer session, or 404 when off |
 | `POST /files` | reviewer | Multipart field `files`. 413 over `MAX_FILE_MB`, 422 for more than 50 parts |
 | `GET /files`, `GET /files/{id}` | viewer | Detail includes stage runs (`?all_runs=true` for every run) and documents. Every file carries `invoice_counts` (total, needs_review, approved, rejected) and `documents_failed` |
 | `POST /files/{id}/reprocess` | reviewer | Body `{only_failed?}` (default true). 202 with the file detail; 409 `busy` while the file is uploaded or processing |
@@ -145,7 +146,8 @@ Values come from the environment (`.env` at the repository root, see `.env.examp
 | `DATABASE_URL` | `postgresql+psycopg://docintel_app@db:5432/docintel` | Runtime role connection. The worker derives the DBOS database URL from it |
 | `S3_ENDPOINT`, `S3_BUCKET` | `http://blob:8333`, `docintel` | SeaweedFS S3 gateway and bucket |
 | `PARSER_URL`, `OCR_URL`, `EMBED_URL` | `http://parser:8000`, `http://ocr:8000`, `http://embed:80` | Internal services |
-| `PUBLIC_ORIGIN` | `https://localhost:8443` | The only `Origin` accepted on cookie-authenticated writes and on login |
+| `PUBLIC_ORIGIN` | `https://localhost:8443` | The `Origin` accepted on cookie-authenticated writes and on login. Several may be given comma-separated (the hosted demo accepts its public host and its local site). Scheme, host and port only: a sub-path does not belong here |
+| `DEMO_VIEWER_EMAIL` | empty (off) | The open demo: `POST /api/v1/auth/demo` (same `Origin` check as login, 30 a minute per client address) signs anyone in as this user with no password, and `GET` on it answers 204, or 404 when off. The user must exist, be enabled and have the role `viewer`, else 403. Password login is refused for it, so nobody can lock it out with wrong guesses. The hosted demo sets it |
 | `MASTER_KEY_FILE` | `/run/secrets/master_key` | Base64 of 32 bytes; wraps every per-file key |
 | `ANTHROPIC_API_KEY_FILE` | `/run/secrets/anthropic_api_key` | Claude API key. Compose mounts it on the worker only (an empty file unless `LLM_PROVIDER=claude`) |
 | `S3_ACCESS_KEY_FILE`, `S3_SECRET_KEY_FILE` | `/run/secrets/s3_access_key`, `/run/secrets/s3_secret_key` | Blob store credentials |
@@ -158,6 +160,10 @@ Values come from the environment (`.env` at the repository root, see `.env.examp
 The local provider talks to any OpenAI-compatible `chat/completions` server, not only the bundled vLLM. Point `LOCAL_LLM_BASE_URL` at the server's origin (the provider appends `/v1/chat/completions`, so leave `/v1` off), set the five `LLM_MODEL_*` to the server's model name, and put the API key in a file under `secrets/` mounted on the worker as a compose secret, with `LOCAL_LLM_API_KEY_FILE=/run/secrets/<name>`. The key is read once when the provider is built and goes only into the request header; it is never logged. The worker runs as uid 10001, so the key file must be readable by that user inside the container (with rootless Docker a mode-600 file is readable only by container root). The worker needs the `egress` network (the default compose file gives it; `compose.private.yaml` takes it away). Use the base compose file without `compose.gpu.yaml`: no local `vllm-llm` is needed.
 
 The server must accept `response_format: {"type": "json_schema", ...}` with `strict` (vLLM does), `chat_template_kwargs.enable_thinking`, and images as data URIs. The provider keeps its Qwen3.5 limits whatever the server offers: a 32,768-token context budget, at most 4 images per call, and a 300 s read timeout. A proxy in front of the server may cut long calls sooner (often about 100 s), which shows as `llm_unavailable` and is retried.
+
+### Serving under a sub-path
+
+The hosted demo (root README, "Hosted demo") serves the app at `https://projects.nekosaif.com/intelligent-invoice-system`. The api itself does not know about the prefix: Caddy strips `/intelligent-invoice-system` before `/api/v1/...` reaches it, and the api emits no absolute URLs. Only two settings matter. `PUBLIC_ORIGIN` lists the public origin (no path). The session cookie keeps `Path=/`, because the `__Host-` prefix requires it: the cookie is therefore sent to every path on `projects.nekosaif.com`, not just this app's. It is `HttpOnly`, `Secure` and `SameSite=Strict`, so other apps on that host cannot read it from a page, but any server-side app on the same host would receive it; host only apps you trust there, or give the demo its own hostname.
 
 ## Retention
 

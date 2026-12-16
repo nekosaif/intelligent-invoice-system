@@ -1,0 +1,1965 @@
+{
+ "run_id": "synth_scan-test-local-baseline-dgx-9b-pool-20261214T095838",
+ "dataset": "synth_scan",
+ "split": "test",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "dgx-9b-pool",
+ "run_info": {
+  "host": "DGX Spark (GB10); LLM inference only, document pipeline on the x86 host's CPU",
+  "pool_members": "DGX Spark (GB10)",
+  "kernels": "see docs/evaluation/HARDWARE.md",
+  "model": "Qwen/Qwen3.5-9B",
+  "weights": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a fp8 online, vLLM 0.35.0, max-num-seqs 16",
+  "llm_rpm": "120",
+  "llm_concurrency": "24",
+  "harness_concurrency": "16",
+  "image": "docintel-core:e9=927724415043",
+  "stack": "docintel-e9",
+  "eval_file_timeout_s": "3600",
+  "eval_scale_timeout_h": "8"
+ },
+ "limit": null,
+ "concurrency": 16,
+ "command": "python -m eval.run --provider local --fresh --data-dir '~/github/invoice-system/data' --out-dir '~/github/intelligent-invoice-system/eval/results' --label dgx-9b-pool --run-info 'host=DGX Spark (GB10); LLM inference only, document pipeline on the x86 host'\"'\"'s CPU' --run-info 'pool_members=DGX Spark (GB10)' --run-info 'kernels=see docs/evaluation/HARDWARE.md' --run-info model=Qwen/Qwen3.5-9B --run-info 'weights=Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a fp8 online, vLLM 0.35.0, max-num-seqs 16' --run-info llm_rpm=120 --run-info llm_concurrency=24 --run-info harness_concurrency=16 --run-info image=docintel-core:e9=927724415043 --run-info stack=docintel-e9 --run-info eval_file_timeout_s=3600 --run-info eval_scale_timeout_h=8 --dataset synth_scan --split test --concurrency 16",
+ "started_at": "2026-12-14T09:58:38.382781+00:00",
+ "config": {
+  "models": {
+   "map": "Qwen/Qwen3.5-9B",
+   "query": "Qwen/Qwen3.5-9B",
+   "verify": "Qwen/Qwen3.5-9B",
+   "extract": "Qwen/Qwen3.5-9B",
+   "segment": "Qwen/Qwen3.5-9B"
+  },
+  "build_id": "9cfda60336d9",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 24,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-14T09:58:10.675274+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": false,
+ "kind": "documents",
+ "documents": [
+  {
+   "id": "0012",
+   "status": "completed",
+   "error_code": null,
+   "pages": 1,
+   "wall_s": 65.21984510999755,
+   "server_s": 64.904461,
+   "readback_s": 0.022958001005463302,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 1,
+   "page_engines": {
+    "rapidocr": 1
+   },
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2025-0013",
+     "pred": "INV-2025-0013",
+     "outcome": "correct",
+     "confidence": 0.986,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.97116,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "invoice_date": {
+     "truth": "2025-07-19",
+     "pred": "2025-07-19",
+     "outcome": "correct",
+     "confidence": 0.986,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.97116,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "supplier_name": {
+     "truth": "Ray and Sons",
+     "pred": "Ray and Sons",
+     "outcome": "correct",
+     "confidence": 0.9858,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.9625,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "customer_name": {
+     "truth": "Schwartz-Jimenez",
+     "pred": "Schwartz-Jimenez",
+     "outcome": "correct",
+     "confidence": 0.9863,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.98444,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "subtotal": {
+     "truth": "6217.99",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": 0.0,
+     "signals": {
+      "bias": 1.0,
+      "agree": 0.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.0,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 0.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "tax": {
+     "truth": "497.44",
+     "pred": "497.44",
+     "outcome": "correct",
+     "confidence": 0.9865,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.99345,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "total": {
+     "truth": "6715.43",
+     "pred": "6715.43",
+     "outcome": "correct",
+     "confidence": 0.9855,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.94656,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "currency": {
+     "truth": "USD",
+     "pred": "USD",
+     "outcome": "correct",
+     "confidence": 0.9858,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.96089,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    }
+   },
+   "line_items": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 4,
+    "n_pred": 4,
+    "columns": {
+     "description": {
+      "correct": 4,
+      "n_truth": 4,
+      "n_pred": 4
+     },
+     "quantity": {
+      "correct": 2,
+      "n_truth": 4,
+      "n_pred": 3
+     },
+     "unit_price": {
+      "correct": 4,
+      "n_truth": 4,
+      "n_pred": 4
+     },
+     "amount": {
+      "correct": 2,
+      "n_truth": 4,
+      "n_pred": 2
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [
+    {
+     "id": "01a273fe-6603-70a6-aecc-42cca134269b",
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "subtotal is missing",
+     "details": {},
+     "resolved_at": null
+    },
+    {
+     "id": "01a273fe-6603-7488-a653-24a2d18ff598",
+     "code": "line_amount_mismatch",
+     "severity": "error",
+     "field": "line_items[1].amount",
+     "message": "line 1: quantity x unit price differs from amount",
+     "details": {
+      "actual": "2611.62",
+      "expected": "26116.20",
+      "position": 1,
+      "quantity": "44.00",
+      "unit_price": "593.55"
+     },
+     "resolved_at": null
+    },
+    {
+     "id": "01a273fe-6603-7688-9aed-c7ed744f9333",
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "subtotal",
+     "message": "candidate for subtotal was rejected by grounding",
+     "details": {
+      "reason": "not_in_evidence"
+     },
+     "resolved_at": null
+    },
+    {
+     "id": "01a273fe-6603-7869-bb78-a1235fbde1e7",
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "3 line item cell(s) rejected by grounding",
+     "details": {
+      "cells": [
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 2
+       },
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 3
+       },
+       {
+        "column": "quantity",
+        "reason": "not_in_evidence",
+        "position": 4
+       }
+      ]
+     },
+     "resolved_at": null
+    }
+   ],
+   "needs_review": true,
+   "usage": {
+    "input_tokens": 6501,
+    "output_tokens": 733,
+    "latency_ms": 52688
+   },
+   "cost_usd": null,
+   "runs": [
+    {
+     "provider": "local",
+     "model": "Qwen/Qwen3.5-9B",
+     "prompt_version": "c9b99fe2b0e6",
+     "schema_version": 1
+    },
+    {
+     "provider": "local",
+     "model": "Qwen/Qwen3.5-9B",
+     "prompt_version": "ba0439729dd9",
+     "schema_version": 1
+    },
+    {
+     "provider": "local",
+     "model": "Qwen/Qwen3.5-9B",
+     "prompt_version": "c9b99fe2b0e6",
+     "schema_version": 1
+    }
+   ],
+   "evidence": {
+    "file_id": "01a273fd-6f67-70da-b64d-4f424a8ae1ac",
+    "documents": [
+     {
+      "id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "page_from": 1,
+      "page_to": 1,
+      "status": "completed",
+      "error_code": null,
+      "invoice_id": "01a273fe-65ec-7786-bb18-276c5b88513d",
+      "uncertain_split": false
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 641,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:58:39.640058Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 6347,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:58:40.854565Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 81,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:58:47.982515Z"
+     },
+     {
+      "stage": "extract",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 20274,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:58:48.965713Z"
+     },
+     {
+      "stage": "verify",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 29829,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:09.252034Z"
+     },
+     {
+      "stage": "ground",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:39.098776Z"
+     },
+     {
+      "stage": "repair",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 2679,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:39.102479Z"
+     },
+     {
+      "stage": "score",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:41.793806Z"
+     },
+     {
+      "stage": "persist",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 11,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:41.798558Z"
+     },
+     {
+      "stage": "validate",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 9,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:41.819246Z"
+     },
+     {
+      "stage": "index",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1177,
+      "error_code": null,
+      "document_id": "01a273fd-93bb-744f-9d0e-06983bdcc315",
+      "started_at": "2026-12-14T09:59:41.837408Z"
+     }
+    ],
+    "invoices": [
+     {
+      "id": "01a273fe-65ec-7786-bb18-276c5b88513d",
+      "fields": {
+       "invoice_number": "INV-2025-0013",
+       "invoice_date": "2025-07-19",
+       "supplier_name": "Ray and Sons",
+       "customer_name": "Schwartz-Jimenez",
+       "subtotal": null,
+       "tax": "497.44",
+       "total": "6715.43",
+       "currency": "USD"
+      },
+      "line_items": [
+       {
+        "position": 1,
+        "description": "Serverrack 630",
+        "quantity": "44.00",
+        "unit_price": "593.55",
+        "amount": "2611.62",
+        "meta": {
+         "notes": [
+          "arith_fail"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            81.0,
+            246.0,
+            965.0,
+            290.0
+           ],
+           "line_id": "p1l5",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            522.0,
+            275.0,
+            962.0,
+            315.0
+           ],
+           "line_id": "p1l6",
+           "page_no": 1
+          }
+         ],
+         "confidence": 0.5
+        }
+       },
+       {
+        "position": 2,
+        "description": "Steel bracket 290",
+        "quantity": "2.00",
+        "unit_price": "648.61",
+        "amount": null,
+        "meta": {
+         "notes": [
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            78.0,
+            290.0,
+            216.0,
+            320.0
+           ],
+           "line_id": "p1l7",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            531.0,
+            306.0,
+            962.0,
+            345.0
+           ],
+           "line_id": "p1l8",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 3,
+        "description": "Copper pipe 959",
+        "quantity": "3.00",
+        "unit_price": "462.31",
+        "amount": null,
+        "meta": {
+         "notes": [
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            78.0,
+            320.0,
+            210.0,
+            352.0
+           ],
+           "line_id": "p1l9",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            532.0,
+            337.0,
+            959.0,
+            373.0
+           ],
+           "line_id": "p1l10",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 4,
+        "description": "Printer paper 367",
+        "quantity": null,
+        "unit_price": "461.11",
+        "amount": "922.22",
+        "meta": {
+         "notes": [
+          "quantity:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            75.0,
+            349.0,
+            214.0,
+            384.0
+           ],
+           "line_id": "p1l11",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            711.0,
+            369.0,
+            959.0,
+            405.0
+           ],
+           "line_id": "p1l12",
+           "page_no": 1
+          }
+         ]
+        }
+       }
+      ],
+      "meta": {
+       "tax": {
+        "confidence": 0.9865,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           890.0,
+           466.0,
+           950.0,
+           494.0
+          ],
+          "line_id": "p1l15",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "497.44",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.99345,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "total": {
+        "confidence": 0.9855,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           855.0,
+           494.0,
+           951.0,
+           528.0
+          ],
+          "line_id": "p1l16",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "$6,715.43",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.94656,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "currency": {
+        "confidence": 0.9858,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           741.0,
+           600.0,
+           891.0,
+           630.0
+          ],
+          "line_id": "p1l19",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "USD",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.96089,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "subtotal": {
+        "confidence": 0.0,
+        "source": "model",
+        "evidence": [],
+        "raw_text": "6.217.99",
+        "signals": {
+         "bias": 1.0,
+         "agree": 0.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.0,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 0.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": {
+         "value": "6217.99",
+         "reason": "not_in_evidence"
+        },
+        "notes": []
+       },
+       "invoice_date": {
+        "confidence": 0.986,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           76.0,
+           134.0,
+           622.0,
+           177.0
+          ],
+          "line_id": "p1l2",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "07/19/2025",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.97116,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "customer_name": {
+        "confidence": 0.9863,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           79.0,
+           171.0,
+           610.0,
+           216.0
+          ],
+          "line_id": "p1l3",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "Schwartz-Jimenez",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.98444,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "supplier_name": {
+        "confidence": 0.9858,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           65.0,
+           556.0,
+           177.0,
+           588.0
+          ],
+          "line_id": "p1l17",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "Ray and Sons",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.9625,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "invoice_number": {
+        "confidence": 0.986,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           76.0,
+           134.0,
+           622.0,
+           177.0
+          ],
+          "line_id": "p1l2",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "INV-2025-0013",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.97116,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       }
+      },
+      "issues": [
+       {
+        "id": "01a273fe-6603-70a6-aecc-42cca134269b",
+        "code": "missing_field",
+        "severity": "warning",
+        "field": "subtotal",
+        "message": "subtotal is missing",
+        "details": {},
+        "resolved_at": null
+       },
+       {
+        "id": "01a273fe-6603-7488-a653-24a2d18ff598",
+        "code": "line_amount_mismatch",
+        "severity": "error",
+        "field": "line_items[1].amount",
+        "message": "line 1: quantity x unit price differs from amount",
+        "details": {
+         "actual": "2611.62",
+         "expected": "26116.20",
+         "position": 1,
+         "quantity": "44.00",
+         "unit_price": "593.55"
+        },
+        "resolved_at": null
+       },
+       {
+        "id": "01a273fe-6603-7688-9aed-c7ed744f9333",
+        "code": "ungrounded_value",
+        "severity": "warning",
+        "field": "subtotal",
+        "message": "candidate for subtotal was rejected by grounding",
+        "details": {
+         "reason": "not_in_evidence"
+        },
+        "resolved_at": null
+       },
+       {
+        "id": "01a273fe-6603-7869-bb78-a1235fbde1e7",
+        "code": "ungrounded_value",
+        "severity": "warning",
+        "field": "line_items",
+        "message": "3 line item cell(s) rejected by grounding",
+        "details": {
+         "cells": [
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 2
+          },
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 3
+          },
+          {
+           "column": "quantity",
+           "reason": "not_in_evidence",
+           "position": 4
+          }
+         ]
+        },
+        "resolved_at": null
+       }
+      ],
+      "needs_review": true,
+      "review_status": "needs_review",
+      "page_from": 1,
+      "page_to": 1,
+      "pages": [
+       {
+        "page_no": 1,
+        "width": 1020,
+        "height": 1320,
+        "source": "ocr",
+        "engine": "rapidocr"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "0013",
+   "status": "completed",
+   "error_code": null,
+   "pages": 1,
+   "wall_s": 142.58781864700723,
+   "server_s": 141.409502,
+   "readback_s": 0.03259767597774044,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 1,
+   "page_engines": {
+    "rapidocr": 1
+   },
+   "fields": {
+    "invoice_number": {
+     "truth": "B-2025-0014",
+     "pred": "B-2025-0014",
+     "outcome": "correct",
+     "confidence": 0.9865,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.99376,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "invoice_date": {
+     "truth": "2025-04-30",
+     "pred": "2025-04-30",
+     "outcome": "correct",
+     "confidence": 0.9866,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.99949,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "supplier_name": {
+     "truth": "Vega, Jones and Perry",
+     "pred": "Vega, Jones and Perry",
+     "outcome": "correct",
+     "confidence": 0.9866,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.9997,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "customer_name": {
+     "truth": "Wood, Gonzalez and Wilson",
+     "pred": "Wood, Gonzalez and Wilson",
+     "outcome": "correct",
+     "confidence": 0.9861,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.97476,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "subtotal": {
+     "truth": "9198.78",
+     "pred": "9198.78",
+     "outcome": "correct",
+     "confidence": 0.9866,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.99919,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "tax": {
+     "truth": null,
+     "pred": null,
+     "outcome": "correct_null",
+     "confidence": 0.0,
+     "signals": {
+      "bias": 1.0,
+      "agree": 0.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.0,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 0.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "total": {
+     "truth": "9198.78",
+     "pred": "9198.78",
+     "outcome": "correct",
+     "confidence": 0.9866,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.99907,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    },
+    "currency": {
+     "truth": "USD",
+     "pred": "USD",
+     "outcome": "correct",
+     "confidence": 0.9862,
+     "signals": {
+      "bias": 1.0,
+      "agree": 1.0,
+      "arith_ok": 0.0,
+      "disagree": 0.0,
+      "inferred": 0.0,
+      "ocr_conf": 0.98179,
+      "ambiguous": 0.0,
+      "arith_fail": 0.0,
+      "source_sheet": 0.0,
+      "grounded_exact": 1.0,
+      "grounded_fuzzy": 0.0,
+      "source_text_layer": 0.0
+     }
+    }
+   },
+   "line_items": {
+    "precision": 0.2,
+    "recall": 0.2,
+    "f1": 0.20000000000000004,
+    "tp": 1,
+    "n_truth": 5,
+    "n_pred": 5,
+    "columns": {
+     "description": {
+      "correct": 5,
+      "n_truth": 5,
+      "n_pred": 5
+     },
+     "quantity": {
+      "correct": 5,
+      "n_truth": 5,
+      "n_pred": 5
+     },
+     "unit_price": {
+      "correct": 1,
+      "n_truth": 5,
+      "n_pred": 1
+     },
+     "amount": {
+      "correct": 1,
+      "n_truth": 5,
+      "n_pred": 1
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [
+    {
+     "id": "01a273ff-921f-7faa-9106-462bfb9b4515",
+     "code": "missing_field",
+     "severity": "warning",
+     "field": "tax",
+     "message": "tax is missing",
+     "details": {},
+     "resolved_at": null
+    },
+    {
+     "id": "01a273ff-9220-7406-b72d-5f8a38c0a8ca",
+     "code": "ungrounded_value",
+     "severity": "warning",
+     "field": "line_items",
+     "message": "8 line item cell(s) rejected by grounding",
+     "details": {
+      "cells": [
+       {
+        "column": "unit_price",
+        "reason": "not_in_evidence",
+        "position": 2
+       },
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 2
+       },
+       {
+        "column": "unit_price",
+        "reason": "not_in_evidence",
+        "position": 3
+       },
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 3
+       },
+       {
+        "column": "unit_price",
+        "reason": "not_in_evidence",
+        "position": 4
+       },
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 4
+       },
+       {
+        "column": "unit_price",
+        "reason": "not_in_evidence",
+        "position": 5
+       },
+       {
+        "column": "amount",
+        "reason": "not_in_evidence",
+        "position": 5
+       }
+      ]
+     },
+     "resolved_at": null
+    }
+   ],
+   "needs_review": true,
+   "usage": {
+    "input_tokens": 4845,
+    "output_tokens": 758,
+    "latency_ms": 114187
+   },
+   "cost_usd": null,
+   "runs": [
+    {
+     "provider": "local",
+     "model": "Qwen/Qwen3.5-9B",
+     "prompt_version": "ba0439729dd9",
+     "schema_version": 1
+    },
+    {
+     "provider": "local",
+     "model": "Qwen/Qwen3.5-9B",
+     "prompt_version": "c9b99fe2b0e6",
+     "schema_version": 1
+    }
+   ],
+   "evidence": {
+    "file_id": "01a273fd-7211-7a17-b0aa-7f0fb941440c",
+    "documents": [
+     {
+      "id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "page_from": 1,
+      "page_to": 1,
+      "status": "completed",
+      "error_code": null,
+      "invoice_id": "01a273ff-91e9-7fb7-b179-594baab2d94a",
+      "uncertain_split": false
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 470,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:58:58.823994Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1863,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:59:00.000971Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 11,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T09:59:02.996494Z"
+     },
+     {
+      "stage": "extract",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 98950,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T09:59:04.057390Z"
+     },
+     {
+      "stage": "verify",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 15434,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:43.034704Z"
+     },
+     {
+      "stage": "ground",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.505365Z"
+     },
+     {
+      "stage": "repair",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.566095Z"
+     },
+     {
+      "stage": "score",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 0,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.579155Z"
+     },
+     {
+      "stage": "persist",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 17,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.591742Z"
+     },
+     {
+      "stage": "validate",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 13,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.643852Z"
+     },
+     {
+      "stage": "index",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1525,
+      "error_code": null,
+      "document_id": "01a273fd-ce5f-7f2f-a2dc-954814eb1e55",
+      "started_at": "2026-12-14T10:00:58.681722Z"
+     }
+    ],
+    "invoices": [
+     {
+      "id": "01a273ff-91e9-7fb7-b179-594baab2d94a",
+      "fields": {
+       "invoice_number": "B-2025-0014",
+       "invoice_date": "2025-04-30",
+       "supplier_name": "Vega, Jones and Perry",
+       "customer_name": "Wood, Gonzalez and Wilson",
+       "subtotal": "9198.78",
+       "tax": null,
+       "total": "9198.78",
+       "currency": "USD"
+      },
+      "line_items": [
+       {
+        "position": 1,
+        "description": "Maintenanc\u00e9 visit 480",
+        "quantity": "3.00",
+        "unit_price": "819.52",
+        "amount": "2458.56",
+        "meta": {
+         "notes": [],
+         "evidence": [
+          {
+           "bbox": [
+            521.0,
+            381.0,
+            898.0,
+            417.0
+           ],
+           "line_id": "p1l14",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            74.0,
+            403.0,
+            899.0,
+            445.0
+           ],
+           "line_id": "p1l15",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 2,
+        "description": "Safety gloves 195",
+        "quantity": "1.00",
+        "unit_price": null,
+        "amount": null,
+        "meta": {
+         "notes": [
+          "unit_price:ungrounded:not_in_evidence",
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            523.0,
+            427.0,
+            539.0,
+            449.0
+           ],
+           "line_id": "p1l16",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            76.0,
+            434.0,
+            900.0,
+            473.0
+           ],
+           "line_id": "p1l17",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 3,
+        "description": "Pallet wrap 27.",
+        "quantity": "1.00",
+        "unit_price": null,
+        "amount": null,
+        "meta": {
+         "notes": [
+          "unit_price:ungrounded:not_in_evidence",
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            523.0,
+            457.0,
+            540.0,
+            478.0
+           ],
+           "line_id": "p1l18",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            76.0,
+            464.0,
+            900.0,
+            505.0
+           ],
+           "line_id": "p1l19",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 4,
+        "description": "Server rack 619",
+        "quantity": "3.00",
+        "unit_price": null,
+        "amount": null,
+        "meta": {
+         "notes": [
+          "unit_price:ungrounded:not_in_evidence",
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            525.0,
+            488.0,
+            542.0,
+            510.0
+           ],
+           "line_id": "p1l20",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            78.0,
+            497.0,
+            902.0,
+            537.0
+           ],
+           "line_id": "p1l21",
+           "page_no": 1
+          }
+         ]
+        }
+       },
+       {
+        "position": 5,
+        "description": "Steel bracket 211",
+        "quantity": "7.10",
+        "unit_price": null,
+        "amount": null,
+        "meta": {
+         "notes": [
+          "unit_price:ungrounded:not_in_evidence",
+          "amount:ungrounded:not_in_evidence"
+         ],
+         "evidence": [
+          {
+           "bbox": [
+            512.0,
+            518.0,
+            543.0,
+            541.0
+           ],
+           "line_id": "p1l22",
+           "page_no": 1
+          },
+          {
+           "bbox": [
+            80.0,
+            528.0,
+            208.0,
+            556.0
+           ],
+           "line_id": "p1l23",
+           "page_no": 1
+          }
+         ]
+        }
+       }
+      ],
+      "meta": {
+       "tax": {
+        "confidence": 0.0,
+        "source": "model",
+        "evidence": [],
+        "raw_text": null,
+        "signals": {
+         "bias": 1.0,
+         "agree": 0.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.0,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 0.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "total": {
+        "confidence": 0.9866,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           793.0,
+           113.0,
+           875.0,
+           142.0
+          ],
+          "line_id": "p1l2",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "$9,198.78",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.99907,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "currency": {
+        "confidence": 0.9862,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           75.0,
+           562.0,
+           442.0,
+           602.0
+          ],
+          "line_id": "p1l24",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "$",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.98179,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "subtotal": {
+        "confidence": 0.9866,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           802.0,
+           87.0,
+           874.0,
+           115.0
+          ],
+          "line_id": "p1l1",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "9,198.78",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.99919,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "invoice_date": {
+        "confidence": 0.9866,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           64.0,
+           236.0,
+           209.0,
+           265.0
+          ],
+          "line_id": "p1l7",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "04/30/2025",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.99949,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "customer_name": {
+        "confidence": 0.9861,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           67.0,
+           287.0,
+           350.0,
+           320.0
+          ],
+          "line_id": "p1l9",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "Wood, Gonzalez and Wilson",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.97476,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "supplier_name": {
+        "confidence": 0.9866,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           62.0,
+           139.0,
+           238.0,
+           171.0
+          ],
+          "line_id": "p1l3",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "Vega, Jones and Perry",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.9997,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       },
+       "invoice_number": {
+        "confidence": 0.9865,
+        "source": "model",
+        "evidence": [
+         {
+          "bbox": [
+           63.0,
+           215.0,
+           228.0,
+           245.0
+          ],
+          "line_id": "p1l6",
+          "page_no": 1
+         }
+        ],
+        "raw_text": "B-2025-0014",
+        "signals": {
+         "bias": 1.0,
+         "agree": 1.0,
+         "arith_ok": 0.0,
+         "disagree": 0.0,
+         "inferred": 0.0,
+         "ocr_conf": 0.99376,
+         "ambiguous": 0.0,
+         "arith_fail": 0.0,
+         "source_sheet": 0.0,
+         "grounded_exact": 1.0,
+         "grounded_fuzzy": 0.0,
+         "source_text_layer": 0.0
+        },
+        "rejected": null,
+        "notes": []
+       }
+      },
+      "issues": [
+       {
+        "id": "01a273ff-921f-7faa-9106-462bfb9b4515",
+        "code": "missing_field",
+        "severity": "warning",
+        "field": "tax",
+        "message": "tax is missing",
+        "details": {},
+        "resolved_at": null
+       },
+       {
+        "id": "01a273ff-9220-7406-b72d-5f8a38c0a8ca",
+        "code": "ungrounded_value",
+        "severity": "warning",
+        "field": "line_items",
+        "message": "8 line item cell(s) rejected by grounding",
+        "details": {
+         "cells": [
+          {
+           "column": "unit_price",
+           "reason": "not_in_evidence",
+           "position": 2
+          },
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 2
+          },
+          {
+           "column": "unit_price",
+           "reason": "not_in_evidence",
+           "position": 3
+          },
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 3
+          },
+          {
+           "column": "unit_price",
+           "reason": "not_in_evidence",
+           "position": 4
+          },
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 4
+          },
+          {
+           "column": "unit_price",
+           "reason": "not_in_evidence",
+           "position": 5
+          },
+          {
+           "column": "amount",
+           "reason": "not_in_evidence",
+           "position": 5
+          }
+         ]
+        },
+        "resolved_at": null
+       }
+      ],
+      "needs_review": true,
+      "review_status": "needs_review",
+      "page_from": 1,
+      "page_to": 1,
+      "pages": [
+       {
+        "page_no": 1,
+        "width": 993,
+        "height": 1404,
+        "source": "ocr",
+        "engine": "rapidocr"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "finished_at": "2026-12-14T10:05:28.072804+00:00",
+ "cleanup_failed_file_ids": [
+  "01a273fd-6f3d-77c6-bc1c-c88c4d74c9fd",
+  "01a273fd-6f67-70da-b64d-4f424a8ae1ac",
+  "01a273fd-7085-724c-a0fd-be7f819f3ea8",
+  "01a273fd-70f5-72fe-a4e6-6593285beb14",
+  "01a273fd-7130-74c7-81c2-5864061c33d6",
+  "01a273fd-7162-71e0-829e-2242417a13f2",
+  "01a273fd-7199-782d-a5a1-d0d56bd7c60b",
+  "01a273fd-71c2-7f81-a8cb-3f1f5565fed4",
+  "01a273fd-71c3-73dd-bc76-5215dac3edd6",
+  "01a273fd-7209-70a8-b0ce-638824d4c040",
+  "01a273fd-7211-7a17-b0aa-7f0fb941440c",
+  "01a273fd-7215-7e09-94e5-c5ea338805e9",
+  "01a273fd-721e-7c6d-ad3b-60b3c87bcdb4",
+  "01a273fd-721b-7753-ada4-ec17e142a963",
+  "01a273fd-722c-74d5-9009-9323a6a8ebd1",
+  "01a273fd-722e-7628-9c2f-6b359775cadf",
+  "01a273fe-3741-7872-bdc6-3c9934266ca0",
+  "01a273fe-6d75-78cb-bfb4-9bc2ee9ab5e9",
+  "01a273fe-a877-75ee-a7ad-29c739d9204f",
+  "01a273ff-3953-713d-a051-b03d0fa30942",
+  "01a273ff-5515-71d8-9070-d94efa12c38d",
+  "01a273ff-701b-7ae5-b58b-bf32eaf42cb6",
+  "01a273ff-78c7-7f83-b5ec-ba5e4635a8e1",
+  "01a273ff-8f74-75e8-861d-ea223fccf617",
+  "01a273ff-977e-75f4-83f4-51cdaa9f72e3",
+  "01a273ff-9bc4-7a4f-a6ba-44e89a9f7b66",
+  "01a273ff-cee1-79ae-967a-4ec75a0deab7",
+  "01a27400-2026-7469-b854-f3a1dff6e6a7",
+  "01a27401-2af2-7c5a-809b-670f1a663d0c",
+  "01a27402-8b78-7292-9eb5-8a158fbbd7b5"
+ ]
+}

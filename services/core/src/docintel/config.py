@@ -60,7 +60,12 @@ class Settings(BaseSettings):
     PARSER_URL: str = "http://parser:8000"
     OCR_URL: str = "http://ocr:8000"
     EMBED_URL: str = "http://embed:80"
+    # Origin a cookie request must come from; several comma-separated (the hosted demo: its public
+    # host and its local site). Exact scheme://host[:port], no path.
     PUBLIC_ORIGIN: str = "https://localhost:8443"
+    # Open demo (README, "Hosted demo"): POST /api/v1/auth/demo signs anyone in as this user, which
+    # must have the role viewer; password login is off for it. Empty: off.
+    DEMO_VIEWER_EMAIL: str = ""
     MASTER_KEY_FILE: Path = _SECRETS_DIR / "master_key"
     ANTHROPIC_API_KEY_FILE: Path = _SECRETS_DIR / "anthropic_api_key"
     S3_ACCESS_KEY_FILE: Path = _SECRETS_DIR / "s3_access_key"

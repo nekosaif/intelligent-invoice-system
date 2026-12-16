@@ -37,6 +37,18 @@ def test_origin_allowed() -> None:
     assert not origin_allowed("http://localhost:8443", None, PUBLIC)
 
 
+def test_origin_allowed_list() -> None:
+    # The hosted demo: its public host plus the stack's own local site (make demo), comma-separated.
+    both = "https://projects.nekosaif.com, https://localhost:8544/"
+    assert origin_allowed("https://projects.nekosaif.com", None, both)
+    assert origin_allowed("https://localhost:8544", None, both)
+    referer = "https://projects.nekosaif.com/intelligent-invoice-system/files"
+    assert origin_allowed(None, referer, both)
+    assert not origin_allowed("https://localhost:8443", None, both)
+    assert not origin_allowed("https://projects.nekosaif.com.evil", None, both)
+    assert not origin_allowed("", None, ",")
+
+
 def test_api_key_shape() -> None:
     assert API_KEY_RE.fullmatch("dk_" + "a-_Z9" * 8 + "abc")
     assert not API_KEY_RE.fullmatch("dk_short")

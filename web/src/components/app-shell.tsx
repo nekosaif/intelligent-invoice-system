@@ -1,10 +1,10 @@
 "use client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ClipboardCheck, Files, Gauge, GitCompareArrows, Keyboard, LogOut, Menu, Search, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { api } from "@/lib/api";
+import { api, ApiError, BASE_PATH } from "@/lib/api";
 import { useMe, useReviewCount } from "@/lib/queries";
 import { setShortcutsOn, shortcutAllowed, useShortcutsOn } from "@/lib/shortcuts";
 import { confirmLeave, guardClick } from "@/lib/unsaved";
@@ -25,10 +25,13 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
 const ROLE = { viewer: "Viewer", reviewer: "Reviewer", admin: "Admin" } as const;
 
 /**
+ * The one gate for signed-in pages: until /auth/me answers, nothing of the app renders and no page asks
+ * for data, so a visitor whose session is gone never sees the shell before sign-in (a 401 sends them there).
  * Three widths, one nav. From xl a full sidebar; from lg to xl a 56px rail of icons (the review screen
  * needs the width for the page image); below lg a top bar whose Menu opens the same nav in a dialog.
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const me = useMe();
   const path = usePathname();
   const router = useRouter();
   // the menu is open for the page it was opened on; following a link closes it
@@ -50,6 +53,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [router]);
 
+  if (!me.data) {
+    const failed = me.isError && !(me.error instanceof ApiError && me.error.status === 401);
+    return <div aria-busy={!failed} className="grid min-h-dvh place-items-center text-meta text-ink-3">{failed && "Could not reach the server. Reload to try again."}</div>;
+  }
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-20 focus:rounded focus:bg-sheet focus:px-3 focus:py-2">Skip to content</a>
@@ -76,11 +83,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 py-4 focus:outline-none lg:px-6 lg:py-6 xl:px-8">
         <div className="mx-auto max-w-[1440px]">
+          <DemoNote role={me.data.role} />
           <FinishedNotices />
           {children}
         </div>
       </main>
     </div>
+  );
+}
+
+/** The open demo (core DEMO_VIEWER_EMAIL) signs visitors in as a viewer: say so, and offer the real sign-in. */
+function DemoNote({ role }: { role: string }) {
+  const viewer = role === "viewer";
+  const demo = useQuery({ queryKey: ["demo"], queryFn: () => api.get("/auth/demo").then(() => true, () => false), enabled: viewer, staleTime: Infinity });
+  if (!viewer || !demo.data) return null;
+  // a full load: the sign-in form starts a different session
+  return (
+    <p className="mb-4 text-meta text-ink-3">
+      Read-only demo. <a href={`${BASE_PATH}/login`} className="rounded px-0.5 text-ink-2 underline underline-offset-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ledger">Sign in</a>
+    </p>
   );
 }
 
@@ -171,7 +192,7 @@ function Footer({ rail }: { rail?: boolean }) {
     qc.clear();
     // full load: nothing from the old session survives in memory
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign("/login");
+    window.location.assign(`${BASE_PATH}/login`);
   }
   const item = cn("flex h-7 items-center gap-1.5 rounded px-1 text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-ledger", rail && "lg:max-xl:justify-center");
   return (

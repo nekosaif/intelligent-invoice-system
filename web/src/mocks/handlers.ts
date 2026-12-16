@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw/http";
 import type { FieldName, FileDetail, FileStatus, FileSummary, InvoiceDetail, InvoicePatch, InvoiceSummary, Issue, Me, Reconciliation, ReconciliationCreate, StageName } from "@/lib/types";
+import { apiUrl } from "@/lib/api";
 import { lineCheck, sumAmounts } from "@/lib/money";
 import { validateSegments } from "@/lib/segments";
 import { doc, run, seed, uid } from "./fixtures";
@@ -144,16 +145,17 @@ function versionProblem(request: Request, inv: MockInvoice) {
 }
 
 export const handlers = [
-  http.post("/api/v1/auth/login", async ({ request }) => {
+  http.post(apiUrl("/auth/login"), async ({ request }) => {
     const body = (await request.json()) as { password?: string };
     if (body.password === "wrong") return err(401, "invalid_credentials");
     signedIn = true;
     return HttpResponse.json(me);
   }),
-  http.post("/api/v1/auth/logout", () => { signedIn = false; return new HttpResponse(null, { status: 204 }); }),
-  http.get("/api/v1/auth/me", () => (signedIn ? HttpResponse.json(me) : err(401, "unauthorized"))),
+  http.post(apiUrl("/auth/logout"), () => { signedIn = false; return new HttpResponse(null, { status: 204 }); }),
+  http.all(apiUrl("/auth/demo"), () => err(404, "not_found")), // the open demo is off; e2e/mock/auth.spec.ts turns it on
+  http.get(apiUrl("/auth/me"), () => (signedIn ? HttpResponse.json(me) : err(401, "unauthorized"))),
 
-  http.get("/api/v1/files", ({ request }) => {
+  http.get(apiUrl("/files"), ({ request }) => {
     if (!signedIn) return err(401, "unauthorized");
     tick();
     const q = new URL(request.url).searchParams;
@@ -164,14 +166,14 @@ export const handlers = [
     return HttpResponse.json({ items: all.slice(offset, offset + limit).map(summary), total: all.length });
   }),
 
-  http.get("/api/v1/files/:id", ({ params, request }) => {
+  http.get(apiUrl("/files/:id"), ({ params, request }) => {
     tick();
     const f = find(params.id);
     if (!f) return err(404, "not_found");
     return HttpResponse.json(counted(new URL(request.url).searchParams.get("all_runs") === "true" ? f : currentRun(f)));
   }),
 
-  http.post("/api/v1/files", async ({ request }) => {
+  http.post(apiUrl("/files"), async ({ request }) => {
     const form = await request.formData();
     const parts = form.getAll("files") as File[];
     if (parts.length > 50) return err(422, "too_many_files");
@@ -191,7 +193,7 @@ export const handlers = [
     return HttpResponse.json(created, { status: 202 });
   }),
 
-  http.post("/api/v1/files/:id/reprocess", async ({ params, request }) => {
+  http.post(apiUrl("/files/:id/reprocess"), async ({ params, request }) => {
     const f = find(params.id);
     if (!f) return err(404, "not_found");
     if (f.status === "processing" || f.status === "uploaded") return err(409, "busy");
@@ -202,7 +204,7 @@ export const handlers = [
     return HttpResponse.json(currentRun(f), { status: 202 });
   }),
 
-  http.put("/api/v1/files/:id/segments", async ({ params, request }) => {
+  http.put(apiUrl("/files/:id/segments"), async ({ params, request }) => {
     const f = find(params.id);
     if (!f) return err(404, "not_found");
     if (f.status === "processing" || f.status === "uploaded") return err(409, "busy");
@@ -216,7 +218,7 @@ export const handlers = [
     return HttpResponse.json(currentRun(f), { status: 202 });
   }),
 
-  http.get("/api/v1/invoices", ({ request }) => {
+  http.get(apiUrl("/invoices"), ({ request }) => {
     const q = new URL(request.url).searchParams;
     const v = (k: string) => q.get(k) || null;
     const nr = v("needs_review"), st = v("review_status"), sup = v("supplier")?.toLowerCase(), code = v("issue_code");
@@ -233,12 +235,12 @@ export const handlers = [
     return HttpResponse.json({ items: all.slice(offset, offset + limit).map(invoiceSummary), total: all.length });
   }),
 
-  http.get("/api/v1/invoices/:id", ({ params }) => {
+  http.get(apiUrl("/invoices/:id"), ({ params }) => {
     const inv = findInvoice(String(params.id));
     return inv ? HttpResponse.json(inv.detail) : err(404, "not_found");
   }),
 
-  http.patch("/api/v1/invoices/:id", async ({ params, request }) => {
+  http.patch(apiUrl("/invoices/:id"), async ({ params, request }) => {
     const inv = findInvoice(String(params.id));
     if (!inv) return err(404, "not_found");
     const stale = versionProblem(request, inv);
@@ -280,7 +282,7 @@ export const handlers = [
     return HttpResponse.json(d);
   }),
 
-  http.post("/api/v1/invoices/:id/approve", async ({ params, request }) => {
+  http.post(apiUrl("/invoices/:id/approve"), async ({ params, request }) => {
     const inv = findInvoice(String(params.id));
     if (!inv) return err(404, "not_found");
     const stale = versionProblem(request, inv);
@@ -290,7 +292,7 @@ export const handlers = [
     return HttpResponse.json(inv.detail);
   }),
 
-  http.post("/api/v1/invoices/:id/reject", async ({ params, request }) => {
+  http.post(apiUrl("/invoices/:id/reject"), async ({ params, request }) => {
     const inv = findInvoice(String(params.id));
     if (!inv) return err(404, "not_found");
     const stale = versionProblem(request, inv);
@@ -299,13 +301,13 @@ export const handlers = [
     return HttpResponse.json(inv.detail);
   }),
 
-  http.get("/api/v1/invoices/:id/history", ({ params }) => {
+  http.get(apiUrl("/invoices/:id/history"), ({ params }) => {
     const inv = findInvoice(String(params.id));
     return inv ? HttpResponse.json(inv.history) : err(404, "not_found");
   }),
 
   // Mock only: an SVG drawn from the fixture's lines stands in for the stored PNG, at the same pixel size.
-  http.get("/api/v1/files/:id/pages/:n/image", ({ params }) => {
+  http.get(apiUrl("/files/:id/pages/:n/image"), ({ params }) => {
     const n = Number(params.n);
     const inv = invoices.find((i) => i.detail.document.file_id === params.id && i.detail.pages.some((p) => p.page_no === n));
     const f = find(params.id);
@@ -313,9 +315,9 @@ export const handlers = [
     if (!inv && (!f || n < 1 || n > (f.page_count ?? 0))) return err(404, "not_found");
     return new HttpResponse(inv ? pageSvg(inv, n) : blankPageSvg(n, f!.page_count ?? n), { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "private, no-store" } });
   }),
-  http.get("/api/v1/search", ({ request }) => HttpResponse.json(search(invoices.map((i) => i.detail), new URL(request.url).searchParams))),
+  http.get(apiUrl("/search"), ({ request }) => HttpResponse.json(search(invoices.map((i) => i.detail), new URL(request.url).searchParams))),
 
-  http.post("/api/v1/reconciliations", async ({ request }) => {
+  http.post(apiUrl("/reconciliations"), async ({ request }) => {
     if (me.role === "viewer") return err(403, "forbidden");
     const body = (await request.json()) as ReconciliationCreate;
     if (!find(body.left_file_id) || !find(body.right_file_id)) return err(404, "not_found");
@@ -324,12 +326,12 @@ export const handlers = [
     return HttpResponse.json({ id: rec.id }, { status: 201 });
   }),
 
-  http.get("/api/v1/reconciliations/:id", ({ params }) => {
+  http.get(apiUrl("/reconciliations/:id"), ({ params }) => {
     const rec = reconciliations.find((r) => r.id === params.id);
     return rec ? HttpResponse.json(rec) : err(404, "not_found");
   }),
 
-  http.get("/api/v1/stats", () => {
+  http.get(apiUrl("/stats"), () => {
     const all = invoices.map((i) => i.detail);
     // like api/stats.py: the backlog is invoices awaiting a decision (review_status), the oldest by created_at
     const waiting = all.filter((d) => d.review_status === "needs_review").sort((a, b) => a.created_at.localeCompare(b.created_at));

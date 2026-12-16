@@ -136,7 +136,9 @@ def _mib(s: str) -> float | None:
     return None
 
 
-def evaluate_scale(api, root: Path, timeout_s: float = 3 * 3600) -> dict:
+def evaluate_scale(api, root: Path, timeout_s: float | None = None) -> dict:
+    """timeout_s: how long to wait for the file; default EVAL_SCALE_TIMEOUT_H hours (3). A slower model needs more (a harness limit, not a failure)."""
+    timeout_s = timeout_s or float(os.environ.get("EVAL_SCALE_TIMEOUT_H", "3")) * 3600
     d = root / "synth_scale"
     meta = json.loads((d / "scale_truth.json").read_text())
     segs = meta["segments"]
@@ -163,7 +165,7 @@ def evaluate_scale(api, root: Path, timeout_s: float = 3 * 3600) -> dict:
     wall = res["wall_s"]
     return {"scale": {"pages": meta["pages"], "truth_invoices": meta["invoices"], "truth_cuts": len(meta["truth_cuts"]), "seed": meta["seed"], "file_status": res["status"], "error_code": res.get("error_code"),
                       "wall_s": wall, "server_s": res.get("server_s"), "pages_per_min": meta["pages"] / wall * 60 if wall else None, "n_documents": len(res["documents"]), "n_invoices": len(res["invoices"]),
-                      "pred_cuts": doc_cuts, "failures_by_error_code": fails, "peak_memory_mib": peak, "peak_memory_host": host, "stages": res.get("stages") or [], **sc},
+                      "pred_cuts": doc_cuts, "failures_by_error_code": fails, "timeout_s": timeout_s, "peak_memory_mib": peak, "peak_memory_host": host, "stages": res.get("stages") or [], **sc},
             "invoice_ids": [s["invoice"] for s in segs]}
 
 

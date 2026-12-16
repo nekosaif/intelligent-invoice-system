@@ -11,7 +11,7 @@ CORE         := cd services/core && env -u PYTHONPATH uv run
 S3_BUCKET    ?= docintel
 WEED_SHELL   := weed shell -master=127.0.0.1:9333 -filer=127.0.0.1:8888
 
-.PHONY: eval-latency test-report up-gpu up-private demo demo-clean e2e e2e-stack secrets up up-test bucket down down-test migrate test test-web gen-api test-parser test-ocr lint \
+.PHONY: eval-latency test-report up-gpu up-private up-public down-public demo-public demo demo-clean e2e e2e-stack secrets up up-test bucket down down-test migrate test test-web gen-api test-parser test-ocr lint \
         models scan sbom synth eval eval-ca eval-user eval-ablate eval-ablate-check report calibrate
 
 # Random secrets, created once and never overwritten.
@@ -226,6 +226,33 @@ demo: eval-ca
 
 demo-clean: eval-ca
 	$(DEMO_ENV) uv run --project eval python scripts/demo_seed.py --delete
+
+# Hosted demo (README "Hosted demo", compose.public.yaml): project iis beside the dev stack, on 127.0.0.1:8580 for
+# the Cloudflare tunnel and https://localhost:8544 locally. Put the hosted model's key in secrets/qwen4_api_key and its
+# base URL in secrets/qwen4_base_url first.
+# Use PUBLIC_COMPOSE for every other command on it, e.g. make migrate COMPOSE="$(PUBLIC_COMPOSE)"; plain
+# `docker compose` here means the project named in compose.yaml (docintel), not this one.
+PUBLIC_COMPOSE := IIS_LLM_BASE_URL=$$(cat secrets/qwen4_base_url) EDGE_PORT=8544 EDGE_NET_PREFIX=10.231.20 docker compose -p iis -f compose.yaml -f compose.public.yaml
+VIEWER_EMAIL   ?= demo-viewer@docintel.local
+
+up-public:
+	@[ -s secrets/qwen4_api_key ] || { echo "secrets/qwen4_api_key is missing: the hosted model's API key" >&2; exit 1; }
+	@[ -s secrets/qwen4_base_url ] || { echo "secrets/qwen4_base_url is missing: the hosted model's base URL" >&2; exit 1; }
+	@chmod 644 secrets/qwen4_api_key  # read by the worker's uid, like the other mounted secrets
+	@$(MAKE) --no-print-directory up COMPOSE="$(PUBLIC_COMPOSE)"
+
+down-public:
+	$(PUBLIC_COMPOSE) down
+
+# The shared viewer (password generated into secrets/demo-viewer-password, handed out by the owner), then make demo
+# on the public stack as its admin demo@docintel.local.
+demo-public:
+	@[ -s secrets/demo-viewer-password ] || { head -c 18 /dev/urandom | base64 | tr -d '/+=\n' > secrets/demo-viewer-password; chmod 600 secrets/demo-viewer-password; }
+	@out=$$(printf '%s\n%s\n' "$$(cat secrets/demo-viewer-password)" "$$(cat secrets/demo-viewer-password)" | \
+	  $(PUBLIC_COMPOSE) exec -T api python -m docintel.cli create-user --email $(VIEWER_EMAIL) --role viewer 2>&1) \
+	  || echo "$$out" | grep -q "user exists" || { echo "$$out"; exit 1; }
+	@echo "viewer: $(VIEWER_EMAIL), password in secrets/demo-viewer-password"
+	@$(MAKE) --no-print-directory demo COMPOSE="$(PUBLIC_COMPOSE)" EVAL_BASE_URL=https://localhost:8544
 
 # Test report (Task 27).
 # make test-report: every suite (core with coverage, parser, ocr, web unit, Playwright mock and

@@ -264,6 +264,7 @@ def main(argv=None):
     ap.add_argument("--ocr", choices=["auto", "rapidocr", "paddleocr_vl"], default="auto")
     ap.add_argument("--ablation", choices=["none", "text_only", "text_image", "no_second_reader", "no_grounding"], default="none")
     ap.add_argument("--label", default="", help="run label appended to the run id and stored in the result (e.g. the ablation script name)")
+    ap.add_argument("--run-info", action="append", default=[], metavar="KEY=VALUE", help="run facts the stack cannot report (e.g. host=..., llm_rpm=...); stored as run_info in the result, repeatable")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--concurrency", type=int, default=6, help="samples in flight at once; recorded in the result. Use 1 for unloaded per-document latency (no queueing)")
     ap.add_argument("--keep-files", action="store_true", help="do not delete the uploaded files at the end (for diagnosis in the database); the ids are recorded")
@@ -276,6 +277,8 @@ def main(argv=None):
     ap.add_argument("--price-in", type=float, help="USD per million input tokens (default: from --model)")
     ap.add_argument("--price-out", type=float, help="USD per million output tokens (default: from --model)")
     a = ap.parse_args(argv)
+    if bad := [kv for kv in a.run_info if "=" not in kv]:
+        raise SystemExit(f"--run-info needs KEY=VALUE, got {bad}")
     if a.provider != "local" and not a.dry_run and os.environ.get("EVAL_ALLOW_PAID") != "1":
         raise SystemExit("--provider claude spends money: get owner approval, review the --dry-run estimate, then set EVAL_ALLOW_PAID=1")
 
@@ -317,7 +320,7 @@ def main(argv=None):
     preflight(api, [p for p in paths if p.is_file()], a.fresh)
     the_arm = arm(cfg)
     run_id = f"{a.dataset}-{a.split}-{a.provider}-{the_arm.replace('=', '-').replace('+', '_')}{'-' + a.label if a.label else ''}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}"
-    result = {"run_id": run_id, "dataset": a.dataset, "split": a.split, "provider": a.provider, "ocr": a.ocr, "ablation": a.ablation, "arm": the_arm, "label": a.label, "limit": a.limit, "concurrency": a.concurrency,
+    result = {"run_id": run_id, "dataset": a.dataset, "split": a.split, "provider": a.provider, "ocr": a.ocr, "ablation": a.ablation, "arm": the_arm, "label": a.label, "run_info": dict(kv.split("=", 1) for kv in a.run_info), "limit": a.limit, "concurrency": a.concurrency,
               "command": "python -m eval.run " + shlex.join(argv if argv is not None else sys.argv[1:]), "started_at": datetime.now(timezone.utc).isoformat(),
               "config": cfg, "config_checked": cfg is not None, "system": api.system_info(), "calibration": _calibration(), "complete": False}
     a.out_dir.mkdir(parents=True, exist_ok=True)

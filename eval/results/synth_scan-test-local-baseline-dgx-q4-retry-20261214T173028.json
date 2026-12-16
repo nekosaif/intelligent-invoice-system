@@ -1,0 +1,3259 @@
+{
+ "run_id": "synth_scan-test-local-baseline-dgx-q4-retry-20261214T173028",
+ "dataset": "synth_scan",
+ "split": "test",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "dgx-q4-retry",
+ "run_info": {
+  "host": "DGX Spark (GB10); LLM inference only, document pipeline on the x86 host's CPU",
+  "pool_members": "DGX Spark (GB10)",
+  "model": "qwen4-35b-a3b",
+  "weights": "local-inference-lab/Qwen4-35B-A3B-NVFP4",
+  "llm_rpm": "240",
+  "llm_concurrency": "4",
+  "image": "docintel-core:q4eval",
+  "healthy_members_at_start": "DGX Spark (GB10)",
+  "member_health_log": "<job dir>/member-health.log"
+ },
+ "limit": null,
+ "concurrency": 8,
+ "command": "python -m eval.run --provider local --fresh --data-dir '~/github/invoice-system/data' --out-dir '~/github/intelligent-invoice-system/eval/results' --label dgx-q4-retry --run-info 'host=DGX Spark (GB10); LLM inference only, document pipeline on the x86 host'\"'\"'s CPU' --run-info 'pool_members=DGX Spark (GB10)' --run-info model=qwen4-35b-a3b --run-info weights=local-inference-lab/Qwen4-35B-A3B-NVFP4 --run-info llm_rpm=240 --run-info llm_concurrency=4 --run-info image=docintel-core:q4eval --run-info 'healthy_members_at_start=DGX Spark (GB10)' --run-info 'member_health_log=<job dir>/member-health.log' --dataset synth_scan --split test --concurrency 8 --data-dir '<job dir>/q4eval/retry-scan'",
+ "started_at": "2026-12-14T17:30:28.657366+00:00",
+ "config": {
+  "models": {
+   "map": "qwen4-35b-a3b",
+   "query": "qwen4-35b-a3b",
+   "verify": "qwen4-35b-a3b",
+   "extract": "qwen4-35b-a3b",
+   "segment": "qwen4-35b-a3b"
+  },
+  "build_id": "9cfda60336d9",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 4,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-14T13:32:28.732691+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": true,
+ "kind": "documents",
+ "documents": [
+  {
+   "id": "0033",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 333.5265906249988,
+   "server_s": 333.310968,
+   "readback_s": 7.939997885841876e-07,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "RE-2025-0034",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-11-01",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Kabus S\u00f6lzer AG",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Steffen Putz B.Sc.",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "117123.30",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "22253.43",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "139376.73",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1a89-78fd-8d11-d4229526683c",
+    "documents": [
+     {
+      "id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-2e34-72dd-a1f9-25655af7c422",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 454,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:29.586292Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 22834,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:30.562809Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 19664,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:54.888720Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125331,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "started_at": "2026-12-14T17:31:18.824202Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 643,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "started_at": "2026-12-14T17:33:26.178421Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 666,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "started_at": "2026-12-14T17:33:30.849723Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 659,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "started_at": "2026-12-14T17:33:39.580792Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125309,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-ccf7-7162-aeba-188d7d6ccd8f",
+      "started_at": "2026-12-14T17:33:56.264735Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0053",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 180.9333691890024,
+   "server_s": 180.610179,
+   "readback_s": 1.691998477326706e-06,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2026-0054",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-08-30",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Ackermann Geisel GmbH & Co. KG",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Wesack Stiftung & Co. KGaA",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "165897.53",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "31520.53",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "197418.06",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1b41-7a16-9f75-efcbc3d3dfed",
+    "documents": [
+     {
+      "id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a2759d-da7c-78ab-a3f0-790e68465d72",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 536,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:29.586412Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 16912,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:30.573205Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1117,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:48.822652Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125587,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "started_at": "2026-12-14T17:30:50.799924Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 635,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "started_at": "2026-12-14T17:32:58.412383Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 639,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "started_at": "2026-12-14T17:33:03.077127Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 648,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "started_at": "2026-12-14T17:33:11.740810Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 653,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-6cd2-791e-b580-d77cb6965ae1",
+      "started_at": "2026-12-14T17:33:28.415254Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0066",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 366.5562470500008,
+   "server_s": 366.105965,
+   "readback_s": 9.859977581072599e-07,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "FA-2025-0067",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-05-12",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Suzanne Charles",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Lucas Millet-Foucher",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "133202.52",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "26640.50",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "159843.02",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1b9c-7591-909d-a639b391016a",
+    "documents": [
+     {
+      "id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-af36-7c74-9192-15190e924dc7",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 311,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:51.539363Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 19072,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:52.687770Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1439,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:31:16.754865Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 643,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "started_at": "2026-12-14T17:36:01.182351Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 684,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "started_at": "2026-12-14T17:36:03.854015Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 630,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "started_at": "2026-12-14T17:36:08.561272Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 724,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "started_at": "2026-12-14T17:36:17.218623Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 623,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-db2e-7d74-b444-b5a14a30d0ac",
+      "started_at": "2026-12-14T17:36:33.976180Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0070",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 341.664582505,
+   "server_s": 341.045614,
+   "readback_s": 1.0709991329349577e-06,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "B-2025-0071",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-06-12",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "M\u00fclichen Reichmann GmbH",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Boucsein e.G.",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "142807.63",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "27133.45",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "169941.08",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1ba0-7ccd-b5b3-36c3cd96d182",
+    "documents": [
+     {
+      "id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-4e27-7f36-bda3-29937216416c",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 321,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:49.550425Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 18028,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:50.661788Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1864,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:31:14.757827Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 655,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "started_at": "2026-12-14T17:33:31.522979Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 653,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "started_at": "2026-12-14T17:33:34.209973Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 712,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "started_at": "2026-12-14T17:33:39.013154Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 652,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "started_at": "2026-12-14T17:33:47.758841Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125307,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d50b-7561-b90b-5afad54c37b9",
+      "started_at": "2026-12-14T17:34:04.437550Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0085",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 332.6966723020014,
+   "server_s": 332.035342,
+   "readback_s": 6.959999154787511e-07,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2026-0086",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-08-03",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Naomi Johnson",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Dale Gordon-Parkin",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "113935.06",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "22787.01",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "136722.07",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "GBP",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1b98-7a6d-8ca0-c0d12d358de7",
+    "documents": [
+     {
+      "id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-2b90-7957-99d1-179161cba6ec",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 358,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:29.603000Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 19827,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:30.565350Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 19779,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:51.767562Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125379,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "started_at": "2026-12-14T17:31:17.781512Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 692,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "started_at": "2026-12-14T17:33:25.186516Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 680,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "started_at": "2026-12-14T17:33:29.906810Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 905,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "started_at": "2026-12-14T17:33:38.614671Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125346,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-c138-74cb-8dbe-a93ea7043c42",
+      "started_at": "2026-12-14T17:33:55.552005Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0138",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 367.6296146929999,
+   "server_s": 367.090236,
+   "readback_s": 9.449977369513363e-07,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2025-0139",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-03-07",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Madeleine Legrand",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Marcel Schneider-Monnier",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "117622.27",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "23524.45",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "141146.72",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1ba3-7599-86d6-26f659145634",
+    "documents": [
+     {
+      "id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-b32a-75f4-a09a-a5e7aee40814",
+      "uncertain_split": false
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 347,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:54.566966Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 14164,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:55.721972Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1726,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:31:15.720649Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 649,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "started_at": "2026-12-14T17:36:02.180685Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 659,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "started_at": "2026-12-14T17:36:04.875008Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 689,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "started_at": "2026-12-14T17:36:09.561066Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 656,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "started_at": "2026-12-14T17:36:18.274384Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 655,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d844-7dab-aa4e-1af65083b3ee",
+      "started_at": "2026-12-14T17:36:34.956359Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0142",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 183.13219821599705,
+   "server_s": 182.574137,
+   "readback_s": 1.8040009308606386e-06,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "RE-2025-0143",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-06-02",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Marguerite Laurent",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Fernandes",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "138734.00",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "7630.37",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "146364.37",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1b6c-753b-97b2-cb89cc4fce54",
+    "documents": [
+     {
+      "id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a2759d-e208-74d2-9ad6-74b4255c359f",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 545,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:29.588317Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 17816,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:30.573046Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 1578,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:49.821658Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125417,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "started_at": "2026-12-14T17:30:52.808153Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 637,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "started_at": "2026-12-14T17:33:00.251659Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 641,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "started_at": "2026-12-14T17:33:04.936983Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 624,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "started_at": "2026-12-14T17:33:13.602434Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 654,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-7286-753d-ab63-f7da60f959b3",
+      "started_at": "2026-12-14T17:33:30.248429Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0160",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 339.787427457999,
+   "server_s": 339.115495,
+   "readback_s": 9.450013749301434e-07,
+   "duplicate_of": null,
+   "cold": true,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "RE-2026-0161",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-04-21",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Marianna Beier",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Neusch\u00e4fer Pieper KG",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "133010.47",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "21481.19",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "134540.09",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759b-1b9c-757d-aa00-5ee1b9e982a2",
+    "documents": [
+     {
+      "id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a0-47b1-79c0-9779-58175974ec41",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 329,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:48.543656Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 10784,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:30:49.616966Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 3568,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:31:11.784218Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 657,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "started_at": "2026-12-14T17:33:29.513613Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 676,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "started_at": "2026-12-14T17:33:32.199654Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 684,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "started_at": "2026-12-14T17:33:36.902590Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 649,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "started_at": "2026-12-14T17:33:45.616518Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125797,
+      "error_code": "llm_unavailable",
+      "document_id": "01a2759b-d019-784d-a1d0-f0763fc939d8",
+      "started_at": "2026-12-14T17:34:02.298646Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0174",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 354.21693819400025,
+   "server_s": 353.934774,
+   "readback_s": 1.071999577106908e-06,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "B-2026-0175",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-09-18",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Schomber",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": null,
+     "pred": null,
+     "outcome": "correct_null",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "129777.51",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "24657.73",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "154435.24",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759d-dd25-72be-a788-6619d03a8fda",
+    "documents": [
+     {
+      "id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a3-421a-74f3-a16b-a35a3c2ee565",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 341,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:33:30.511279Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 8641,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:33:31.718226Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 508,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:08.331985Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 511,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:10.899952Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 509,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:15.442406Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 507,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:23.978552Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 1141,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:40.517021Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125354,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "started_at": "2026-12-14T17:36:45.207214Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 643,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "started_at": "2026-12-14T17:38:52.585640Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 642,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "started_at": "2026-12-14T17:38:57.253654Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 658,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "started_at": "2026-12-14T17:39:05.921491Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 667,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-cab7-7d49-b411-ae5b4e607e34",
+      "started_at": "2026-12-14T17:39:22.606725Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0175",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 501.20923214999857,
+   "server_s": 501.038151,
+   "readback_s": 7.110029400791973e-07,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "B-2026-0176",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-11-29",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "C\u00e9line Baron",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Margot Rodriguez du Schmitt",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "-135334.06",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "-7443.37",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "-142777.43",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a2759d-e5bd-717d-906d-268a8f3ddc17",
+    "documents": [
+     {
+      "id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a5-87df-7d18-8317-48a8dee43dfd",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 313,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:33:32.466856Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 9324,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:33:33.804886Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 508,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:10.311927Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 510,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:12.852095Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 509,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:17.448736Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 507,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:25.984004Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 2429,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:42.519666Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125765,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "started_at": "2026-12-14T17:37:09.183663Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 635,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "started_at": "2026-12-14T17:39:16.973252Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 645,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "started_at": "2026-12-14T17:39:21.631776Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 632,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "started_at": "2026-12-14T17:39:30.300728Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125252,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d793-71d9-88be-2a9a66566c43",
+      "started_at": "2026-12-14T17:39:46.956589Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0177",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 208.2823879560019,
+   "server_s": 208.151914,
+   "readback_s": 6.170012056827545e-07,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "B-2025-0178",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-04-08",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Reinhardt",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "M\u00f6chlichen Scheel GmbH",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": null,
+     "pred": null,
+     "outcome": "correct_null",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "11558.83",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "176685.00",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a275a0-2dfd-7163-8135-b198eafbce2b",
+    "documents": [
+     {
+      "id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a3-59fc-7d6e-9233-a0aa23fb46d6",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 353,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:01.686308Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 10842,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:02.837024Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 507,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:35.250635Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 508,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:38.044940Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 2482,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:42.590771Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125297,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "started_at": "2026-12-14T17:36:51.211986Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 644,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "started_at": "2026-12-14T17:38:58.530372Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 647,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "started_at": "2026-12-14T17:39:03.203049Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 831,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "started_at": "2026-12-14T17:39:11.873552Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 659,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d810-71e1-9253-d466cebbadca",
+      "started_at": "2026-12-14T17:39:28.731389Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0179",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 202.43094427100004,
+   "server_s": 202.3172,
+   "readback_s": 1.0080002539325505e-06,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2026-0180",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-01-25",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Alexandre",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Vall\u00e9e SA",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "140825.24",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "28165.05",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "168990.29",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a275a0-3132-789c-9142-703e54ff3c6c",
+    "documents": [
+     {
+      "id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a3-45b4-7e00-b34c-b3f4294be725",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 308,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:02.658732Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 13636,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:03.824837Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 509,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:36.273529Z"
+     },
+     {
+      "stage": "segment",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 507,
+      "error_code": "llm_unavailable",
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:38.809290Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 1840,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:43.342406Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 125302,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "started_at": "2026-12-14T17:36:46.191690Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 660,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "started_at": "2026-12-14T17:38:53.525755Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 661,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "started_at": "2026-12-14T17:38:58.215001Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 634,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "started_at": "2026-12-14T17:39:06.901219Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 637,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d87e-7cce-95e6-f1f97b147ba3",
+      "started_at": "2026-12-14T17:39:23.561703Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0214",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 354.50144898099825,
+   "server_s": 354.413732,
+   "readback_s": 8.550014172215015e-07,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2025-0215",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2025-01-24",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Steinberg",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Mitschke Stiftung & Co. KGaA",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "-114715.93",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "-19616.42",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "-122860.76",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a275a0-49bb-7ab0-8988-fd6b5d1ba770",
+    "documents": [
+     {
+      "id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a5-b093-7dc1-b87a-8af435297a2e",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 353,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:08.689008Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 13551,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:09.752031Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 2618,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:42.193118Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 640,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "started_at": "2026-12-14T17:39:24.051547Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 656,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "started_at": "2026-12-14T17:39:26.713373Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 682,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "started_at": "2026-12-14T17:39:31.395707Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 660,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "started_at": "2026-12-14T17:39:40.111183Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125832,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-d708-753a-87f3-d20f19aa2750",
+      "started_at": "2026-12-14T17:39:56.796603Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0229",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 353.8020561529993,
+   "server_s": 353.544028,
+   "readback_s": 1.0070034477394074e-06,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "INV-2026-0230",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-02-19",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Nicole Jourdan de Guillaume",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Bernard",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "-134851.28",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "-7416.82",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "-142268.10",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a275a0-510b-7fb1-87a8-d54a0334d3c2",
+    "documents": [
+     {
+      "id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a5-b375-76e8-8f57-43635b73049b",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 327,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:10.708773Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 14442,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:11.763115Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 5564,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:45.209886Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 659,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "started_at": "2026-12-14T17:39:25.080979Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 656,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "started_at": "2026-12-14T17:39:27.761918Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 922,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "started_at": "2026-12-14T17:39:32.440918Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 667,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "started_at": "2026-12-14T17:39:41.388845Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 125284,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a0-ee53-7874-b531-a1de87d941b4",
+      "started_at": "2026-12-14T17:39:58.083325Z"
+     }
+    ],
+    "invoices": []
+   }
+  },
+  {
+   "id": "0246",
+   "status": "failed",
+   "error_code": "llm_unavailable",
+   "pages": 2,
+   "wall_s": 333.79884056800074,
+   "server_s": 333.643724,
+   "readback_s": 8.729984983801842e-07,
+   "duplicate_of": null,
+   "cold": false,
+   "n_invoices": 0,
+   "page_engines": null,
+   "fields": {
+    "invoice_number": {
+     "truth": "FA-2026-0247",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "invoice_date": {
+     "truth": "2026-09-04",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "supplier_name": {
+     "truth": "Monique Pruvost",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "customer_name": {
+     "truth": "Robert Mar\u00e9chal",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "subtotal": {
+     "truth": "150200.06",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "tax": {
+     "truth": "8261.00",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "total": {
+     "truth": "158461.06",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    },
+    "currency": {
+     "truth": "EUR",
+     "pred": null,
+     "outcome": "missed",
+     "confidence": null,
+     "signals": {}
+    }
+   },
+   "line_items": {
+    "precision": 1.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "n_truth": 60,
+    "n_pred": 0,
+    "columns": {
+     "description": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "quantity": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "unit_price": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     },
+     "amount": {
+      "correct": 0,
+      "n_truth": 60,
+      "n_pred": 0
+     }
+    },
+    "scorer": 2
+   },
+   "issues": [],
+   "needs_review": null,
+   "usage": {},
+   "cost_usd": null,
+   "runs": [],
+   "evidence": {
+    "file_id": "01a275a0-b237-788f-9ae0-e38c798aa60d",
+    "documents": [
+     {
+      "id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "page_from": 1,
+      "page_to": 2,
+      "status": "failed",
+      "error_code": "llm_unavailable",
+      "invoice_id": "01a275a5-c632-7342-a110-1fe30c29d82f",
+      "uncertain_split": true
+     }
+    ],
+    "stages": [
+     {
+      "stage": "inspect",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 312,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:35.816430Z"
+     },
+     {
+      "stage": "acquire",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 8366,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:36.572499Z"
+     },
+     {
+      "stage": "segment",
+      "status": "succeeded",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 22540,
+      "error_code": null,
+      "document_id": null,
+      "started_at": "2026-12-14T17:36:46.189487Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 1,
+      "run_no": 1,
+      "duration_ms": 662,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "started_at": "2026-12-14T17:39:30.120567Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 2,
+      "run_no": 1,
+      "duration_ms": 654,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "started_at": "2026-12-14T17:39:32.856560Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 3,
+      "run_no": 1,
+      "duration_ms": 643,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "started_at": "2026-12-14T17:39:37.540400Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 4,
+      "run_no": 1,
+      "duration_ms": 125283,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "started_at": "2026-12-14T17:39:46.210716Z"
+     },
+     {
+      "stage": "extract",
+      "status": "failed",
+      "attempt": 5,
+      "run_no": 1,
+      "duration_ms": 645,
+      "error_code": "llm_unavailable",
+      "document_id": "01a275a1-3476-7631-a8f6-b20689dbd3f6",
+      "started_at": "2026-12-14T17:42:07.520254Z"
+     }
+    ],
+    "invoices": []
+   }
+  }
+ ],
+ "finished_at": "2026-12-14T17:42:09.133872+00:00",
+ "cleanup_failed_file_ids": []
+}

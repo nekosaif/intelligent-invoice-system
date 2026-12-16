@@ -63,7 +63,10 @@ def upload_path(sample, tmp: Path) -> Path:
 
 
 class Api:
-    def __init__(self, base_url: str | None = None, email: str | None = None, password: str | None = None, timeout_s: float = 900):
+    def __init__(self, base_url: str | None = None, email: str | None = None, password: str | None = None, timeout_s: float | None = None):
+        # timeout_s: how long wait() waits for one file; default EVAL_FILE_TIMEOUT_S (900 s). A slower model host needs more for
+        # the single 96-invoice register PDF (a harness limit, not a pipeline failure).
+        timeout_s = timeout_s or float(os.environ.get("EVAL_FILE_TIMEOUT_S", "900"))
         # Trust only the stack's own Caddy root CA (EVAL_CA_BUNDLE, see `make eval-ca`); verification is never turned off.
         origin = (base_url or os.environ.get("EVAL_BASE_URL", "https://localhost:8443")).rstrip("/")
         # Cookie sessions need an Origin on unsafe methods (auth/deps.py check_origin); an API key would not.

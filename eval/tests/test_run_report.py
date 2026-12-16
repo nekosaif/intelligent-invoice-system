@@ -708,3 +708,53 @@ def test_report_labels_a_harness_fix_rerun_and_lists_superseded_files(tmp_path):
     (tmp_path / "superseded" / "old.json").write_text(json.dumps({**r, "run_id": "register-old", "label": "final-4090"}))
     md = render_report(tmp_path)
     assert "Re-run after a harness fix (pipeline unchanged)" in md and "register-old" in md and "1 of 1" in md
+
+
+def test_run_info_is_recorded_in_the_result(monkeypatch, tmp_path):
+    r = _main(monkeypatch, tmp_path, StackApi(), "--run-info", "host=DGX 1 via Cloudflare", "--run-info", "llm_rpm=120")
+    assert r["run_info"] == {"host": "DGX 1 via Cloudflare", "llm_rpm": "120"}
+    assert _main(monkeypatch, tmp_path / "b", StackApi())["run_info"] == {}
+    with pytest.raises(SystemExit, match="KEY=VALUE"):
+        _main(monkeypatch, tmp_path / "c", StackApi(), "--run-info", "nokey")
+
+
+def test_report_names_model_and_public_host_and_keeps_private_hosts_out(tmp_path):
+    """Runs side by side: the published run (no run_info, host from the label), a 9B pool run, a Qwen4 run on one DGX behind an
+    owner-hosted endpoint and a subset retry. Model and Host / pool are columns; host names, paths and endpoints never reach the report."""
+    private = "--data-dir /home/someone/data --out-dir '~/x/results' --run-info 'host=DGX 1 via Cloudflare (https://llm.example.org); private-host-xyz'"
+    fake_result(tmp_path / "a.json", label="final-4090")
+    fake_result(tmp_path / "b.json", label="dgx-9b-pool2", config={**CFG, "models": {"extract": "Qwen/Qwen3.5-9B"}, "llm_concurrency": 24}, concurrency=24,
+                command=f"python -m eval.run {private}", run_info={"host": "9b-pool http://9b-pool:8000 (private-host-xyz)", "pool_members_healthy_at_start": "DGX Spark (GB10):0.34.0 DGX Spark (GB10):0.35.0", "llm_rpm": "120"})
+    fake_result(tmp_path / "c.json", label="dgx-q4", config={**CFG, "models": {"extract": "qwen4-35b-a3b"}}, command=f"python -m eval.run {private}",
+                run_info={"host": "DGX Spark (GB10) via Cloudflare (https://llm.example.org)", "llm_rpm": "120"})
+    fake_result(tmp_path / "d.json", label="dgx-q4-retry", config={**CFG, "models": {"extract": "qwen4-35b-a3b"}},
+                run_info={"host": "q4-pool (http://q4-pool:8000): private-host-xyz", "pool_members": "DGX Spark (GB10),DGX Spark (GB10)", "healthy_members_at_start": "DGX Spark (GB10)"})
+    fake_result(tmp_path / "e.json", label="final")
+    md = render_report(tmp_path)
+    assert "not recorded in the result file (see HARDWARE.md)" in md
+    assert "| Run | Model | Hardware | build_id |" in md and "NVIDIA RTX 4090 (from the run label" in md and "LLM_RPM not recorded (default 50)" in md
+    assert "| b | Qwen/Qwen3.5-9B | DGX Spark (GB10) |" in md and "| c | qwen4-35b-a3b | DGX Spark (GB10) |" in md and "24 / 24, LLM_RPM 120" in md
+    assert "| d | qwen4-35b-a3b | DGX Spark (GB10) |" in md
+    assert "a subset, not a full run" in md and "document pipeline on the x86 host's CPU" in md
+    table_rows = [line for line in md.splitlines() if line.startswith(("| a |", "| b |", "| c |"))]
+    assert [row.split(" | ")[0] for row in table_rows][:3] == ["| a", "| b", "| c"]  # published first, then 9B on DGX, then Qwen4
+    for leak in ("/home/", "~/x", "private-host-xyz", "llm.example.org", "9b-pool:8000", "q4-pool:8000", "Cloudflare", "DGX Spark #"):
+        assert leak not in md, leak
+
+
+def test_published_report_has_no_private_strings():
+    """The real result files, rendered: no home path, user, private host id or per-machine label, endpoint, LAN address or job directory."""
+    import re
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    md = render_report(root / "eval/results", root / "docs/evaluation/SUMMARY.md")
+    private = r"/home/|\.claude/jobs|llm\.[a-z]+\.com|\b(?:10\.\d+|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d+\.\d+|\bRL21|aitopatom|\b(?:dgx[1-5]|b3f3|7b29)\b|\bDGX [1-5]\b|DGX Spark #|\bsk-"
+    assert not re.findall(private, md, re.I)
+    # the raw files too: where a run was served is recorded as the hardware class, never as machines, tunnels or endpoints
+    setup = r"Cloudflare|tunnel|driver|removed|listed|:8000|relay|least_conn|ssh"
+    for f in (root / "eval/results").rglob("*.json"):
+        r = json.loads(f.read_text())
+        for v in [r.get("command") or "", *(r.get("run_info") or {}).values()]:
+            assert not re.search(private, v, re.I) and not re.search(setup, v, re.I), (f.name, v)
+        for v in (r.get("run_info") or {}).values():
+            assert v.count("GB10") <= 1, (f.name, v)  # one hardware class, never a list of machines

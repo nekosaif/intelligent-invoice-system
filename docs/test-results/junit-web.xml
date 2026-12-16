@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <testsuites name="vitest tests" tests="182" failures="0" errors="0" time="4.016268723">
-    <testsuite name="src/__tests__/proxy.test.ts" timestamp="2026-12-13T18:03:42.747Z" hostname="sim" tests="2" failures="0" errors="0" skipped="0" time="0.010756542">
+    <testsuite name="src/__tests__/proxy.test.ts" timestamp="2026-12-13T18:03:42.747Z" hostname="<host>" tests="2" failures="0" errors="0" skipped="0" time="0.010756542">
         <testcase classname="src/__tests__/proxy.test.ts" name="in production every page response carries the contracts §6 CSP with a fresh script nonce" time="0.007368499">
         </testcase>
         <testcase classname="src/__tests__/proxy.test.ts" name="in development there is no CSP (the dev server needs eval and the mock worker)" time="0.000650396">
         </testcase>
     </testsuite>
-    <testsuite name="src/app/__tests__/providers.test.ts" timestamp="2026-12-13T18:03:42.747Z" hostname="sim" tests="1" failures="0" errors="0" skipped="0" time="0.028671391">
+    <testsuite name="src/app/__tests__/providers.test.ts" timestamp="2026-12-13T18:03:42.747Z" hostname="<host>" tests="1" failures="0" errors="0" skipped="0" time="0.028671391">
         <testcase classname="src/app/__tests__/providers.test.ts" name="loading the root providers adds the unsaved-changes popstate listener" time="0.02645998">
         </testcase>
     </testsuite>
-    <testsuite name="src/app/operations/__tests__/operations.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="sim" tests="3" failures="0" errors="0" skipped="0" time="0.105818695">
+    <testsuite name="src/app/operations/__tests__/operations.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="<host>" tests="3" failures="0" errors="0" skipped="0" time="0.105818695">
         <testcase classname="src/app/operations/__tests__/operations.test.tsx" name="the stats read as key figures and plain tables: rates as percentages, cost as sent, stages in pipeline order" time="0.07140492">
         </testcase>
         <testcase classname="src/app/operations/__tests__/operations.test.tsx" name="with no invoices yet the rates say so instead of 0%" time="0.011061569">
@@ -18,7 +18,7 @@
         <testcase classname="src/app/operations/__tests__/operations.test.tsx" name="contracts §9 extras: the backlog leads, failures are named, corrections are a rate of invoices" time="0.021261726">
         </testcase>
     </testsuite>
-    <testsuite name="src/app/reconcile/__tests__/reconcile.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="sim" tests="5" failures="0" errors="0" skipped="0" time="0.705255361">
+    <testsuite name="src/app/reconcile/__tests__/reconcile.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="<host>" tests="5" failures="0" errors="0" skipped="0" time="0.705255361">
         <testcase classname="src/app/reconcile/__tests__/reconcile.test.tsx" name="comparing two files posts them and shows differing fields side by side" time="0.224178003">
         </testcase>
         <testcase classname="src/app/reconcile/__tests__/reconcile.test.tsx" name="summary counts and one-sided rows name the file they are in" time="0.123059248">
@@ -30,7 +30,7 @@
         <testcase classname="src/app/reconcile/__tests__/reconcile.test.tsx" name="two files with the same name can both be picked: the received time tells them apart" time="0.173309555">
         </testcase>
     </testsuite>
-    <testsuite name="src/app/search/__tests__/chips.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="sim" tests="12" failures="0" errors="0" skipped="0" time="0.835240801">
+    <testsuite name="src/app/search/__tests__/chips.test.tsx" timestamp="2026-12-13T18:03:42.748Z" hostname="<host>" tests="12" failures="0" errors="0" skipped="0" time="0.835240801">
         <testcase classname="src/app/search/__tests__/chips.test.tsx" name="smart search shows what was understood and lets the user change it" time="0.168107112">
         </testcase>
         <testcase classname="src/app/search/__tests__/chips.test.tsx" name="removing a chip searches again as a plain search with the other understood filters" time="0.100164268">
@@ -56,7 +56,7 @@
         <testcase classname="src/app/search/__tests__/chips.test.tsx" name="results page with Next and Previous, and the count says which candidates are shown" time="0.073323901">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/app-shell.test.tsx" timestamp="2026-12-13T18:03:42.749Z" hostname="sim" tests="8" failures="0" errors="0" skipped="0" time="0.643131413">
+    <testsuite name="src/components/__tests__/app-shell.test.tsx" timestamp="2026-12-13T18:03:42.749Z" hostname="<host>" tests="8" failures="0" errors="0" skipped="0" time="0.643131413">
         <testcase classname="src/components/__tests__/app-shell.test.tsx" name="the nav links ask before leaving unsaved review edits, and stay when told to" time="0.15697212">
         </testcase>
         <testcase classname="src/components/__tests__/app-shell.test.tsx" name="a ctrl-click opens another tab: it asks nothing and leaves the guard in place" time="0.084112685">
@@ -74,7 +74,7 @@
         <testcase classname="src/components/__tests__/app-shell.test.tsx" name="with no drafts, or once the review screen is gone, leaving asks nothing" time="0.05507921">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/field-form.test.tsx" timestamp="2026-12-13T18:03:42.749Z" hostname="sim" tests="13" failures="0" errors="0" skipped="0" time="0.25336864">
+    <testsuite name="src/components/__tests__/field-form.test.tsx" timestamp="2026-12-13T18:03:42.749Z" hostname="<host>" tests="13" failures="0" errors="0" skipped="0" time="0.25336864">
         <testcase classname="src/components/__tests__/field-form.test.tsx" name="focusing a field highlights its evidence and saving sends the version" time="0.107225901">
         </testcase>
         <testcase classname="src/components/__tests__/field-form.test.tsx" name="a value set aside by grounding says why, and shows the candidate" time="0.004914292">
@@ -102,17 +102,17 @@
         <testcase classname="src/components/__tests__/field-form.test.tsx" name="inputs are read-only while saving" time="0.006205466">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/file-table.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="sim" tests="2" failures="0" errors="0" skipped="0" time="0.056245503">
+    <testsuite name="src/components/__tests__/file-table.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="<host>" tests="2" failures="0" errors="0" skipped="0" time="0.056245503">
         <testcase classname="src/components/__tests__/file-table.test.tsx" name="file row shows stage, progress and error reason" time="0.049804733">
         </testcase>
         <testcase classname="src/components/__tests__/file-table.test.tsx" name="status is written out, not only coloured" time="0.004547211">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/issue-list.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="sim" tests="1" failures="0" errors="0" skipped="0" time="0.021686301">
+    <testsuite name="src/components/__tests__/issue-list.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="<host>" tests="1" failures="0" errors="0" skipped="0" time="0.021686301">
         <testcase classname="src/components/__tests__/issue-list.test.tsx" name="the count line includes notes" time="0.020210024">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/page-viewer.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="sim" tests="4" failures="0" errors="0" skipped="0" time="0.114516037">
+    <testsuite name="src/components/__tests__/page-viewer.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="<host>" tests="4" failures="0" errors="0" skipped="0" time="0.114516037">
         <testcase classname="src/components/__tests__/page-viewer.test.tsx" name="spreadsheet evidence shows the cell reference, not a page" time="0.029525971">
         </testcase>
         <testcase classname="src/components/__tests__/page-viewer.test.tsx" name="the page image comes from the page route and boxes are drawn for the shown page only" time="0.042949004">
@@ -122,7 +122,7 @@
         <testcase classname="src/components/__tests__/page-viewer.test.tsx" name="a box out of view scrolls the viewer, not the window" time="0.004101413">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/review-screen.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="sim" tests="15" failures="0" errors="0" skipped="0" time="0.975397458">
+    <testsuite name="src/components/__tests__/review-screen.test.tsx" timestamp="2026-12-13T18:03:42.750Z" hostname="<host>" tests="15" failures="0" errors="0" skipped="0" time="0.975397458">
         <testcase classname="src/components/__tests__/review-screen.test.tsx" name="a 409 on save reloads the record and says someone else changed it" time="0.150093481">
         </testcase>
         <testcase classname="src/components/__tests__/review-screen.test.tsx" name="428 is reported as a bug, not as someone else&apos;s change" time="0.069753731">
@@ -154,7 +154,7 @@
         <testcase classname="src/components/__tests__/review-screen.test.tsx" name="a line issue with a bare line_items field (lines_sum_mismatch) still jumps to the lines" time="0.020936787">
         </testcase>
     </testsuite>
-    <testsuite name="src/components/__tests__/stage-timeline.test.tsx" timestamp="2026-12-13T18:03:42.751Z" hostname="sim" tests="6" failures="0" errors="0" skipped="0" time="0.115003187">
+    <testsuite name="src/components/__tests__/stage-timeline.test.tsx" timestamp="2026-12-13T18:03:42.751Z" hostname="<host>" tests="6" failures="0" errors="0" skipped="0" time="0.115003187">
         <testcase classname="src/components/__tests__/stage-timeline.test.tsx" name="a later successful run clears an earlier failure even though its attempt number is lower" time="0.071524926">
         </testcase>
         <testcase classname="src/components/__tests__/stage-timeline.test.tsx" name="runs for documents that no longer exist do not mark the stage failed" time="0.010699454">
@@ -168,7 +168,7 @@
         <testcase classname="src/components/__tests__/stage-timeline.test.tsx" name="a duration summed over several documents says so" time="0.003477272">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/api.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="sim" tests="7" failures="0" errors="0" skipped="0" time="0.014771334">
+    <testsuite name="src/lib/__tests__/api.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="<host>" tests="7" failures="0" errors="0" skipped="0" time="0.014771334">
         <testcase classname="src/lib/__tests__/api.test.ts" name="same-origin /api/v1, cookies included, If-Match when a version is given" time="0.005829004">
         </testcase>
         <testcase classname="src/lib/__tests__/api.test.ts" name="no If-Match without a version" time="0.000872038">
@@ -184,7 +184,7 @@
         <testcase classname="src/lib/__tests__/api.test.ts" name="ids are encoded into API paths by callers; the client leaves paths alone" time="0.000456161">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/bbox.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="sim" tests="3" failures="0" errors="0" skipped="0" time="0.004618666">
+    <testsuite name="src/lib/__tests__/bbox.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="<host>" tests="3" failures="0" errors="0" skipped="0" time="0.004618666">
         <testcase classname="src/lib/__tests__/bbox.test.ts" name="box scales with the rendered page" time="0.001842479">
         </testcase>
         <testcase classname="src/lib/__tests__/bbox.test.ts" name="confidence bands" time="0.000330895">
@@ -192,11 +192,11 @@
         <testcase classname="src/lib/__tests__/bbox.test.ts" name="band edges are inclusive" time="0.00028634">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/csv.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="sim" tests="1" failures="0" errors="0" skipped="0" time="0.003840473">
+    <testsuite name="src/lib/__tests__/csv.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="<host>" tests="1" failures="0" errors="0" skipped="0" time="0.003840473">
         <testcase classname="src/lib/__tests__/csv.test.ts" name="cells are quoted when needed and never become formulas" time="0.001792086">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/errors.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="sim" tests="38" failures="0" errors="0" skipped="0" time="0.005616423">
+    <testsuite name="src/lib/__tests__/errors.test.ts" timestamp="2026-12-13T18:03:42.751Z" hostname="<host>" tests="38" failures="0" errors="0" skipped="0" time="0.005616423">
         <testcase classname="src/lib/__tests__/errors.test.ts" name="unsupported_type has a human sentence" time="0.000968153">
         </testcase>
         <testcase classname="src/lib/__tests__/errors.test.ts" name="too_large has a human sentence" time="0.000177722">
@@ -274,7 +274,7 @@
         <testcase classname="src/lib/__tests__/errors.test.ts" name="a null field with no candidate was not found" time="0.000103355">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/issues.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="sim" tests="5" failures="0" errors="0" skipped="0" time="0.004450305">
+    <testsuite name="src/lib/__tests__/issues.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="<host>" tests="5" failures="0" errors="0" skipped="0" time="0.004450305">
         <testcase classname="src/lib/__tests__/issues.test.ts" name="the server&apos;s developer strings become sentences with the numbers in them" time="0.00158033">
         </testcase>
         <testcase classname="src/lib/__tests__/issues.test.ts" name="an unknown code falls back to the server&apos;s message, tidied" time="0.000219277">
@@ -286,7 +286,7 @@
         <testcase classname="src/lib/__tests__/issues.test.ts" name="signals explain a doubtful value, from the scorer&apos;s real feature names" time="0.000365932">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/money.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="sim" tests="6" failures="0" errors="0" skipped="0" time="0.018290969">
+    <testsuite name="src/lib/__tests__/money.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="<host>" tests="6" failures="0" errors="0" skipped="0" time="0.018290969">
         <testcase classname="src/lib/__tests__/money.test.ts" name="quantity × unit price against amount, exact decimals" time="0.002323166">
         </testcase>
         <testcase classname="src/lib/__tests__/money.test.ts" name="no check without all three numbers" time="0.000274577">
@@ -300,7 +300,7 @@
         <testcase classname="src/lib/__tests__/money.test.ts" name="differences are exact and signed" time="0.000487006">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/progress.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="sim" tests="5" failures="0" errors="0" skipped="0" time="0.022413938">
+    <testsuite name="src/lib/__tests__/progress.test.ts" timestamp="2026-12-13T18:03:42.753Z" hostname="<host>" tests="5" failures="0" errors="0" skipped="0" time="0.022413938">
         <testcase classname="src/lib/__tests__/progress.test.ts" name="time left comes from the pages read between polls" time="0.001795759">
         </testcase>
         <testcase classname="src/lib/__tests__/progress.test.ts" name="a file seen working and then done becomes a finished notice, once" time="0.013831369">
@@ -348,7 +348,7 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
         <testcase classname="src/lib/__tests__/progress.test.ts" name="after the pages are read, progress is documents extracted, with time left once there is a rate" time="0.00067226">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/queries.test.ts" timestamp="2026-12-13T18:03:42.754Z" hostname="sim" tests="5" failures="0" errors="0" skipped="0" time="0.030874346">
+    <testsuite name="src/lib/__tests__/queries.test.ts" timestamp="2026-12-13T18:03:42.754Z" hostname="<host>" tests="5" failures="0" errors="0" skipped="0" time="0.030874346">
         <testcase classname="src/lib/__tests__/queries.test.ts" name="polls every 2 s while any file is uploaded or processing" time="0.001665741">
         </testcase>
         <testcase classname="src/lib/__tests__/queries.test.ts" name="stops polling when nothing is in flight" time="0.000331779">
@@ -373,7 +373,7 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
             </system-err>
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/redirect.test.ts" timestamp="2026-12-13T18:03:42.754Z" hostname="sim" tests="18" failures="0" errors="0" skipped="0" time="0.006792657">
+    <testsuite name="src/lib/__tests__/redirect.test.ts" timestamp="2026-12-13T18:03:42.754Z" hostname="<host>" tests="18" failures="0" errors="0" skipped="0" time="0.006792657">
         <testcase classname="src/lib/__tests__/redirect.test.ts" name="safeNext(&quot;/files/3?x=1#a&quot;)" time="0.001626943">
         </testcase>
         <testcase classname="src/lib/__tests__/redirect.test.ts" name="safeNext(&quot;/files&quot;)" time="0.000270571">
@@ -411,7 +411,7 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
         <testcase classname="src/lib/__tests__/redirect.test.ts" name="?next=https%3A%2F%2Fevil.com as the login page reads it stays on this site" time="0.000106845">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/segments.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="sim" tests="12" failures="0" errors="0" skipped="0" time="0.006584626">
+    <testsuite name="src/lib/__tests__/segments.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="<host>" tests="12" failures="0" errors="0" skipped="0" time="0.006584626">
         <testcase classname="src/lib/__tests__/segments.test.ts" name="validateSegments([[1,2],[3,3]], 3)" time="0.001482001">
         </testcase>
         <testcase classname="src/lib/__tests__/segments.test.ts" name="validateSegments([[1,10]], 10)" time="0.000219268">
@@ -437,13 +437,13 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
         <testcase classname="src/lib/__tests__/segments.test.ts" name="formatRanges round-trips" time="0.000166324">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/shortcuts.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="sim" tests="2" failures="0" errors="0" skipped="0" time="0.007782677">
+    <testsuite name="src/lib/__tests__/shortcuts.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="<host>" tests="2" failures="0" errors="0" skipped="0" time="0.007782677">
         <testcase classname="src/lib/__tests__/shortcuts.test.ts" name="shortcuts are on by default and can be turned off and on" time="0.00437035">
         </testcase>
         <testcase classname="src/lib/__tests__/shortcuts.test.ts" name="never while typing, with a modifier, composing, or with a dialog open" time="0.001932228">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/upload.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="sim" tests="4" failures="0" errors="0" skipped="0" time="0.009197172">
+    <testsuite name="src/lib/__tests__/upload.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="<host>" tests="4" failures="0" errors="0" skipped="0" time="0.009197172">
         <testcase classname="src/lib/__tests__/upload.test.ts" name="unsupported extensions are rejected with a reason, the rest pass" time="0.00291775">
         </testcase>
         <testcase classname="src/lib/__tests__/upload.test.ts" name="selections over 50 files are split into batches of at most 50" time="0.00317318">
@@ -453,7 +453,7 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
         <testcase classname="src/lib/__tests__/upload.test.ts" name="files over the 500 MB limit are rejected before sending" time="0.000434245">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/__tests__/utils.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="sim" tests="3" failures="0" errors="0" skipped="0" time="0.008982135">
+    <testsuite name="src/lib/__tests__/utils.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="<host>" tests="3" failures="0" errors="0" skipped="0" time="0.008982135">
         <testcase classname="src/lib/__tests__/utils.test.ts" name="cn keeps the theme&apos;s type steps next to a colour" time="0.006460541">
         </testcase>
         <testcase classname="src/lib/__tests__/utils.test.ts" name="money in dollars is shown as sent" time="0.000199122">
@@ -461,7 +461,7 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
         <testcase classname="src/lib/__tests__/utils.test.ts" name="ages read in plain words" time="0.000202082">
         </testcase>
     </testsuite>
-    <testsuite name="src/mocks/__tests__/search.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="sim" tests="1" failures="0" errors="0" skipped="0" time="0.006961673">
+    <testsuite name="src/mocks/__tests__/search.test.ts" timestamp="2026-12-13T18:03:42.755Z" hostname="<host>" tests="1" failures="0" errors="0" skipped="0" time="0.006961673">
         <testcase classname="src/mocks/__tests__/search.test.ts" name="the mock has more than one page of candidates, so paging can be clicked through in dev and e2e" time="0.004947535">
         </testcase>
     </testsuite>

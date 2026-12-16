@@ -1,0 +1,78 @@
+{
+ "run_id": "scale-scale-local-baseline-dgx-q4-rerun-20261214T132030",
+ "dataset": "scale",
+ "split": "scale",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "dgx-q4-rerun",
+ "run_info": {
+  "host": "DGX Spark (GB10); LLM inference only, document pipeline on the x86 host's CPU",
+  "pool_members": "DGX Spark (GB10)",
+  "model": "qwen4-35b-a3b",
+  "weights": "local-inference-lab/Qwen4-35B-A3B-NVFP4",
+  "llm_rpm": "240",
+  "llm_concurrency": "12",
+  "image": "docintel-core:q4eval",
+  "healthy_members_at_start": "DGX Spark (GB10)",
+  "member_health_log": "<job dir>/member-health.log"
+ },
+ "limit": null,
+ "concurrency": 16,
+ "command": "python -m eval.run --provider local --fresh --data-dir '~/github/invoice-system/data' --out-dir '~/github/intelligent-invoice-system/eval/results' --label dgx-q4-rerun --run-info 'host=DGX Spark (GB10); LLM inference only, document pipeline on the x86 host'\"'\"'s CPU' --run-info 'pool_members=DGX Spark (GB10)' --run-info model=qwen4-35b-a3b --run-info weights=local-inference-lab/Qwen4-35B-A3B-NVFP4 --run-info llm_rpm=240 --run-info llm_concurrency=12 --run-info image=docintel-core:q4eval --run-info 'healthy_members_at_start=DGX Spark (GB10)' --run-info 'member_health_log=<job dir>/member-health.log' --dataset scale --concurrency 16",
+ "started_at": "2026-12-14T13:20:30.954533+00:00",
+ "config": {
+  "models": {
+   "map": "qwen4-35b-a3b",
+   "query": "qwen4-35b-a3b",
+   "verify": "qwen4-35b-a3b",
+   "extract": "qwen4-35b-a3b",
+   "segment": "qwen4-35b-a3b"
+  },
+  "build_id": "9cfda60336d9",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 12,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-14T12:26:33.997917+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": false,
+ "finished_at": "2026-12-14T13:21:51.630843+00:00",
+ "cleanup_failed_file_ids": [
+  "01a274b6-4225-7508-b186-5ac57987128e"
+ ]
+}

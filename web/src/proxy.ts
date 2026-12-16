@@ -3,10 +3,19 @@ import { NextResponse, type NextRequest } from "next/server";
 /**
  * Per-request nonce CSP, so Next's inline hydration scripts run under a strict policy.
  * Caddy adds its strict CSP to /api/* only (contracts §6).
- * ponytail: production only; dev needs eval and the MSW worker.
+ * A page request without a session cookie goes straight to sign-in, so the app shell is never sent to
+ * a signed-out visitor; an expired session (cookie still there) is AppShell's job.
+ * ponytail: production only; dev needs eval and the MSW worker, and the mock API sets no cookie.
  */
 export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
+  const { pathname, search, basePath } = request.nextUrl;
+  if (pathname !== "/login" && !request.cookies.has("__Host-session")) {
+    const login = request.nextUrl.clone();
+    login.pathname = "/login";
+    login.search = `?next=${encodeURIComponent(basePath + pathname + search)}`;
+    return NextResponse.redirect(login);
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   // Exactly contracts §6. 'unsafe-inline' styles: Next's error pages and Radix set inline styles.
   const csp = [

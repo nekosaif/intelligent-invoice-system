@@ -10,6 +10,9 @@ FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf0
 WORKDIR /app
 RUN corepack enable pnpm
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_MOCK_API=0
+# Sub-path to serve under (next.config.ts basePath), baked into the build; empty serves at the root.
+ARG NEXT_PUBLIC_BASE_PATH=""
+ENV NEXT_PUBLIC_BASE_PATH=$NEXT_PUBLIC_BASE_PATH
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # The mock API is development-only: neither the flag nor the worker script reaches the image.

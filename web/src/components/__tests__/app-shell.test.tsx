@@ -172,3 +172,48 @@ test("with no drafts, or once the review screen is gone, leaving asks nothing", 
   expect(confirmLeave()).toBe(true);
   expect(confirm).not.toHaveBeenCalled();
 });
+
+// --- the session gate and the open demo -------------------------------------------------------
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+test("until the session is known nothing of the app renders or loads: no nav, no page, no page requests", async () => {
+  let answerMe!: (r: Response) => void;
+  const fetch = vi.fn((url: string) => url.endsWith("/auth/me") ? new Promise<Response>((r) => { answerMe = r; }) : Promise.resolve(json({ code: "not_found" }, 404)));
+  vi.stubGlobal("fetch", fetch);
+  const assign = vi.fn();
+  vi.stubGlobal("location", { ...window.location, pathname: "/invoices/inv-nw-4", search: "", assign });
+  ui();
+  await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+  expect(screen.queryByRole("navigation", { name: "Main" })).toBeNull();
+  expect(screen.queryByRole("main")).toBeNull();
+  expect(fetch.mock.calls.map(([u]) => u)).toEqual(["/api/v1/auth/me"]); // the page's own queries wait
+  answerMe(json({ code: "unauthorized" }, 401));
+  await vi.waitFor(() => expect(assign).toHaveBeenCalledWith("/login?next=%2Finvoices%2Finv-nw-4"));
+  expect(screen.queryByRole("navigation", { name: "Main" })).toBeNull();
+  expect(fetch.mock.calls.map(([u]) => u)).toEqual(["/api/v1/auth/me"]);
+});
+
+function serveDemo(role: "viewer" | "reviewer", demo: boolean) {
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const path = url.replace(/^\/api\/v1/, "");
+    if (path === "/auth/me") return json({ id: "u", email: "v@x.example", role });
+    if (path === "/auth/demo") return demo ? new Response(null, { status: 204 }) : json({ code: "not_found" }, 404);
+    return path === "/invoices/inv-nw-4" ? json(INVOICE_KESTREL) : json({ code: "not_found" }, 404);
+  }));
+}
+
+test("the open demo's viewer sees a read-only note with a way to the real sign-in form", async () => {
+  serveDemo("viewer", true);
+  ui();
+  expect(await screen.findByText(/Read-only demo/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
+});
+
+test.each([["viewer", false], ["reviewer", true]] as const)("no demo note for a %s when the demo is %s", async (role, demo) => {
+  serveDemo(role, demo);
+  ui();
+  await screen.findByRole("navigation", { name: "Main" });
+  await vi.waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([u]) => String(u).endsWith("/invoices/inv-nw-4"))).toBe(true));
+  expect(screen.queryByText(/Read-only demo/)).toBeNull();
+});

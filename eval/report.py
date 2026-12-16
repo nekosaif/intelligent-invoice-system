@@ -7,6 +7,7 @@ sections and are never pooled. Every table carries its denominator.
 """
 import argparse
 import json
+import shlex
 from datetime import datetime
 from pathlib import Path
 
@@ -33,6 +34,46 @@ def table(head, rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]) + "\n"
 
 
+def _host(r) -> str:
+    """The hardware class the model ran on, never a machine: NVIDIA RTX 4090, NVIDIA RTX PRO 6000 Blackwell or NVIDIA DGX Spark (GB10).
+    The published runs carry no run_info, so their class comes from the run label; every run with run_info.host ran on DGX Spark."""
+    if (r.get("run_info") or {}).get("host"):
+        return "DGX Spark (GB10)"
+    lab = r.get("label") or ""
+    named = "NVIDIA RTX PRO 6000 Blackwell" if "pro6000" in lab else "NVIDIA RTX 4090" if "4090" in lab else None
+    return f"{named} (from the run label; the file does not record the host)" if named else "not recorded in the result file (see HARDWARE.md)"
+
+
+def _model(r) -> str:
+    return ((r.get("config") or {}).get("models") or {}).get("extract") or (r.get("run_info") or {}).get("model") or "not recorded"
+
+
+def _conc(r) -> str:
+    """Harness documents in flight / worker LLM_CONCURRENCY, then the worker's LLM_RPM throttle."""
+    rpm = (r.get("run_info") or {}).get("llm_rpm") or "not recorded (default 50)"
+    return f"{r.get('concurrency', 1)} / {(r.get('config') or {}).get('llm_concurrency', 'n/a')}, LLM_RPM {rpm}"
+
+
+def _where(r) -> str:
+    c = r.get("config") or {}
+    dgx = " (LLM inference only; document pipeline on the x86 host's CPU)" if (r.get("run_info") or {}).get("host") else ""
+    return f" Model {_model(r)}, hardware: {_host(r)}{dgx}; build_id {c.get('build_id') or 'not recorded'}; harness / LLM concurrency {_conc(r)}."
+
+
+def _command(r) -> str:
+    """The recorded command without --run-info values or absolute paths: they name private hosts and directories (the Hardware column gives the hardware class)."""
+    cmd = r.get("command")
+    if not cmd:
+        return "(command not recorded)"
+    toks, out, skip = shlex.split(cmd), [], False
+    for t in toks:
+        if skip or t == "--run-info":
+            skip = not skip
+            continue
+        out.append("<path>" if t.startswith(("/", "~", "<")) else t)
+    return cmd if out == toks else shlex.join(out) + "  # --run-info values and local paths left out"
+
+
 def _label(r):
     """What the run actually was, from the live config it recorded (I9), then the flags it was started with."""
     c = r.get("config") or {}
@@ -42,7 +83,7 @@ def _label(r):
     if r.get("dataset") in TEXT_LAYER and c.get("extract_send_images") in ("ocr_pages", "never"):
         note = f" {r['dataset']} PDFs are born-digital (text-layer pages), so with extract_send_images={c['extract_send_images']} text-layer pages send no image: on them this arm is text only."
     return (f"{r['dataset']} {r.get('split', '')}, arm {arm} ({live}; reader {_reader(r)}), provider {r.get('provider')}, "
-            f"flags --ocr {r.get('ocr')} --ablation {r.get('ablation')}{' --label ' + r['label'] if r.get('label') else ''}, concurrency {r.get('concurrency', 1)}.{note}")
+            f"flags --ocr {r.get('ocr')} --ablation {r.get('ablation')}{' --label ' + r['label'] if r.get('label') else ''}, concurrency {r.get('concurrency', 1)}.{note}{_where(r)}")
 
 
 def _reader(r) -> str:
@@ -97,7 +138,7 @@ def _run_section(r) -> str:
         inval += (f"{s['n_in_run_duplicates']} byte-identical copies in the dataset ({', '.join(f'{a}/{b}' for a, b in s['in_run_duplicate_pairs'])}): the system returned each copy as duplicate_of the original's upload "
                   "in this same run, so each copy is scored with the original's prediction against its own truth and is left out of the timings. ")
     out = [f"#### {r['run_id']}\n", inval + f"{_label(r)} " + ("" if r.get("complete") else "**INCOMPLETE RUN: stopped before every sample was processed.** ") + f"Confidence: {_calibration_live(r)}. Denominator: {s['n_documents']} documents.\n",
-           "```\n" + r.get("command", "(command not recorded)") + "\n```\n"]
+           "```\n" + _command(r) + "\n```\n"]
     n = s["n_documents"]
     k = r.get("concurrency", 1)
     lat = "unloaded (concurrency 1)" if k == 1 else f"includes queueing behind {k} in flight"
@@ -130,13 +171,29 @@ def _run_section(r) -> str:
     return "\n".join(out)
 
 
+WHO = ["Run", "Model", "Hardware", "build_id", "Harness / LLM concurrency, LLM_RPM"]
+
+
+def _who(r) -> list:
+    return [r["run_id"], _model(r), _host(r), (r.get("config") or {}).get("build_id") or "not recorded", _conc(r)]
+
+
+def _series(r):
+    """Row order: the published runs, then Qwen3.5-9B on DGX Spark, then other models on DGX Spark."""
+    return (0 if not (r.get("run_info") or {}).get("host") else 1 if "9b" in _model(r).lower() else 2, r["run_id"])
+
+
+def _subset(r) -> str:
+    return " (transport retry of failed documents only: a subset, not a full run)" if (r.get("label") or "").endswith("-retry") else ""
+
+
 def _comparison(group) -> str:
     rows = []
-    for r in group:
+    for r in sorted(group, key=_series):
         s = summarize(r.get("documents", []))
-        rows.append([r["run_id"], r.get("provider"), _reader(r), r.get("arm") or (_arm(r["config"]) if r.get("config") else f"not recorded (--ablation {r.get('ablation')})"), f"n={s['n_documents']}" + (f" INVALID: {s['n_duplicates']} duplicates" if s["n_duplicates"] else "") + (f" ({s['n_in_run_duplicates']} dataset copies scored with the original's prediction)" if s["n_in_run_duplicates"] else ""), ci(s["document_success_rate"], s["document_success_ci"]), ci(s["all_fields_correct"], s["all_fields_correct_ci"]) + (" (legacy)" if s["line_items"]["scorer"] == "legacy" else ""),
+        rows.append(_who(r) + [r.get("provider"), _reader(r), r.get("arm") or (_arm(r["config"]) if r.get("config") else f"not recorded (--ablation {r.get('ablation')})"), f"n={s['n_documents']}" + _subset(r) + (f" INVALID: {s['n_duplicates']} duplicates" if s["n_duplicates"] else "") + (f" ({s['n_in_run_duplicates']} dataset copies scored with the original's prediction)" if s["n_in_run_duplicates"] else ""), ci(s["document_success_rate"], s["document_success_ci"]), ci(s["all_fields_correct"], s["all_fields_correct_ci"]) + (" (legacy)" if s["line_items"]["scorer"] == "legacy" else ""),
                      f"{f3(s['hallucination']['rate'])} ({s['hallucination']['count']}/{s['hallucination']['null_truth_fields']})", f3(s["line_items"]["f1"]) + (" (legacy)" if s["line_items"]["scorer"] == "legacy" else "")])
-    return table(["Run", "Provider", "Reader", "Arm (live config)", "Documents", "Success (95% CI)", "All fields correct (95% CI)", "Hallucination rate", "Line-item F1 (all cells; legacy: description and amount only)"], rows)
+    return table(WHO + ["Provider", "Reader", "Arm (live config)", "Documents", "Success (95% CI)", "All fields correct (95% CI)", "Hallucination rate", "Line-item F1 (all cells; legacy: description and amount only)"], rows)
 
 
 def _heldout(r) -> str:
@@ -145,13 +202,18 @@ def _heldout(r) -> str:
     return f"Split `{r.get('split')}` ({what}); {len(ids)} invoice ids recorded in the result file."
 
 
-def _streams(r) -> str:
+STREAMS = ["Streams", "Cut points (truth)", "Precision", "Recall", "Boundary F1 (95% CI over streams)"]
+
+
+def _streams_row(r) -> list:
     st = r.get("streams", [])
     agg = {k: sum(boundary_f1(x["truth_cuts"], x["pred_cuts"])[k] for x in st) for k in ("tp", "fp", "fn")}
     p, rc = agg["tp"] / max(agg["tp"] + agg["fp"], 1), agg["tp"] / max(agg["tp"] + agg["fn"], 1)
-    f1 = 2 * p * rc / (p + rc) if p + rc else 0.0
-    lo_hi = bootstrap_ci(st, stat=lambda xs: _f(xs))
-    return f"#### {r['run_id']}\n\n{_label(r)}\n\n{_heldout(r)}\n\n```\n{r.get('command')}\n```\n\n" + table(["Streams", "Cut points (truth)", "Precision", "Recall", "Boundary F1 (95% CI over streams)"], [[f"n={len(st)}", agg["tp"] + agg["fn"], f3(p), f3(rc), ci(f1, lo_hi)]])
+    return [f"n={len(st)}", agg["tp"] + agg["fn"], f3(p), f3(rc), ci(_f(st), bootstrap_ci(st, stat=_f))]
+
+
+def _streams(r) -> str:
+    return f"#### {r['run_id']}\n\n{_label(r)}\n\n{_heldout(r)}\n\n```\n{_command(r)}\n```\n\n" + table(STREAMS, [_streams_row(r)])
 
 
 def _f(xs):
@@ -166,12 +228,19 @@ def _rerun(r) -> str:
             "final runs with a post-freeze fix that does not touch extraction or reconciliation (see the summary). ") if r.get("label", "").endswith("harnessfix") else ""
 
 
-def _register(r) -> str:
+def _register_kinds(r) -> list:
     items = r.get("items", [])
-    ok = [x["got"] == x["expected"] for x in items]
-    rows = [[k, sum(x["kind"] == k for x in items), sum(o for x, o in zip(items, ok) if x["kind"] == k)] for k in sorted({x["kind"] for x in items})]
-    return (f"#### {r['run_id']}\n\n{_rerun(r)}{_label(r)} build_id {(r.get('config') or {}).get('build_id')}.\n\n{_heldout(r)}\n\n```\n{r.get('command')}\n```\n\nReconciliation accuracy on injected mismatches: {sum(ok)} of {len(ok)} = {f3(sum(ok) / len(ok) if ok else None)} "
-            f"[{', '.join(f'{x:.3f}' for x in bootstrap_ci([float(o) for o in ok]))}]. False alarms: {r.get('false_alarms')} of {r.get('n_clean')} non-injected invoices.\n\n" + table(["Injected kind", "n", "Detected"], rows))
+    return [[k, sum(x["kind"] == k for x in items), sum(x["got"] == x["expected"] for x in items if x["kind"] == k)] for k in sorted({x["kind"] for x in items})]
+
+
+def _register_detected(r) -> str:
+    ok = [x["got"] == x["expected"] for x in r.get("items", [])]
+    return f"{sum(ok)} of {len(ok)} = {f3(sum(ok) / len(ok) if ok else None)} [{', '.join(f'{x:.3f}' for x in bootstrap_ci([float(o) for o in ok]))}]"
+
+
+def _register(r) -> str:
+    return (f"#### {r['run_id']}\n\n{_rerun(r)}{_label(r)}\n\n{_heldout(r)}\n\n```\n{_command(r)}\n```\n\nReconciliation accuracy on injected mismatches: {_register_detected(r)}. "
+            f"False alarms: {r.get('false_alarms')} of {r.get('n_clean')} non-injected invoices.\n\n" + table(["Injected kind", "n", "Detected"], _register_kinds(r)))
 
 
 def _scale(r) -> str:
@@ -180,7 +249,7 @@ def _scale(r) -> str:
     # results without peak_memory_host sampled the eval machine's docker, whatever host served the run: never shown
     mem = (", ".join(f"{k} {v:.0f} MiB" for k, v in (x.get("peak_memory_mib") or {}).items()) or "not obtained (docker stats unavailable)") if x.get("peak_memory_host") \
         else "not measured on the run host (the stack was remote; the sampler can only read the eval machine's docker)"
-    return (f"#### {r['run_id']}\n\n{_label(r)}\n\nScale test: one file of {x.get('pages')} pages holding {x.get('truth_invoices')} fresh synthetic invoices (seed {x.get('seed')}, not dev or test documents); `{r.get('command')}`.\n\n"
+    return (f"#### {r['run_id']}\n\n{_label(r)}\n\nScale test: one file of {x.get('pages')} pages holding {x.get('truth_invoices')} fresh synthetic invoices (seed {x.get('seed')}, not dev or test documents); `{_command(r)}`.\n\n"
             + table(["Measure", "Value", "Denominator"], [
                 ["File status / error_code", f"{x.get('file_status')} / {x.get('error_code')}", "1 file"],
                 ["Wall time (s) / pages per minute", f"{f3(x.get('wall_s'))} / {f3(x.get('pages_per_min'))}", f"{x.get('pages')} pages"],
@@ -191,6 +260,22 @@ def _scale(r) -> str:
                 ["Exact page range", f3(x.get("exact_page_range")), f"{x.get('truth_invoices')} invoices"],
                 ["Failures by error_code", json.dumps(x.get("failures_by_error_code") or {}), "file and document level"],
                 ["Peak memory (worker and OCR containers of the run's stack)", mem, "docker stats sampled every 5 s"]]))
+
+
+def _side_by_side(sel) -> str:
+    """Streams, register and scale have one row per run; put the runs next to each other before the per-run sections."""
+    out = []
+    for kind, title, head, row in (
+            ("streams", "document splitting (held-out streams)", STREAMS, _streams_row),
+            ("register", "register reconciliation", ["Detected on injected mismatches (95% CI over items)", "Per kind (detected of n)", "False alarms"],
+             lambda r: [_register_detected(r), ", ".join(f"{k} {d}/{n}" for k, n, d in _register_kinds(r)), f"{r.get('false_alarms')} of {r.get('n_clean')} non-injected invoices"]),
+            ("scale", "one 1000-page file", ["Status / error_code", "Wall s / pages per minute", "Invoices produced / truth", "Boundary F1", "Field accuracy", "All fields correct (headers only)", "Exact page range", "Failures by error_code"],
+             lambda r: (lambda x: [f"{x.get('file_status')} / {x.get('error_code')}", f"{f3(x.get('wall_s'))} / {f3(x.get('pages_per_min'))}", f"{x.get('n_invoices')} / {x.get('truth_invoices')}",
+                                   f3((x.get('boundary') or {}).get('f1')), f3(x.get('field_accuracy')), f3(x.get('all_fields_correct')), f3(x.get('exact_page_range')), json.dumps(x.get('failures_by_error_code') or {})])(r.get("scale") or {}))):
+        g = sorted((r for r in sel if r.get("kind") == kind), key=_series)
+        if g:
+            out.append(f"### Side by side: {title}\n\nOne row per run, published runs first; the per-run sections below give the full tables. Speeds from different hosts are not comparable.\n\n" + table(WHO + head, [_who(r) + row(r) for r in g]))
+    return "\n".join(out)
 
 
 def _provenance(runs) -> str:
@@ -221,6 +306,7 @@ def render_report(results_dir: Path, summary: Path | None = None) -> str:
     if not runs:
         return f"# Evaluation report\n\n{METHOD_LINKS}\nNo results: `eval/results/` holds no result files, so this report contains no numbers. Run `make eval`, then `make report`.\n"
     out = ["# Evaluation report\n", METHOD_LINKS, head, f"Everything below this line is rendered by `python -m eval.report` from {len(runs)} result files; no number below was typed by hand (the summary above is hand-written and cites these tables). Synthetic and real datasets are reported separately and never pooled. "
+           "Every run names its model, its hardware class (see HARDWARE.md), its build and its concurrency; speeds from different hosts are not comparable. "
            "Every table shows its denominator; intervals are 95% bootstrap percentile intervals (1000 resamples over documents). Synthetic scores are an upper bound: the invoices are cleaner than real ones.\n"]
     for title, pick in (("Synthetic data (generated; templates split dev and test)", lambda r: r["dataset"] not in REAL), ("Real data (public receipts; not pooled with synthetic)", lambda r: r["dataset"] in REAL)):
         sel = [r for r in runs if pick(r)]
@@ -230,7 +316,9 @@ def render_report(results_dir: Path, summary: Path | None = None) -> str:
         docs_runs = [r for r in sel if r.get("kind", "documents") == "documents"]
         for key in sorted({(r["dataset"], r.get("split")) for r in docs_runs}):
             g = [r for r in docs_runs if (r["dataset"], r.get("split")) == key]
-            out.append(f"### Run comparison and ablations: {key[0]} {key[1]}\n\nRows are separate runs on the same samples; the denominators are shown per row.\n\n" + _comparison(g))
+            out.append(f"### Run comparison and ablations: {key[0]} {key[1]}\n\nRows are separate runs on the same samples (except a row marked as a subset retry), published runs first; the denominators are shown per row.\n\n" + _comparison(g))
+        if any(r.get("kind") in ("streams", "register", "scale") for r in sel):
+            out.append(_side_by_side(sel))
         out.append("### Runs\n")
         out += [_run_section(r) for r in docs_runs]
         out += [_streams(r) for r in sel if r.get("kind") == "streams"] + [_register(r) for r in sel if r.get("kind") == "register"] + [_scale(r) for r in sel if r.get("kind") == "scale"]

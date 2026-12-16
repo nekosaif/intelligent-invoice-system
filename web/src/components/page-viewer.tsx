@@ -1,6 +1,7 @@
 "use client";
 import { ChevronLeft, ChevronRight, Minus, Plus, Sheet } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { apiUrl } from "@/lib/api";
 import { toRect } from "@/lib/bbox";
 import { shortcutAllowed } from "@/lib/shortcuts";
 import type { Evidence, InvoiceDetail } from "@/lib/types";
@@ -137,7 +138,7 @@ function PageImage({ fileId, pages, pageNo, onPageChange, evidence, label, rende
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={page.page_no}
-              src={`/api/v1/files/${encodeURIComponent(fileId)}/pages/${page.page_no}/image`}
+              src={apiUrl(`/files/${encodeURIComponent(fileId)}/pages/${page.page_no}/image`)}
               alt={isOutside ? `File page ${page.page_no}, outside this document` : `Page ${docIdx + 1} of ${inDoc.length} of the document`}
               width={page.width}
               height={page.height}

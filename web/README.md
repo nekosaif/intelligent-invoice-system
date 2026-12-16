@@ -35,6 +35,10 @@ pnpm dev:mock        # http://localhost:3000 with a mock API in the browser
 
 `pnpm dev` without the mock has no proxy to the API. To use the real API, run the whole stack (`make up` at the repository root) and open `https://localhost:8443`. The production image (`Dockerfile`) builds Next's standalone output with the mock switched off and the worker script deleted, and runs as the `node` user.
 
+### Serving under a sub-path
+
+Set `NEXT_PUBLIC_BASE_PATH` (for example `/intelligent-invoice-system`) at build time: `next.config.ts` makes it Next's `basePath`, and the Dockerfile takes it as a build argument (`compose.public.yaml` passes it). Next prefixes pages, `_next/static`, `Link`, `router.push`, `redirect()` and the proxy's CSP matcher by itself. URLs the app builds by hand use `BASE_PATH` and `apiUrl()` from `src/lib/api.ts`: every API call, upload and page image, the sign-in redirect and its `?next=` (which must stay inside the base path), and sign-out. The reverse proxy must forward the prefixed paths unchanged to Next and strip the prefix before `/api/v1`. Unset, the app serves at the root as before. `pnpm e2e:basepath` runs the mock server built with `/intelligent-invoice-system` and `e2e/basepath/` (sign in, the file list, no request outside the base path); run it on its own, since Next allows one dev server per folder.
+
 ## Checks
 
 ```bash

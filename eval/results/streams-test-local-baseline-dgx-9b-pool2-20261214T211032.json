@@ -1,0 +1,730 @@
+{
+ "run_id": "streams-test-local-baseline-dgx-9b-pool2-20261214T211032",
+ "dataset": "streams",
+ "split": "test",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "dgx-9b-pool2",
+ "run_info": {
+  "host": "DGX Spark (GB10); LLM inference only, document pipeline on the x86 host's CPU",
+  "pool_members_healthy_at_start": "DGX Spark (GB10)",
+  "member_builds": "see docs/evaluation/HARDWARE.md",
+  "model": "Qwen/Qwen3.5-9B",
+  "weights": "Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a fp8 online",
+  "llm_rpm": "120",
+  "llm_concurrency": "24",
+  "harness_concurrency": "24",
+  "image": "docintel-core:e9=927724415043",
+  "stack": "docintel-e9",
+  "eval_file_timeout_s": "3600",
+  "eval_scale_timeout_h": "8"
+ },
+ "limit": null,
+ "concurrency": 24,
+ "command": "python -m eval.run --provider local --fresh --data-dir '~/github/invoice-system/data' --out-dir '~/github/intelligent-invoice-system/eval/results' --label dgx-9b-pool2 --run-info 'host=DGX Spark (GB10); LLM inference only, document pipeline on the x86 host'\"'\"'s CPU' --run-info 'pool_members_healthy_at_start=DGX Spark (GB10)' --run-info 'member_builds=see docs/evaluation/HARDWARE.md' --run-info model=Qwen/Qwen3.5-9B --run-info 'weights=Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a fp8 online' --run-info llm_rpm=120 --run-info llm_concurrency=24 --run-info harness_concurrency=24 --run-info image=docintel-core:e9=927724415043 --run-info stack=docintel-e9 --run-info eval_file_timeout_s=3600 --run-info eval_scale_timeout_h=8 --dataset streams --split test --concurrency 24",
+ "started_at": "2026-12-14T21:10:32.200718+00:00",
+ "config": {
+  "models": {
+   "map": "Qwen/Qwen3.5-9B",
+   "query": "Qwen/Qwen3.5-9B",
+   "verify": "Qwen/Qwen3.5-9B",
+   "extract": "Qwen/Qwen3.5-9B",
+   "segment": "Qwen/Qwen3.5-9B"
+  },
+  "build_id": "9cfda60336d9",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 24,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-14T21:10:20.999781+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": true,
+ "kind": "streams",
+ "streams": [
+  {
+   "name": "stream_01.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0125",
+    "0140"
+   ]
+  },
+  {
+   "name": "stream_02.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0193",
+    "0124"
+   ]
+  },
+  {
+   "name": "stream_03.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "pred_cuts": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "invoices": [
+    "0160",
+    "0232",
+    "0107",
+    "0228",
+    "0251"
+   ]
+  },
+  {
+   "name": "stream_04.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    4
+   ],
+   "pred_cuts": [
+    3,
+    4
+   ],
+   "invoices": [
+    "0285",
+    "0067",
+    "0104"
+   ]
+  },
+  {
+   "name": "stream_05.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    5
+   ],
+   "pred_cuts": [
+    3,
+    5
+   ],
+   "invoices": [
+    "0070",
+    "0033",
+    "0035"
+   ]
+  },
+  {
+   "name": "stream_06.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0282",
+    "0230"
+   ]
+  },
+  {
+   "name": "stream_07.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    5,
+    6
+   ],
+   "pred_cuts": [
+    2,
+    5,
+    6
+   ],
+   "invoices": [
+    "0105",
+    "0194",
+    "0161",
+    "0215"
+   ]
+  },
+  {
+   "name": "stream_08.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0122",
+    "0123"
+   ]
+  },
+  {
+   "name": "stream_09.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    4,
+    5
+   ],
+   "pred_cuts": [
+    3,
+    4,
+    5
+   ],
+   "invoices": [
+    "0066",
+    "0089",
+    "0213",
+    "0250"
+   ]
+  },
+  {
+   "name": "stream_10.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0159",
+    "0016"
+   ]
+  },
+  {
+   "name": "stream_11.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    4,
+    5
+   ],
+   "pred_cuts": [
+    3,
+    4,
+    5
+   ],
+   "invoices": [
+    "0175",
+    "0088",
+    "0120",
+    "0265"
+   ]
+  },
+  {
+   "name": "stream_12.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    5,
+    8,
+    9
+   ],
+   "pred_cuts": [
+    2,
+    5,
+    8,
+    9
+   ],
+   "invoices": [
+    "0284",
+    "0248",
+    "0212",
+    "0192",
+    "0031"
+   ]
+  },
+  {
+   "name": "stream_13.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3
+   ],
+   "pred_cuts": [
+    2,
+    3
+   ],
+   "invoices": [
+    "0087",
+    "0051",
+    "0013"
+   ]
+  },
+  {
+   "name": "stream_14.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "pred_cuts": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "invoices": [
+    "0211",
+    "0103",
+    "0084",
+    "0015",
+    "0178"
+   ]
+  },
+  {
+   "name": "stream_15.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3
+   ],
+   "pred_cuts": [
+    2,
+    3
+   ],
+   "invoices": [
+    "0268",
+    "0141",
+    "0048"
+   ]
+  },
+  {
+   "name": "stream_16.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0014",
+    "0229"
+   ]
+  },
+  {
+   "name": "stream_17.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    4,
+    6,
+    7
+   ],
+   "pred_cuts": [
+    2,
+    4,
+    6,
+    7
+   ],
+   "invoices": [
+    "0231",
+    "0085",
+    "0197",
+    "0283",
+    "0210"
+   ]
+  },
+  {
+   "name": "stream_18.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3,
+    4
+   ],
+   "pred_cuts": [
+    2,
+    3,
+    4
+   ],
+   "invoices": [
+    "0247",
+    "0176",
+    "0195",
+    "0158"
+   ]
+  },
+  {
+   "name": "stream_19.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3
+   ],
+   "pred_cuts": [
+    3
+   ],
+   "invoices": [
+    "0142",
+    "0249"
+   ]
+  },
+  {
+   "name": "stream_20.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "pred_cuts": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "invoices": [
+    "0267",
+    "0086",
+    "0121",
+    "0049",
+    "0157"
+   ]
+  },
+  {
+   "name": "stream_21.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0032",
+    "0269"
+   ]
+  },
+  {
+   "name": "stream_22.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3
+   ],
+   "pred_cuts": [
+    2,
+    3,
+    5
+   ],
+   "invoices": [
+    "0052",
+    "0050",
+    "0030"
+   ]
+  },
+  {
+   "name": "stream_23.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    3
+   ],
+   "pred_cuts": [
+    2,
+    3
+   ],
+   "invoices": [
+    "0102",
+    "0264",
+    "0068"
+   ]
+  },
+  {
+   "name": "stream_24.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "pred_cuts": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "invoices": [
+    "0174",
+    "0177",
+    "0069",
+    "0156",
+    "0017"
+   ]
+  },
+  {
+   "name": "stream_25.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    5,
+    7
+   ],
+   "pred_cuts": [
+    3,
+    5,
+    7
+   ],
+   "invoices": [
+    "0286",
+    "0214",
+    "0138",
+    "0034"
+   ]
+  },
+  {
+   "name": "stream_26.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3,
+    4,
+    5
+   ],
+   "pred_cuts": [
+    3,
+    4,
+    5
+   ],
+   "invoices": [
+    "0233",
+    "0287",
+    "0196",
+    "0139"
+   ]
+  },
+  {
+   "name": "stream_27.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2
+   ],
+   "pred_cuts": [
+    2
+   ],
+   "invoices": [
+    "0012",
+    "0266"
+   ]
+  },
+  {
+   "name": "stream_28.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    2,
+    4,
+    5
+   ],
+   "pred_cuts": [
+    2,
+    4,
+    5
+   ],
+   "invoices": [
+    "0071",
+    "0053",
+    "0106",
+    "0143"
+   ]
+  },
+  {
+   "name": "stream_29.pdf",
+   "status": "completed",
+   "error_code": null,
+   "truth_cuts": [
+    3
+   ],
+   "pred_cuts": [
+    3
+   ],
+   "invoices": [
+    "0246",
+    "0179"
+   ]
+  }
+ ],
+ "invoice_ids": [
+  "0012",
+  "0013",
+  "0014",
+  "0015",
+  "0016",
+  "0017",
+  "0030",
+  "0031",
+  "0032",
+  "0033",
+  "0034",
+  "0035",
+  "0048",
+  "0049",
+  "0050",
+  "0051",
+  "0052",
+  "0053",
+  "0066",
+  "0067",
+  "0068",
+  "0069",
+  "0070",
+  "0071",
+  "0084",
+  "0085",
+  "0086",
+  "0087",
+  "0088",
+  "0089",
+  "0102",
+  "0103",
+  "0104",
+  "0105",
+  "0106",
+  "0107",
+  "0120",
+  "0121",
+  "0122",
+  "0123",
+  "0124",
+  "0125",
+  "0138",
+  "0139",
+  "0140",
+  "0141",
+  "0142",
+  "0143",
+  "0156",
+  "0157",
+  "0158",
+  "0159",
+  "0160",
+  "0161",
+  "0174",
+  "0175",
+  "0176",
+  "0177",
+  "0178",
+  "0179",
+  "0192",
+  "0193",
+  "0194",
+  "0195",
+  "0196",
+  "0197",
+  "0210",
+  "0211",
+  "0212",
+  "0213",
+  "0214",
+  "0215",
+  "0228",
+  "0229",
+  "0230",
+  "0231",
+  "0232",
+  "0233",
+  "0246",
+  "0247",
+  "0248",
+  "0249",
+  "0250",
+  "0251",
+  "0264",
+  "0265",
+  "0266",
+  "0267",
+  "0268",
+  "0269",
+  "0282",
+  "0283",
+  "0284",
+  "0285",
+  "0286",
+  "0287"
+ ],
+ "finished_at": "2026-12-14T22:25:22.359513+00:00",
+ "cleanup_failed_file_ids": []
+}

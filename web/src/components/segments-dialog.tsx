@@ -2,7 +2,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { TriangleAlert } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, apiUrl } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { withEarlierRuns } from "@/lib/queries";
 import { formatRanges, parseRanges, validateSegments, type Segment } from "@/lib/segments";
@@ -164,7 +164,7 @@ export function SegmentsDialog({ file, open, onClose, onSaved, startAt, invoices
                       {/* the stored page images, scaled down, only for pages near the view: a 1,000-page file loads a few dozen */}
                       {near.has(p) && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={`/api/v1/files/${encodeURIComponent(file.id)}/pages/${p}/image`} alt="" decoding="async" className="h-full w-full object-contain" />
+                        <img src={apiUrl(`/files/${encodeURIComponent(file.id)}/pages/${p}/image`)} alt="" decoding="async" className="h-full w-full object-contain" />
                       )}
                     </button>
                     <figcaption className="text-key text-ink-3">

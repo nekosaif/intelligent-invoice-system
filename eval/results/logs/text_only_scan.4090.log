@@ -1,4 +1,4 @@
-compose files of the running worker: ./compose.yaml,./compose.gpu.yaml,~/.claude/jobs/5e111f1d/tmp/dev-local-llm.yaml
+compose files of the running worker: ./compose.yaml,./compose.gpu.yaml,<job dir>/dev-local-llm.yaml
  Container docintel-worker-1 Recreate 
  Container docintel-worker-1 Recreated 
  Container docintel-worker-1 Starting 

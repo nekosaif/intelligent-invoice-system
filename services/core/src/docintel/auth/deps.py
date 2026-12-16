@@ -23,7 +23,9 @@ Role = Literal["viewer", "reviewer", "admin"]
 _RANK = {"viewer": 0, "reviewer": 1, "admin": 2}
 # openapi.json is not open: it maps every route for an attacker (spec §14); signed-in callers
 # get it, and `make gen-api` builds it from the code.
-OPEN_PATHS = frozenset({"/api/v1/auth/login", "/api/v1/healthz", "/api/v1/readyz"})
+OPEN_PATHS = frozenset(
+    {"/api/v1/auth/login", "/api/v1/auth/demo", "/api/v1/healthz", "/api/v1/readyz"}
+)
 _SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
 
@@ -43,13 +45,14 @@ def _origin_of(url: str) -> str:
 
 
 def origin_allowed(origin: str | None, referer: str | None, public_origin: str) -> bool:
-    """Origin must equal PUBLIC_ORIGIN exactly; the Referer's origin stands in only when the
-    Origin header is absent. Neither present: rejected."""
+    """Origin must equal PUBLIC_ORIGIN exactly (or one of its comma-separated origins); the
+    Referer's origin stands in only when the Origin header is absent. Neither present: rejected."""
     if origin is None:
         if not referer:
             return False
         origin = _origin_of(referer)
-    return origin == public_origin.rstrip("/")
+    allowed = {o.strip().rstrip("/") for o in public_origin.split(",")} - {""}
+    return origin in allowed
 
 
 def client_ip(request: Request) -> str:
@@ -139,7 +142,7 @@ async def current_user(request: Request) -> Me:
     return user
 
 
-OPEN_BODY_LIMIT = 4096  # bytes; the only open POST is login
+OPEN_BODY_LIMIT = 4096  # bytes; the open POSTs are login and the demo (no body)
 
 
 def _capped(receive: Receive, limit: int) -> Receive:

@@ -1,0 +1,1222 @@
+{
+ "run_id": "register-test-local-baseline-dgx-q4-20261214T084558",
+ "dataset": "register",
+ "split": "test",
+ "provider": "local",
+ "ocr": "auto",
+ "ablation": "none",
+ "arm": "baseline",
+ "label": "dgx-q4",
+ "run_info": {
+  "host": "DGX Spark (GB10); LLM inference only, document pipeline on the x86 host's CPU",
+  "model": "qwen4-35b-a3b",
+  "weights": "local-inference-lab/Qwen4-35B-A3B-NVFP4",
+  "llm_rpm": "120",
+  "llm_concurrency": "4",
+  "image": "docintel-core:q4eval"
+ },
+ "limit": null,
+ "concurrency": 8,
+ "command": "python -m eval.run --provider local --fresh --data-dir '~/github/invoice-system/data' --out-dir '~/github/intelligent-invoice-system/eval/results' --label dgx-q4 --run-info 'host=DGX Spark (GB10); LLM inference only, document pipeline on the x86 host'\"'\"'s CPU' --run-info model=qwen4-35b-a3b --run-info weights=local-inference-lab/Qwen4-35B-A3B-NVFP4 --run-info llm_rpm=120 --run-info llm_concurrency=4 --run-info image=docintel-core:q4eval --dataset register --split test --concurrency 8",
+ "started_at": "2026-12-14T08:45:58.939460+00:00",
+ "config": {
+  "models": {
+   "map": "qwen4-35b-a3b",
+   "query": "qwen4-35b-a3b",
+   "verify": "qwen4-35b-a3b",
+   "extract": "qwen4-35b-a3b",
+   "segment": "qwen4-35b-a3b"
+  },
+  "build_id": "9cfda60336d9",
+  "provider": "local",
+  "ocr_engine": "rapidocr",
+  "private_mode": false,
+  "second_reader": "always",
+  "grounding_mode": "on",
+  "llm_concurrency": 4,
+  "prompt_versions": {
+   "query": "d2d8eeddffb7",
+   "verify": "ba0439729dd9",
+   "extract": "c9b99fe2b0e6",
+   "segment": "095e00d6ab7c",
+   "map_columns": "d8e4f87f6de5"
+  },
+  "review_threshold": 0.85,
+  "calibration_fitted": false,
+  "extract_send_images": "ocr_pages",
+  "worker_settings_updated_at": "2026-12-13T22:56:28.743224+00:00"
+ },
+ "config_checked": true,
+ "system": {
+  "db": "ok",
+  "blob": "ok"
+ },
+ "calibration": {
+  "bias": -1.0,
+  "grounded_exact": 2.2,
+  "grounded_fuzzy": 1.0,
+  "inferred": -1.5,
+  "ocr_conf": 1.5,
+  "agree": 1.6,
+  "disagree": -2.5,
+  "arith_ok": 1.4,
+  "arith_fail": -2.5,
+  "source_text_layer": 0.6,
+  "source_sheet": 2.0,
+  "ambiguous": -1.5,
+  "ocr_conf_neutral": 0.85,
+  "fitted": false
+ },
+ "complete": true,
+ "kind": "register",
+ "items": [
+  {
+   "invoice_number": "INV-2025-0013",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "B-2025-0014",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "RE-2026-0032",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "B-2025-0072",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "INV-2026-0103",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "B-2025-0105",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "FA-2025-0108",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "FA-2025-0121",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "FA-2025-0125",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "FA-2025-0140",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "RE-2025-0143",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "INV-2026-0180",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "FA-2025-0198",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": "missing_left"
+  },
+  {
+   "invoice_number": "B-2025-0214",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "RE-2025-0249",
+   "kind": "total_changed",
+   "expected": "mismatch",
+   "got": "mismatch"
+  },
+  {
+   "invoice_number": "INV-2025-0267",
+   "kind": "row_removed",
+   "expected": "missing_left",
+   "got": null
+  },
+  {
+   "invoice_number": "REG-ONLY-0001",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0002",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0003",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0004",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0005",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0006",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0007",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  },
+  {
+   "invoice_number": "REG-ONLY-0008",
+   "kind": "row_added",
+   "expected": "missing_right",
+   "got": "missing_right"
+  }
+ ],
+ "n_clean": 80,
+ "false_alarms": 4,
+ "invoice_ids": [
+  "0012",
+  "0013",
+  "0014",
+  "0015",
+  "0016",
+  "0017",
+  "0030",
+  "0031",
+  "0032",
+  "0033",
+  "0034",
+  "0035",
+  "0048",
+  "0049",
+  "0050",
+  "0051",
+  "0052",
+  "0053",
+  "0066",
+  "0067",
+  "0068",
+  "0069",
+  "0070",
+  "0071",
+  "0084",
+  "0085",
+  "0086",
+  "0087",
+  "0088",
+  "0089",
+  "0102",
+  "0103",
+  "0104",
+  "0105",
+  "0106",
+  "0107",
+  "0120",
+  "0121",
+  "0122",
+  "0123",
+  "0124",
+  "0125",
+  "0138",
+  "0139",
+  "0140",
+  "0141",
+  "0142",
+  "0143",
+  "0156",
+  "0157",
+  "0158",
+  "0159",
+  "0160",
+  "0161",
+  "0174",
+  "0175",
+  "0176",
+  "0177",
+  "0178",
+  "0179",
+  "0192",
+  "0193",
+  "0194",
+  "0195",
+  "0196",
+  "0197",
+  "0210",
+  "0211",
+  "0212",
+  "0213",
+  "0214",
+  "0215",
+  "0228",
+  "0229",
+  "0230",
+  "0231",
+  "0232",
+  "0233",
+  "0246",
+  "0247",
+  "0248",
+  "0249",
+  "0250",
+  "0251",
+  "0264",
+  "0265",
+  "0266",
+  "0267",
+  "0268",
+  "0269",
+  "0282",
+  "0283",
+  "0284",
+  "0285",
+  "0286",
+  "0287"
+ ],
+ "n_injected": 24,
+ "reconciliation_items": [
+  {
+   "invoice_number": "INV-2025-0013",
+   "left_number": "INV-2025-0013",
+   "right_number": "INV-2025-0013",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "6689.93",
+     "6715.43"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0015",
+   "left_number": "FA-2025-0015",
+   "right_number": "FA-2025-0015",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0016",
+   "left_number": "INV-2025-0016",
+   "right_number": "INV-2025-0016",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0017",
+   "left_number": "INV-2025-0017",
+   "right_number": "INV-2025-0017",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2026-0018",
+   "left_number": "RE-2026-0018",
+   "right_number": "RE-2026-0018",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0031",
+   "left_number": "INV-2025-0031",
+   "right_number": "INV-2025-0031",
+   "outcome": "mismatch",
+   "diffs": {
+    "invoice_date": [
+     "2025-06-08",
+     "2025-08-06"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2026-0032",
+   "left_number": "RE-2026-0032",
+   "right_number": "RE-2026-0032",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "145672.56",
+     "145662.56"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0033",
+   "left_number": "B-2025-0033",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0034",
+   "left_number": "RE-2025-0034",
+   "right_number": "RE-2025-0034",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0035",
+   "left_number": "RE-2025-0035",
+   "right_number": "RE-2025-0035",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0036",
+   "left_number": "INV-2026-0036",
+   "right_number": "INV-2026-0036",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0049",
+   "left_number": "INV-2025-0049",
+   "right_number": "INV-2025-0049",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0050",
+   "left_number": "FA-2025-0050",
+   "right_number": "FA-2025-0050",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0051",
+   "left_number": "FA-2025-0051",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0006",
+   "left_number": "REG-ONLY-0006",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0002",
+   "left_number": "REG-ONLY-0002",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0052",
+   "left_number": "B-2026-0052",
+   "right_number": "B-2026-0052",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0053",
+   "left_number": "B-2025-0053",
+   "right_number": "B-2025-0053",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0054",
+   "left_number": "INV-2026-0054",
+   "right_number": "INV-2026-0054",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0067",
+   "left_number": "FA-2025-0067",
+   "right_number": "FA-2025-0067",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0068",
+   "left_number": "FA-2025-0068",
+   "right_number": "FA-2025-0068",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0008",
+   "left_number": "REG-ONLY-0008",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0005",
+   "left_number": "REG-ONLY-0005",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0069",
+   "left_number": "B-2026-0069",
+   "right_number": "B-2026-0069",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0070",
+   "left_number": "RE-2025-0070",
+   "right_number": "RE-2025-0070",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0071",
+   "left_number": "B-2025-0071",
+   "right_number": "B-2025-0071",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0085",
+   "left_number": "RE-2025-0085",
+   "right_number": "RE-2025-0085",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0086",
+   "left_number": "INV-2026-0086",
+   "right_number": "INV-2026-0086",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0004",
+   "left_number": "REG-ONLY-0004",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0087",
+   "left_number": "FA-2025-0087",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0088",
+   "left_number": "INV-2026-0088",
+   "right_number": "INV-2026-0088",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0089",
+   "left_number": "B-2025-0089",
+   "right_number": "B-2025-0089",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0090",
+   "left_number": "FA-2025-0090",
+   "right_number": "FA-2025-0090",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0103",
+   "left_number": "INV-2026-0103",
+   "right_number": "INV-2026-0103",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "11042.73",
+     "11068.23"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0104",
+   "left_number": "RE-2025-0104",
+   "right_number": "RE-2025-0104",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0105",
+   "left_number": "B-2025-0105",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0106",
+   "left_number": "B-2026-0106",
+   "right_number": "B-2026-0106",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0107",
+   "left_number": "B-2025-0107",
+   "right_number": "B-2025-0107",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0122",
+   "left_number": "RE-2025-0122",
+   "right_number": "RE-2025-0122",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0123",
+   "left_number": "INV-2025-0123",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0124",
+   "left_number": "B-2025-0124",
+   "right_number": "B-2025-0124",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0125",
+   "left_number": "FA-2025-0125",
+   "right_number": "FA-2025-0125",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "-16827.58",
+     "-16802.08"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0126",
+   "left_number": "B-2025-0126",
+   "right_number": "B-2025-0126",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0139",
+   "left_number": "INV-2025-0139",
+   "right_number": "INV-2025-0139",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0141",
+   "left_number": "FA-2025-0141",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2026-0142",
+   "left_number": "FA-2026-0142",
+   "right_number": "FA-2026-0142",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0143",
+   "left_number": "RE-2025-0143",
+   "right_number": "RE-2025-0143",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "146338.87",
+     "146364.37"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2026-0144",
+   "left_number": "FA-2026-0144",
+   "right_number": "FA-2026-0144",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0157",
+   "left_number": "RE-2025-0157",
+   "right_number": "RE-2025-0157",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0007",
+   "left_number": "REG-ONLY-0007",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0158",
+   "left_number": "B-2026-0158",
+   "right_number": "B-2026-0158",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0159",
+   "left_number": "B-2026-0159",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0160",
+   "left_number": "INV-2026-0160",
+   "right_number": "INV-2026-0160",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2026-0161",
+   "left_number": "RE-2026-0161",
+   "right_number": "RE-2026-0161",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2026-0162",
+   "left_number": "RE-2026-0162",
+   "right_number": "RE-2026-0162",
+   "outcome": "mismatch",
+   "diffs": {
+    "invoice_date": [
+     "2026-12-02",
+     "2026-02-12"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0175",
+   "left_number": "B-2026-0175",
+   "right_number": "B-2026-0175",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0176",
+   "left_number": "B-2026-0176",
+   "right_number": "B-2026-0176",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0177",
+   "left_number": "RE-2025-0177",
+   "right_number": "RE-2025-0177",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0178",
+   "left_number": "B-2025-0178",
+   "right_number": "B-2025-0178",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0179",
+   "left_number": "RE-2025-0179",
+   "right_number": "RE-2025-0179",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0193",
+   "left_number": "INV-2025-0193",
+   "right_number": "INV-2025-0193",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0194",
+   "left_number": "FA-2025-0194",
+   "right_number": "FA-2025-0194",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0195",
+   "left_number": "INV-2026-0195",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0196",
+   "left_number": "B-2026-0196",
+   "right_number": "B-2026-0196",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2026-0197",
+   "left_number": "RE-2026-0197",
+   "right_number": "RE-2026-0197",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0211",
+   "left_number": "INV-2026-0211",
+   "right_number": "INV-2026-0211",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0212",
+   "left_number": "INV-2025-0212",
+   "right_number": "INV-2025-0212",
+   "outcome": "mismatch",
+   "diffs": {
+    "invoice_date": [
+     "2025-04-09",
+     "2025-09-04"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0213",
+   "left_number": "FA-2025-0213",
+   "right_number": "FA-2025-0213",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0214",
+   "left_number": "B-2025-0214",
+   "right_number": "B-2025-0214",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "13989.62",
+     "13889.62"
+    ],
+    "invoice_date": [
+     "2025-07-03",
+     "2025-03-07"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0215",
+   "left_number": "INV-2025-0215",
+   "right_number": "INV-2025-0215",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0216",
+   "left_number": "INV-2025-0216",
+   "right_number": "INV-2025-0216",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0229",
+   "left_number": "INV-2025-0229",
+   "right_number": "INV-2025-0229",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0230",
+   "left_number": "INV-2026-0230",
+   "right_number": "INV-2026-0230",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0231",
+   "left_number": "FA-2025-0231",
+   "right_number": null,
+   "outcome": "mismatch",
+   "diffs": {
+    "invoice_date": [
+     "2025-12-02",
+     "2025-02-12"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0232",
+   "left_number": "B-2026-0232",
+   "right_number": "B-2026-0232",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0233",
+   "left_number": "RE-2025-0233",
+   "right_number": "RE-2025-0233",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0234",
+   "left_number": "FA-2025-0234",
+   "right_number": "FA-2025-0234",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2026-0247",
+   "left_number": "FA-2026-0247",
+   "right_number": "FA-2026-0247",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0248",
+   "left_number": "B-2026-0248",
+   "right_number": "B-2026-0248",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0249",
+   "left_number": "RE-2025-0249",
+   "right_number": "RE-2025-0249",
+   "outcome": "mismatch",
+   "diffs": {
+    "total": [
+     "124034.14",
+     "124059.64"
+    ]
+   },
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2026-0250",
+   "left_number": "FA-2026-0250",
+   "right_number": "FA-2026-0250",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0251",
+   "left_number": "INV-2026-0251",
+   "right_number": "INV-2026-0251",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0252",
+   "left_number": "B-2025-0252",
+   "right_number": "B-2025-0252",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0265",
+   "left_number": "RE-2025-0265",
+   "right_number": "RE-2025-0265",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0266",
+   "left_number": "INV-2025-0266",
+   "right_number": "INV-2025-0266",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0268",
+   "left_number": "INV-2025-0268",
+   "right_number": "INV-2025-0268",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0269",
+   "left_number": "FA-2025-0269",
+   "right_number": "FA-2025-0269",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2026-0270",
+   "left_number": "B-2026-0270",
+   "right_number": "B-2026-0270",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0283",
+   "left_number": "FA-2025-0283",
+   "right_number": "FA-2025-0283",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0003",
+   "left_number": "REG-ONLY-0003",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0284",
+   "left_number": "FA-2025-0284",
+   "right_number": "FA-2025-0284",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "REG-ONLY-0001",
+   "left_number": "REG-ONLY-0001",
+   "right_number": null,
+   "outcome": "missing_right",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "RE-2025-0285",
+   "left_number": "RE-2025-0285",
+   "right_number": null,
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2025-0286",
+   "left_number": "INV-2025-0286",
+   "right_number": "INV-2025-0286",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0287",
+   "left_number": "FA-2025-0287",
+   "right_number": "FA-2025-0287",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0288",
+   "left_number": "FA-2025-0288",
+   "right_number": "FA-2025-0288",
+   "outcome": "match",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0014",
+   "left_number": null,
+   "right_number": "B-2025-0014",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "B-2025-0072",
+   "left_number": null,
+   "right_number": "B-2025-0072",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": null,
+   "left_number": null,
+   "right_number": null,
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0108",
+   "left_number": null,
+   "right_number": "FA-2025-0108",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0121",
+   "left_number": null,
+   "right_number": "FA-2025-0121",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0140",
+   "left_number": null,
+   "right_number": "FA-2025-0140",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "INV-2026-0180",
+   "left_number": null,
+   "right_number": "INV-2026-0180",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": "FA-2025-0198",
+   "left_number": null,
+   "right_number": "FA-2025-0198",
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  },
+  {
+   "invoice_number": null,
+   "left_number": null,
+   "right_number": null,
+   "outcome": "missing_left",
+   "diffs": {},
+   "notes": []
+  }
+ ],
+ "finished_at": "2026-12-14T09:20:10.980286+00:00",
+ "cleanup_failed_file_ids": []
+}

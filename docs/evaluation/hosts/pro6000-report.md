@@ -128,5 +128,5 @@ GATE: PASS
   - `secrets/helper-caddy-root.crt`
   - `$JOB/tmp/helper/`: `ship.sh`, `models.sh`, logs, `sha-*.txt`, `gate.py`, `gate.txt`, `eval-password`, the result JSON
   - `eval/results/logs/runner-pro6000.txt` and `eval/results/logs/pro6000-gpu-at-start.txt`
-- `$JOB` = `/home/<user>/.claude/jobs/5e111f1d`.
+- `$JOB` = the job directory on the development machine (not in the repository).
 - The `docintel` dev stack received no requests and was not touched.

@@ -1,5 +1,5 @@
 import type { UploadResponse } from "./types";
-import { ApiError, redirectToLogin } from "./api";
+import { ApiError, apiUrl, redirectToLogin } from "./api";
 
 export const MAX_FILES_PER_REQUEST = 50;
 /** Spec §14 default MAX_FILE_MB. The server enforces its configured value; this only saves a wasted upload. */
@@ -50,7 +50,7 @@ export function uploadBatch(files: File[], onProgress: (perFile: number[]) => vo
     const form = new FormData();
     for (const f of files) form.append("files", f, f.name);
     const sizes = files.map((f) => f.size);
-    xhr.open("POST", "/api/v1/files");
+    xhr.open("POST", apiUrl("/files"));
     xhr.withCredentials = true;
     xhr.responseType = "json";
     xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(perFileProgress(sizes, e.loaded, e.total)); };

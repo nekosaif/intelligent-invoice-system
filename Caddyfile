@@ -2,6 +2,12 @@
 	admin off
 	auto_https disable_redirects
 	skip_install_trust
+	# The tunnel listener only (site at the bottom): its peer is the `public` network's gateway,
+	# 10.231.21.1 in compose.public.yaml. Other stacks publish no 8580, so this is never reached there.
+	servers :8580 {
+		trusted_proxies static 10.231.21.1/32
+		client_ip_headers Cf-Connecting-Ip
+	}
 }
 
 # Every response, error pages included. HTML pages set their own CSP in the Next.js app
@@ -24,6 +30,14 @@ https://localhost:8443 {
 		reverse_proxy api:8000
 	}
 
+	# The hosted demo's web build calls the api under its base path (compose.public.yaml), so its
+	# local site serves that too. Unused by a root build.
+	handle /intelligent-invoice-system/api/* {
+		uri strip_prefix /intelligent-invoice-system
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		reverse_proxy api:8000
+	}
+
 	# Upstream is resolved per request, so Caddy starts (and answers 502 here) before the
 	# web service exists. `?` sets the fallback CSP only on responses the web app sent without
 	# one (assets outside its middleware); pages keep the app's nonce policy.
@@ -37,6 +51,49 @@ https://localhost:8443 {
 		@api path /api/*
 		header @api Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
 		@page not path /api/*
+		header @page Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		respond "{err.status_code} {err.status_text}"
+	}
+}
+
+# Hosted demo (compose.public.yaml): https://projects.nekosaif.com/intelligent-invoice-system arrives
+# through a Cloudflare tunnel on this host, which ends TLS and connects to 127.0.0.1:8580 in plain
+# HTTP. The host binds that port to loopback only, so every peer here is a process on this machine.
+# Rootless Docker hands those connections over from the `public` network's gateway, so that is
+# the peer trusted to name the client (Cf-Connecting-Ip, which Cloudflare sets and a visitor
+# cannot) and X-Forwarded-Proto. Next is built with the same basePath and keeps it; the api is
+# mounted at /api/v1 and gets the prefix stripped.
+http://projects.nekosaif.com:8580 {
+	import common_headers
+
+	@api path /intelligent-invoice-system/api/*
+	handle @api {
+		uri strip_prefix /intelligent-invoice-system
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		# The api (uvicorn) trusts X-Forwarded-For from Caddy only: hand it the client, not the tunnel.
+		reverse_proxy api:8000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	@app path /intelligent-invoice-system /intelligent-invoice-system/*
+	handle @app {
+		header ?Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		reverse_proxy web:3000
+	}
+
+	redir / /intelligent-invoice-system
+
+	handle {
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		respond 404
+	}
+
+	handle_errors {
+		import common_headers
+		@apierr path /api/* /intelligent-invoice-system/api/*
+		header @apierr Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		@page not path /api/* /intelligent-invoice-system/api/*
 		header @page Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
 		respond "{err.status_code} {err.status_text}"
 	}
