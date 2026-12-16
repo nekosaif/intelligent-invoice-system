@@ -8,7 +8,7 @@ A language model reads the documents, but the system does not trust it. Every ex
 
 ## How it was built
 
-The whole system (design, code, tests and evaluation) was built with an AI coding assistant (Claude Code) directed by an engineer: research agents chose the models, one agent implemented each planned task and a different agent reviewed it, milestone reviews ran at each phase boundary, and every number in the evaluation was traced back to its result file. [ai-prompts.md](ai-prompts.md) shows the prompts behind that process, the questions the assistant should ask, and what is worth checking by hand. The design spec, the cross-task contracts and the task-by-task plan are in [docs/design/](docs/design/).
+The whole system (design, code, tests and evaluation) was built with an AI coding assistant (Claude Code) directed by an engineer: research agents chose the models, one agent implemented each planned task and a different agent reviewed it, milestone reviews ran at each phase boundary, and every number in the evaluation was traced back to its result file. [ai-prompts.md](ai-prompts.md) lists the prompts used. The design spec, the cross-task contracts and the task-by-task plan are in [docs/design/](docs/design/).
 
 ## What it does
 
